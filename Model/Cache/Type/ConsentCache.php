@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Cache\Type;
 
 use Magento\Framework\App\Cache\Type\FrontendPool;
-use Magento\Framework\Cache\CacheConstants;
 use Magento\Framework\Cache\Frontend\Decorator\TagScope;
 
 /**
@@ -39,6 +38,12 @@ class ConsentCache extends TagScope
     public const GENERATION_ID = 'hryvinskyi_cookie_consent_generation';
 
     /**
+     * Cleaning mode that removes every entry; the value every cache frontend of Magento 2.4 accepts, whichever class
+     * of the platform names it
+     */
+    private const CLEANING_MODE_ALL = 'all';
+
+    /**
      * @param FrontendPool $cacheFrontendPool
      */
     public function __construct(FrontendPool $cacheFrontendPool)
@@ -53,10 +58,10 @@ class ConsentCache extends TagScope
      * @param string[] $tags
      * @return bool
      */
-    public function clean($mode = CacheConstants::CLEANING_MODE_ALL, array $tags = [])
+    public function clean($mode = self::CLEANING_MODE_ALL, array $tags = [])
     {
         $cleaned = parent::clean($mode, $tags);
-        if ($mode === CacheConstants::CLEANING_MODE_ALL) {
+        if ($mode === self::CLEANING_MODE_ALL) {
             $this->remove(self::GENERATION_ID);
         }
 

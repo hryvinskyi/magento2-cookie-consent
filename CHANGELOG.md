@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-11-30
+
+### Fixed
+- Installs and cleans its cache on Magento 2.4.8 and earlier: the cache type and the cache storage named their cleaning modes through a class that exists only from Magento 2.4.9, so `setup:upgrade` failed with `Class "Magento\Framework\Cache\CacheConstants" not found`.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

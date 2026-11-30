@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Cache;
 
 use Hryvinskyi\CookieConsent\Model\Cache\Type\ConsentCache;
-use Magento\Framework\Cache\CacheConstants;
 use Magento\Framework\ObjectManager\ResetAfterRequestInterface;
 
 /**
@@ -51,6 +50,12 @@ class ConsentCacheStorage implements ConsentCacheInterface, ResetAfterRequestInt
     private const HEADER_DEPTH = 2;
 
     private const SEPARATOR = "\n";
+
+    /**
+     * Cleaning mode that removes the entries carrying any of the given tags; the value every cache frontend of
+     * Magento 2.4 accepts, whichever class of the platform names it
+     */
+    private const CLEANING_MODE_MATCHING_ANY_TAG = 'matchingAnyTag';
 
     /**
      * The stamps this request has read, by the id of their entry; null for one that is not stored
@@ -122,7 +127,7 @@ class ConsentCacheStorage implements ConsentCacheInterface, ResetAfterRequestInt
         foreach ($tags as $tag) {
             $this->renew($this->stampId($tag));
         }
-        $this->cache->clean(CacheConstants::CLEANING_MODE_MATCHING_ANY_TAG, $tags);
+        $this->cache->clean(self::CLEANING_MODE_MATCHING_ANY_TAG, $tags);
     }
 
     /**
