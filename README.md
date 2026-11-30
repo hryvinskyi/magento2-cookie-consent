@@ -109,6 +109,7 @@ A lifetime is read as at most 400 days and a retention as at least 400 days, whe
 - **The observer** reads the names of the page's cookies (`document.cookie`) and of local and session storage, once the page is idle and again a few seconds later. It does not see `HttpOnly` cookies, third-party cookies, IndexedDB, or names set and removed between two looks.
 - **The removal on a decision** reaches first-party cookies and storage keys only; it cannot reach `HttpOnly` cookies or other domains.
 - **The storefront check** visits the store's home page in the admin's browser in test mode, and fetches it from the server as a fresh visitor, which is how `HttpOnly` cookies are seen. It reports names and third-party hosts on that page only; a page it does not visit can still set something before a choice.
+- **Behind HTTP authentication** (a staging store with a password on the web server), the observer's, visit and rule-hit reports are refused by the web server: they are sent without credentials, so that no report carries the visitor's session, and the web server's password is a credential too. The Observed inbox, the visit statistics and the rule hits then stay empty. The cookie list of the settings dialog and the decision records are sent with the page's credentials and work there.
 - **The policy hash** covers what the module resolves for a store: the policy (model, revision, lifetime, categories and their texts), the declaration and the banner. Wording a theme changes by overriding a template is not part of a record's snapshot.
 
 ## Operations

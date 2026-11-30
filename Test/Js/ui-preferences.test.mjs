@@ -526,7 +526,7 @@ describe('the preferences module', function () {
         assert.equal(line.textContent, '');
     });
 
-    it('fetches the declaration once for several opened rows, shows loading, then each row its own table', async function () {
+    it('fetches the declaration once, with the page\'s credentials, for several opened rows, shows loading, then each row its own table', async function () {
         const page = mounted(undecided());
         page.disclose('statistics');
         page.disclose('preferences');
@@ -535,7 +535,7 @@ describe('the preferences module', function () {
         const call = page.network.calls[0];
         assert.ok(call !== undefined);
         assert.equal(call.address, DECLARATION_ADDRESS);
-        assert.equal(call.init['credentials'], 'omit');
+        assert.equal(call.init['credentials'], 'same-origin');
         for (const code of ['statistics', 'preferences']) {
             const list = page.list(code);
             assert.equal(list.hidden, false);

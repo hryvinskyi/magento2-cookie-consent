@@ -22,8 +22,9 @@
  * are the page's delegated actions. Any change of the consent closes the dialog without touching focus, which the
  * trigger module then places.
  *
- * A row's list is the store's declaration fragment, fetched once, the first time any row is opened, without
- * credentials and with an eight-second deadline; each row takes its own category's section from the parsed answer,
+ * A row's list is the store's declaration fragment, fetched once, the first time any row is opened, with the page's
+ * own same-origin credentials (a store behind HTTP authentication refuses a request without them) and with an
+ * eight-second deadline; each row takes its own category's section from the parsed answer,
  * imported into the page without its scripts or event attributes. While it loads the open rows are busy; when it
  * fails they show an alert with a way to try again; the switches, the other rows and saving keep working either way.
  * An answer that arrives after the dialog closed changes nothing.
@@ -628,7 +629,7 @@ function mountIn(context, doc, win) {
      * @returns {Promise<Document>}
      */
     function fetchDeclaration(address, signal) {
-        return win.fetch(address, { credentials: 'omit', signal: signal, headers: { Accept: 'text/html' } })
+        return win.fetch(address, { credentials: 'same-origin', signal: signal, headers: { Accept: 'text/html' } })
             .then(function (response) {
                 if (!response.ok) {
                     throw new Error('The declaration answered ' + response.status);
