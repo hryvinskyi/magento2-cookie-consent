@@ -1,0 +1,56 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\UiTemplates;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The markup of the floating cookie settings button and of the message that a choice is saved, inert until the
+ * trigger module copies a layer
+ *
+ * The same for every visitor: the button's preferences hook and its fixed label, which also names it when narrow
+ * screens show the icon alone, and the message's status role with its one text slot. The look and the placement are
+ * set by the module on the layer's root, so nothing here carries a style or a script, and icons are drawn inline.
+ * A theme overrides this file the platform's way, keeping the id, the hooks and the slot. The view model arrives
+ * as a layout argument and hands over the escaper; without it, nothing is printed.
+ *
+ * @var Template $block
+ */
+$templates = $block->getData('templates');
+if (!$templates instanceof UiTemplates) {
+    return;
+}
+$escaper = $templates->escaper();
+$label = (string) __('Cookie settings');
+?>
+<template id="hryvinskyi-cookie-consent-trigger">
+    <div class="hryvinskyi-cc hryvinskyi-cc-trigger" data-cc-layer="trigger">
+        <button type="button"
+                class="hcc-trigger__button"
+                data-consent-action="preferences"
+                aria-label="<?= $escaper->escapeHtmlAttr($label) ?>">
+            <svg class="hcc-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M20.8 12.6a8.8 8.8 0 1 1-9.4-9.4 3 3 0 0 0 3.3 3.4
+                         3 3 0 0 0 3.3 3.3 2.6 2.6 0 0 0 2.8 2.7Z"/>
+                <circle class="hcc-icon__dot" cx="8.6" cy="9.4" r="1.2"/>
+                <circle class="hcc-icon__dot" cx="8.2" cy="14.6" r="1.2"/>
+                <circle class="hcc-icon__dot" cx="13" cy="12.8" r="1"/>
+                <circle class="hcc-icon__dot" cx="15" cy="16.6" r="1.2"/>
+            </svg>
+            <span class="hcc-trigger__label"><?= $escaper->escapeHtml($label) ?></span>
+        </button>
+    </div>
+    <div class="hryvinskyi-cc hryvinskyi-cc-toast" data-cc-layer="toast" role="status">
+        <svg class="hcc-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.8"/>
+            <path d="m8.2 12.4 2.6 2.6 5-5.2"/>
+        </svg>
+        <p class="hcc-toast__text" data-consent-text="saved"></p>
+    </div>
+</template>

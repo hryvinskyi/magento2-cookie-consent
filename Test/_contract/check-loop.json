@@ -1,0 +1,192 @@
+{
+    "notes": {
+        "endpoint": "The settings document of a test request carries the report address under endpoints.check and the agent module under ui.modules.check; an ordinary visitor's document carries neither.",
+        "phrases": "ui.check.step is the status line with %1 (the step) and %2 (the steps) to fill in; ui.check.finished is the closing sentence. Both are in the store's wording.",
+        "request": "POST the body as JSON to endpoints.check, with the token in the header named by request.tokenHeader, credentials same-origin. One report per answer, in order.",
+        "token": "The test window opens on the store's address with ?consent_test=1 and the token in the fragment: #hryvinskyi-consent-check=<token>.",
+        "ownKeys": "Every storage key the agent writes starts with hryvinskyi-consent-check; the server ignores such names.",
+        "answer": "step is the step the agent goes to, counted from 1, out of steps; next is the stage its next report carries; instruction is what to do first. The answer to start also carries the plan. A finish instruction ends the loop: no report follows.",
+        "instructions": "visit {path}: open the path on the store's origin, keeping the test mode parameter, and report after the page settles. clear {cookies, local, session}: remove those names (and the test consent cookie) and report the names that survived. reject / accept: count the gated scripts and embeds by category, press the button, wait for the receipt, count again and report. simulate_signal: set the signal flag, remove the test consent cookie, reload and report. finish: clear the run's state and the flag.",
+        "receipt": "No event announces a receipt: the runtime keeps a decision's receipt in localStorage under hryvinskyi_cookie_consent_pending until the server acknowledges it, then removes it. A receipt arrived when that list no longer holds the consent id.",
+        "error": "A report may carry error (lower-case letters, digits and underscores) instead of its findings; the server stops the run and answers finish.",
+        "values": "No field holds a cookie's or a storage entry's value, a query or a fragment: the server drops a name holding =, ; or , and keeps addresses as scheme, host and path."
+    },
+    "request": {
+        "tokenHeader": "X-Consent-Check-Token",
+        "token": "SIAjO86ksPEC2qfdpXkx2F186xyb0-pqApDUiXRPuLU"
+    },
+    "run": {
+        "model": "opt_in",
+        "signal": true,
+        "pages": ["/"]
+    },
+    "loop": [
+        {
+            "body": {"stage": "start", "page": "/"},
+            "answer": {
+                "step": 2,
+                "steps": 10,
+                "next": "inventory",
+                "instruction": {"do": "visit", "path": "/"},
+                "plan": {"pages": ["/"], "settle": 1500, "signal": true}
+            }
+        },
+        {
+            "body": {
+                "stage": "inventory",
+                "page": "/",
+                "cookies": ["_track_id", "hryvinskyi_cookie_consent_test"],
+                "local": ["tags_seen"],
+                "session": ["hryvinskyi-consent-check-run"]
+            },
+            "answer": {
+                "step": 3,
+                "steps": 10,
+                "next": "cleared",
+                "instruction": {"do": "clear", "cookies": ["_track_id"], "local": ["tags_seen"], "session": []}
+            }
+        },
+        {
+            "body": {"stage": "cleared", "page": "/", "survivors": []},
+            "answer": {"step": 4, "steps": 10, "next": "before", "instruction": {"do": "visit", "path": "/"}}
+        },
+        {
+            "body": {
+                "stage": "before",
+                "page": "/",
+                "cookies": ["hryvinskyi_cookie_consent_test"],
+                "local": [],
+                "session": ["hryvinskyi-consent-check-run"],
+                "scripts": ["https://tags.example.net/t.js"],
+                "frames": [],
+                "banner": true,
+                "notice": false,
+                "nav": "/gear.html"
+            },
+            "answer": {"step": 5, "steps": 12, "next": "before", "instruction": {"do": "visit", "path": "/gear.html"}}
+        },
+        {
+            "body": {
+                "stage": "before",
+                "page": "/gear.html",
+                "cookies": ["hryvinskyi_cookie_consent_test"],
+                "local": [],
+                "session": ["hryvinskyi-consent-check-run"],
+                "scripts": [],
+                "frames": [],
+                "banner": true,
+                "notice": false
+            },
+            "answer": {"step": 6, "steps": 12, "next": "reject", "instruction": {"do": "reject"}}
+        },
+        {
+            "body": {
+                "stage": "reject",
+                "page": "/gear.html",
+                "gated": {
+                    "before": {"scripts": {"marketing": 1}, "embeds": {}},
+                    "after": {"scripts": {"marketing": 1}, "embeds": {}}
+                },
+                "consent": {"id": "6f1c1a6e-3b0e-4c41-9a51-2f2d7f3b8a10", "method": "reject_all", "revision": 1},
+                "receipt": true
+            },
+            "answer": {"step": 7, "steps": 12, "next": "after_reject", "instruction": {"do": "visit", "path": "/"}}
+        },
+        {
+            "body": {
+                "stage": "after_reject",
+                "page": "/",
+                "cookies": ["hryvinskyi_cookie_consent_test"],
+                "local": [],
+                "session": ["hryvinskyi-consent-check-run"],
+                "scripts": [],
+                "frames": [],
+                "banner": false,
+                "notice": false
+            },
+            "answer": {
+                "step": 8,
+                "steps": 12,
+                "next": "after_reject",
+                "instruction": {"do": "visit", "path": "/gear.html"}
+            }
+        },
+        {
+            "body": {
+                "stage": "after_reject",
+                "page": "/gear.html",
+                "cookies": ["hryvinskyi_cookie_consent_test"],
+                "local": [],
+                "session": ["hryvinskyi-consent-check-run"],
+                "scripts": [],
+                "frames": [],
+                "banner": false,
+                "notice": false
+            },
+            "answer": {"step": 9, "steps": 12, "next": "inventory", "instruction": {"do": "visit", "path": "/"}}
+        },
+        {
+            "body": {
+                "stage": "inventory",
+                "page": "/",
+                "cookies": ["hryvinskyi_cookie_consent_test"],
+                "local": [],
+                "session": ["hryvinskyi-consent-check-run"]
+            },
+            "answer": {
+                "step": 10,
+                "steps": 12,
+                "next": "cleared",
+                "instruction": {"do": "clear", "cookies": [], "local": [], "session": []}
+            }
+        },
+        {
+            "body": {"stage": "cleared", "page": "/", "survivors": []},
+            "answer": {"step": 11, "steps": 12, "next": "accept", "instruction": {"do": "accept"}}
+        },
+        {
+            "body": {
+                "stage": "accept",
+                "page": "/",
+                "gated": {
+                    "before": {"scripts": {"marketing": 1}, "embeds": {"marketing": 1}},
+                    "after": {"scripts": {}, "embeds": {}}
+                },
+                "consent": {"id": "0b6f4e3c-8a7d-4f21-b6c9-1d2e3f4a5b6c", "method": "accept_all", "revision": 1},
+                "receipt": true
+            },
+            "answer": {"step": 12, "steps": 12, "next": "gpc", "instruction": {"do": "simulate_signal"}}
+        },
+        {
+            "body": {
+                "stage": "gpc",
+                "page": "/",
+                "consent": {"id": "5a4b3c2d-1e0f-4a9b-8c7d-6e5f4a3b2c1d", "method": "gpc", "revision": 1},
+                "banner": false,
+                "notice": true
+            },
+            "answer": {"step": 12, "steps": 12, "next": "", "instruction": {"do": "finish"}}
+        }
+    ],
+    "results": {
+        "banner": "passed",
+        "before": "passed",
+        "reject": "passed",
+        "accept": "passed",
+        "record": "passed",
+        "gpc": "passed"
+    },
+    "recordedConsentId": "0b6f4e3c-8a7d-4f21-b6c9-1d2e3f4a5b6c",
+    "outOfOrder": {
+        "afterStep": 1,
+        "body": {"stage": "accept", "page": "/"},
+        "status": 400,
+        "answer": {"error": "invalid"}
+    },
+    "refused": {
+        "token": "awvG1IfnPlMzXd2k-zDfGF8ybpmV7pxz_97pXDd9j24",
+        "body": {"stage": "start", "page": "/"},
+        "status": 403,
+        "answer": {"error": "refused"}
+    }
+}

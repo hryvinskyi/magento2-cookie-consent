@@ -1,0 +1,47 @@
+{
+  "input": "The inert templates the storefront prints at the end of the page for the consent UI modules, and what each layer of a template carries that the modules rely on. A layer is an element with data-cc-layer directly inside the template's content, with the class hryvinskyi-cc. Its own role attribute is the role given (none when empty), and its data-consent-source the source given (none when empty). The data-consent-text slots inside it are empty and come in the order given, so do its data-consent-action hooks; each attribute under hooks is carried by one element inside it. No element carries a style attribute, and no template holds a script.",
+  "templates": [
+    {
+      "id": "hryvinskyi-cookie-consent-banner",
+      "layers": [
+        {
+          "layer": "banner",
+          "role": "",
+          "source": "banner",
+          "slots": ["title", "message", "link", "accept", "reject", "choose"],
+          "actions": ["accept-all", "reject-all", "preferences"],
+          "hooks": ["data-cc-panel", "data-cc-privacy"]
+        },
+        {
+          "layer": "notice",
+          "role": "status",
+          "source": "banner",
+          "slots": ["notice"],
+          "actions": ["preferences"],
+          "hooks": ["data-cc-dismiss"]
+        }
+      ]
+    },
+    {
+      "id": "hryvinskyi-cookie-consent-trigger",
+      "layers": [
+        {
+          "layer": "trigger",
+          "role": "",
+          "source": "",
+          "slots": [],
+          "actions": ["preferences"],
+          "hooks": []
+        },
+        {
+          "layer": "toast",
+          "role": "status",
+          "source": "",
+          "slots": ["saved"],
+          "actions": [],
+          "hooks": []
+        }
+      ]
+    }
+  ]
+}

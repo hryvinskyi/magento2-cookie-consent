@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="hryvinskyi_cookie_consent_reconcile_snapshots"
+             instance="Hryvinskyi\CookieConsent\Cron\ReconcileSnapshots" method="execute">
+            <schedule>*/5 * * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_prune_observations"
+             instance="Hryvinskyi\CookieConsent\Cron\PruneObservations" method="execute">
+            <schedule>17 3 * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_prune_tracker_changes"
+             instance="Hryvinskyi\CookieConsent\Cron\PruneTrackerChanges" method="execute">
+            <schedule>29 3 * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_purge_records"
+             instance="Hryvinskyi\CookieConsent\Cron\PurgeRecords" method="execute">
+            <schedule>43 2 * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_aggregate_statistics"
+             instance="Hryvinskyi\CookieConsent\Cron\AggregateStatistics" method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_prune_check_runs"
+             instance="Hryvinskyi\CookieConsent\Cron\PruneCheckRuns" method="execute">
+            <schedule>51 3 * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_prune_rule_hits"
+             instance="Hryvinskyi\CookieConsent\Cron\PruneRuleHits" method="execute">
+            <schedule>5 4 * * *</schedule>
+        </job>
+    </group>
+    <group id="hryvinskyi_cookie_consent_advising">
+        <job name="hryvinskyi_cookie_consent_advise_waiting"
+             instance="Hryvinskyi\CookieConsent\Cron\AdviseWaiting" method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+    </group>
+    <group id="hryvinskyi_cookie_consent_export">
+        <job name="hryvinskyi_cookie_consent_export_records"
+             instance="Hryvinskyi\CookieConsent\Cron\ExportRecords" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="hryvinskyi_cookie_consent_clean_exports"
+             instance="Hryvinskyi\CookieConsent\Cron\CleanExports" method="execute">
+            <schedule>37 * * * *</schedule>
+        </job>
+    </group>
+</config>

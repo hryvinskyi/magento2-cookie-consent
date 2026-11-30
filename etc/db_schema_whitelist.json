@@ -1,0 +1,423 @@
+{
+    "hryvinskyi_cookie_consent_category": {
+        "column": {
+            "category_id": true,
+            "code": true,
+            "is_essential": true,
+            "is_active": true,
+            "sort_order": true,
+            "name_phrase": true,
+            "description_phrase": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_CATEGORY_CODE": true
+        }
+    },
+    "hryvinskyi_cookie_consent_category_text": {
+        "column": {
+            "category_id": true,
+            "store_id": true,
+            "name": true,
+            "description": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_CATEGORY_TEXT_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_FE5DE0AD383DF28C46E6D8604191F8B4": true,
+            "HRYVINSKYI_COOKIE_CONSENT_CATEGORY_TEXT_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "hryvinskyi_cookie_consent_revision": {
+        "column": {
+            "revision": true,
+            "cause": true,
+            "detail": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_snapshot": {
+        "column": {
+            "snapshot_id": true,
+            "store_id": true,
+            "hash": true,
+            "revision": true,
+            "document": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_SNAPSHOT_STORE_ID_HASH": true
+        }
+    },
+    "hryvinskyi_cookie_consent_tracker": {
+        "column": {
+            "tracker_id": true,
+            "pattern": true,
+            "storage_kind": true,
+            "category_code": true,
+            "provider": true,
+            "provider_url": true,
+            "is_required": true,
+            "origin": true,
+            "confidence": true,
+            "is_reviewed": true,
+            "purpose_phrase": true,
+            "retention_phrase": true,
+            "source": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_TRACKER_CATEGORY_CODE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_TRACKER_STORAGE_KIND_PATTERN": true,
+            "FK_1CD8DE8427C54D7CF328B7858D7C56A0": true
+        }
+    },
+    "hryvinskyi_cookie_consent_tracker_text": {
+        "column": {
+            "tracker_id": true,
+            "store_id": true,
+            "purpose": true,
+            "retention": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_TRACKER_TEXT_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_FB21CE76B189C4EC9A0E859486988B41": true,
+            "HRYVINSKYI_COOKIE_CONSENT_TRACKER_TEXT_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "hryvinskyi_cookie_consent_tracker_change": {
+        "column": {
+            "change_id": true,
+            "tracker_id": true,
+            "storage_kind": true,
+            "pattern": true,
+            "change_kind": true,
+            "revision": true,
+            "changed_at": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_TRACKER_CHANGE_REVISION_TRACKER_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_rule": {
+        "column": {
+            "rule_id": true,
+            "target": true,
+            "pattern": true,
+            "category_code": true,
+            "label": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true,
+            "has_placeholder": true,
+            "placeholder_title": true,
+            "provider": true,
+            "origin": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_RULE_CATEGORY_CODE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RULE_TARGET_PATTERN": true,
+            "FK_C870CF575AA656C418C34E209DD09000": true
+        }
+    },
+    "hryvinskyi_cookie_consent_rule_pattern": {
+        "column": {
+            "pattern_id": true,
+            "rule_id": true,
+            "target": true,
+            "pattern": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_RULE_PATTERN_RULE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RULE_PATTERN_TARGET_PATTERN": true,
+            "FK_96DF4F37B6B7AEA34CB8F283735A22D1": true
+        }
+    },
+    "hryvinskyi_cookie_consent_record": {
+        "column": {
+            "record_id": true,
+            "consent_id": true,
+            "replaces_id": true,
+            "store_id": true,
+            "policy_hash": true,
+            "revision": true,
+            "method": true,
+            "granted_codes": true,
+            "decided_at": true,
+            "recorded_at": true,
+            "ip": true,
+            "user_agent": true,
+            "is_test": true,
+            "source": true,
+            "page": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_RECORDED_AT": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_STORE_ID_RECORDED_AT": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_STORE_ID_POLICY_HASH": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_REPLACES_ID": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_METHOD_RECORDED_AT": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_STORE_ID_METHOD_RECORDED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_CONSENT_ID": true
+        }
+    },
+    "hryvinskyi_cookie_consent_observation": {
+        "column": {
+            "observation_id": true,
+            "storage_kind": true,
+            "name": true,
+            "status": true,
+            "evidence": true,
+            "days_seen": true,
+            "first_seen_on": true,
+            "last_seen_on": true,
+            "path": true,
+            "initiator": true,
+            "tracker_id": true,
+            "is_auto_barred": true,
+            "decided_at": true,
+            "decided_by": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "IDX_58F6624208D1F366B1056682A42C4978": true,
+            "HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STATUS_LAST_SEEN_ON": true,
+            "HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_TRACKER_ID": true,
+            "HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STATUS_DECIDED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STORAGE_KIND_NAME": true,
+            "FK_4BC9E9451CCD54E4393C10E1024C70B7": true
+        }
+    },
+    "hryvinskyi_cookie_consent_suggestion": {
+        "column": {
+            "observation_id": true,
+            "advisor": true,
+            "attempts": true,
+            "last_asked_on": true,
+            "has_suggestion": true,
+            "category_code": true,
+            "pattern": true,
+            "provider": true,
+            "provider_url": true,
+            "purpose": true,
+            "retention": true,
+            "confidence": true,
+            "is_estimated": true,
+            "created_at": true,
+            "updated_at": true,
+            "auto_declared_on": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_4BF0D8C41FC7D6B00FA13D1EC0750F5C": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_SUGGESTION_AUTO_DECLARED_ON": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_decision": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "method": true,
+            "decisions": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_grant": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "category_code": true,
+            "grants": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_visit": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "kind": true,
+            "visits": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_watermark": {
+        "column": {
+            "code": true,
+            "record_id": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_check_run": {
+        "column": {
+            "run_id": true,
+            "store_id": true,
+            "admin_user_id": true,
+            "token_hash": true,
+            "status": true,
+            "stage": true,
+            "fingerprint": true,
+            "observations": true,
+            "results": true,
+            "created_at": true,
+            "reported_at": true,
+            "finished_at": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_CHECK_RUN_STORE_ID_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_COOKIE_CONSENT_CHECK_RUN_TOKEN_HASH": true,
+            "HRYVINSKYI_COOKIE_CONSENT_CHECK_RUN_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "hryvinskyi_cookie_consent_record_export": {
+        "column": {
+            "export_id": true,
+            "admin_user_id": true,
+            "status": true,
+            "filters": true,
+            "total": true,
+            "total_capped": true,
+            "done": true,
+            "cursor_id": true,
+            "file": true,
+            "created_at": true,
+            "updated_at": true,
+            "ready_at": true,
+            "expires_at": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_EXPORT_ADMIN_USER_ID_STATUS": true,
+            "HRYVINSKYI_COOKIE_CONSENT_RECORD_EXPORT_STATUS_UPDATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_observation_day": {
+        "column": {
+            "observation_id": true,
+            "day": true,
+            "store_id": true,
+            "state": true,
+            "sightings": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_DAY_DAY": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_756A23B319185A9193C5CB19C2FECA81": true
+        }
+    },
+    "hryvinskyi_cookie_consent_observation_page": {
+        "column": {
+            "observation_id": true,
+            "path": true,
+            "sightings": true,
+            "last_seen_on": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_PAGE_LAST_SEEN_ON": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_C236342EA7D00901CBBD1B2326AE4ECE": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_observation_report": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "reports": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_rule_hit": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "rule_id": true,
+            "hits": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_STAT_RULE_HIT_RULE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_7CE2D9244590653AD592ED3F94ABEC65": true
+        }
+    },
+    "hryvinskyi_cookie_consent_rule_seen": {
+        "column": {
+            "rule_id": true,
+            "address_hash": true,
+            "address": true,
+            "paths": true,
+            "more_paths": true,
+            "sightings": true,
+            "last_seen_on": true
+        },
+        "index": {
+            "HRYVINSKYI_COOKIE_CONSENT_RULE_SEEN_LAST_SEEN_ON": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_9B2E0E7DFFDB825BF02234780B30CEA6": true
+        }
+    },
+    "hryvinskyi_cookie_consent_stat_hit_report": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "reports": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

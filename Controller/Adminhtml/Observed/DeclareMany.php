@@ -1,0 +1,68 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+namespace Hryvinskyi\CookieConsent\Controller\Adminhtml\Observed;
+
+use Hryvinskyi\AdminSetupWizard\Api\Http\JsonAnswerInterface;
+use Hryvinskyi\AdminSetupWizard\Api\Http\JsonBodyInterface;
+use Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservedLinks;
+use Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservedWrites;
+use Hryvinskyi\CookieConsent\Model\Admin\Observed\SignedInAdminName;
+use Magento\Backend\App\Action;
+use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
+use Magento\Framework\Controller\Result\Json;
+
+/**
+ * Declares the selected observations in one category, each by its observed name and without a rule
+ *
+ * `{"ids", "category"}` in, `{"outcomes", "counts"}` out (see ObservedWrites): each observation on its own, so one
+ * refused does not stop the others. The signed-in admin is the actor. The admin's form key travels in the query
+ * string; a body of the wrong shape answers 400 `{"error": "body"}`.
+ */
+class DeclareMany extends Action implements HttpPostActionInterface
+{
+    public const ADMIN_RESOURCE = 'Hryvinskyi_CookieConsent::observed';
+
+    /** The route path an address of this endpoint is built from: the route id, never the front name */
+    public const ROUTE = ObservedLinks::DECLARE_MANY_ROUTE;
+
+    /**
+     * @param Context $context
+     * @param JsonBodyInterface $jsonBody
+     * @param ObservedWrites $writes
+     * @param SignedInAdminName $admin
+     * @param JsonAnswerInterface $jsonAnswer
+     */
+    public function __construct(
+        Context $context,
+        private readonly JsonBodyInterface $jsonBody,
+        private readonly ObservedWrites $writes,
+        private readonly SignedInAdminName $admin,
+        private readonly JsonAnswerInterface $jsonAnswer
+    ) {
+        parent::__construct($context);
+    }
+
+    /**
+     * Declare each and answer the outcomes
+     *
+     * @return Json
+     */
+    public function execute(): Json
+    {
+        return $this->jsonAnswer->answer(
+            'cookie_consent.observed.declare_many',
+            fn (): array => $this->writes->declareMany(
+                $this->jsonBody->read($this->getRequest()),
+                $this->admin->name()
+            )
+        );
+    }
+}

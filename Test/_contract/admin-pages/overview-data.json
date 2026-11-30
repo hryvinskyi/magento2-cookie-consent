@@ -1,0 +1,328 @@
+{
+    "data": {
+        "stores": [
+            {
+                "id": 1,
+                "name": "English",
+                "website": "Main Website",
+                "locale": "en_GB"
+            },
+            {
+                "id": 2,
+                "name": "Deutsch",
+                "website": "Main Website",
+                "locale": "de_DE"
+            },
+            {
+                "id": 3,
+                "name": "Trade",
+                "website": "Wholesale",
+                "locale": "en_GB"
+            }
+        ],
+        "links": {
+            "setup": "https://admin.test/admin/hryvinskyi_setup_wizard/wizard/index/id/cookie_consent/key/0a1b2c/",
+            "observed": "https://admin.test/admin/cookieconsent/observed/index/key/0a1b2c/",
+            "records": "https://admin.test/admin/cookieconsent/records/index/key/0a1b2c/",
+            "settings": "https://admin.test/admin/admin/system_config/edit/section/hryvinskyi_cookie_consent/key/0a1b2c/"
+        },
+        "status": {
+            "live": true,
+            "liveStoreViews": 3,
+            "switchedOnAt": 1791969120,
+            "setUp": true,
+            "setupFinishedAt": 1791969120,
+            "revision": 4,
+            "revisionSince": 1793613600,
+            "facts": [
+                {
+                    "code": "revision",
+                    "label": "Revision",
+                    "value": "4, since 2 November"
+                },
+                {
+                    "code": "lifetime",
+                    "label": "A choice lasts",
+                    "value": "12 months"
+                },
+                {
+                    "code": "layout",
+                    "label": "Layout",
+                    "value": "Corner box, light"
+                },
+                {
+                    "code": "storefront_check",
+                    "label": "Storefront check",
+                    "value": "Passed 12 days ago"
+                }
+            ]
+        },
+        "attention": [
+            {
+                "code": "set_without_consent",
+                "severity": "error",
+                "title": "4 trackers are set without consent",
+                "detail": "Seen in the last 7 days and not in the declaration.",
+                "action": {
+                    "label": "Open Observed",
+                    "url": "https://admin.test/admin/cookieconsent/observed/index/key/0a1b2c/"
+                }
+            },
+            {
+                "code": "store_texts",
+                "severity": "warning",
+                "title": "Deutsch shows the English texts",
+                "detail": "The store view has a German locale and no texts of its own.",
+                "action": {
+                    "label": "Open Texts",
+                    "url": "https://admin.test/admin/hryvinskyi_setup_wizard/wizard/index/id/cookie_consent/key/0a1b2c/"
+                }
+            },
+            {
+                "code": "trackers_after_revision",
+                "severity": "warning",
+                "title": "2 trackers were added after revision 4",
+                "detail": "Visitors who chose before 6 November have not been asked about them.",
+                "action": {
+                    "label": "Ask everyone again",
+                    "url": "https://admin.test/admin/cookieconsent/declaration/index/key/0a1b2c/"
+                }
+            },
+            {
+                "code": "storefront_check",
+                "severity": "info",
+                "title": "The storefront check last ran 12 days ago",
+                "detail": "Run it after theme or extension updates.",
+                "action": {
+                    "label": "Run the check",
+                    "url": "https://admin.test/admin/hryvinskyi_setup_wizard/wizard/index/id/cookie_consent/key/0a1b2c/"
+                }
+            }
+        ],
+        "choices": {
+            "days": 7,
+            "from": "2026-11-08",
+            "to": "2026-11-14",
+            "storeId": null,
+            "basis": "visits",
+            "countingSince": 1788249600,
+            "hasNumbers": true,
+            "split": {
+                "total": 15480,
+                "acceptAll": 8065,
+                "custom": 1390,
+                "rejectAll": 4173,
+                "noChoice": 1852,
+                "acceptAllShare": 52,
+                "customShare": 9,
+                "rejectAllShare": 27,
+                "noChoiceShare": 12,
+                "privacySignal": 990,
+                "privacySignalShare": 6,
+                "hasNumbers": true
+            },
+            "categoryBase": 13628,
+            "categories": [
+                {
+                    "code": "preferences",
+                    "name": "Preferences",
+                    "granted": 8994,
+                    "share": 65
+                },
+                {
+                    "code": "statistics",
+                    "name": "Statistics",
+                    "granted": 8585,
+                    "share": 62
+                },
+                {
+                    "code": "marketing",
+                    "name": "Marketing",
+                    "granted": 8176,
+                    "share": 59
+                }
+            ],
+            "buckets": [
+                {
+                    "day": "2026-11-08",
+                    "lastDay": "2026-11-08",
+                    "split": {
+                        "total": 1933,
+                        "acceptAll": 1008,
+                        "custom": 173,
+                        "rejectAll": 521,
+                        "noChoice": 231,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 123,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "day": "2026-11-09",
+                    "lastDay": "2026-11-09",
+                    "split": {
+                        "total": 2319,
+                        "acceptAll": 1209,
+                        "custom": 208,
+                        "rejectAll": 625,
+                        "noChoice": 277,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 148,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "day": "2026-11-10",
+                    "lastDay": "2026-11-10",
+                    "split": {
+                        "total": 2126,
+                        "acceptAll": 1108,
+                        "custom": 191,
+                        "rejectAll": 573,
+                        "noChoice": 254,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 136,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "day": "2026-11-11",
+                    "lastDay": "2026-11-11",
+                    "split": {
+                        "total": 1740,
+                        "acceptAll": 907,
+                        "custom": 156,
+                        "rejectAll": 469,
+                        "noChoice": 208,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 111,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "day": "2026-11-12",
+                    "lastDay": "2026-11-12",
+                    "split": {
+                        "total": 2223,
+                        "acceptAll": 1159,
+                        "custom": 199,
+                        "rejectAll": 599,
+                        "noChoice": 266,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 142,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "day": "2026-11-13",
+                    "lastDay": "2026-11-13",
+                    "split": {
+                        "total": 2513,
+                        "acceptAll": 1310,
+                        "custom": 225,
+                        "rejectAll": 678,
+                        "noChoice": 300,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 160,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "day": "2026-11-14",
+                    "lastDay": "2026-11-14",
+                    "split": {
+                        "total": 2626,
+                        "acceptAll": 1364,
+                        "custom": 238,
+                        "rejectAll": 708,
+                        "noChoice": 316,
+                        "acceptAllShare": 52,
+                        "customShare": 9,
+                        "rejectAllShare": 27,
+                        "noChoiceShare": 12,
+                        "privacySignal": 170,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                }
+            ],
+            "stores": [
+                {
+                    "storeId": 1,
+                    "split": {
+                        "total": 9840,
+                        "acceptAll": 5412,
+                        "custom": 787,
+                        "rejectAll": 2460,
+                        "noChoice": 1181,
+                        "acceptAllShare": 55,
+                        "customShare": 8,
+                        "rejectAllShare": 25,
+                        "noChoiceShare": 12,
+                        "privacySignal": 640,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "storeId": 2,
+                    "split": {
+                        "total": 4410,
+                        "acceptAll": 1940,
+                        "custom": 529,
+                        "rejectAll": 1455,
+                        "noChoice": 486,
+                        "acceptAllShare": 44,
+                        "customShare": 12,
+                        "rejectAllShare": 33,
+                        "noChoiceShare": 11,
+                        "privacySignal": 300,
+                        "privacySignalShare": 6,
+                        "hasNumbers": true
+                    }
+                },
+                {
+                    "storeId": 3,
+                    "split": {
+                        "total": 1230,
+                        "acceptAll": 713,
+                        "custom": 74,
+                        "rejectAll": 258,
+                        "noChoice": 185,
+                        "acceptAllShare": 58,
+                        "customShare": 6,
+                        "rejectAllShare": 21,
+                        "noChoiceShare": 15,
+                        "privacySignal": 50,
+                        "privacySignalShare": 4,
+                        "hasNumbers": true
+                    }
+                }
+            ]
+        }
+    }
+}

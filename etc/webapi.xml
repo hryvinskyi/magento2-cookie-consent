@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!--
+        A visitor's decision, sent by the storefront script of anyone who decides: anonymous on purpose. The store is
+        the one the address names; the recorder decides again on the server, writes a consent id at most once and
+        bounds how fast a caller and a store may write.
+    -->
+    <route url="/V1/cookie-consent/decisions" method="POST">
+        <service class="Hryvinskyi\CookieConsent\Api\ConsentRecorderInterface" method="record"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!--
+        Storage names a visitor's browser found that no declared tracker matches: anonymous on purpose, and only ever
+        a browser's claim. The store is the one the address names; the service bounds how fast a caller and a store
+        may report, in windows apart from the decisions', and hands the inbox names only.
+    -->
+    <route url="/V1/cookie-consent/observations" method="POST">
+        <service class="Hryvinskyi\CookieConsent\Api\ObservationReportInterface" method="report"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!--
+        That a visit began, and its kind, sent once per browser session by a visitor's browser in the sample while
+        visit counting is on: anonymous on purpose, and the kind only. The store is the one the address names; the
+        service ignores test requests, bounds how fast a caller and a store may report, in windows apart from the
+        decisions' and the observations', and decides on its own what a report weighs.
+    -->
+    <route url="/V1/cookie-consent/visits" method="POST">
+        <service class="Hryvinskyi\CookieConsent\Api\VisitReportInterface" method="report"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!--
+        Which of the merchant's stored blocking rules held something back, sent at most once per rule and session by a
+        visitor's browser in the sample: anonymous on purpose, rule ids and held-back addresses only. The service
+        ignores test requests, cuts query strings and fragments, drops ids that name no stored rule, bounds how fast a
+        caller and a store may report in windows of its own, and decides on its own what a report weighs.
+    -->
+    <route url="/V1/cookie-consent/rule-hits" method="POST">
+        <service class="Hryvinskyi\CookieConsent\Api\RuleHitReportInterface" method="report"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

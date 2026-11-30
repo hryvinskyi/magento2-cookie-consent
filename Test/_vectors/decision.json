@@ -1,0 +1,73 @@
+{
+  "policies": {
+    "standard": {
+      "model": "opt_in",
+      "revision": 7,
+      "lifetime": 15552000,
+      "categories": [
+        {"code": "necessary", "essential": true},
+        {"code": "preferences", "essential": false},
+        {"code": "statistics", "essential": false},
+        {"code": "marketing", "essential": false}
+      ]
+    },
+    "essential_last": {
+      "model": "opt_out",
+      "revision": 3,
+      "lifetime": 86400,
+      "categories": [
+        {"code": "statistics", "essential": false},
+        {"code": "marketing", "essential": false},
+        {"code": "necessary", "essential": true}
+      ]
+    },
+    "essential_only": {
+      "model": "notice",
+      "revision": 999999999,
+      "lifetime": 1,
+      "categories": [
+        {"code": "necessary", "essential": true}
+      ]
+    }
+  },
+  "cases": [
+    {"policy": "standard", "method": "accept_all", "chosen": [], "granted": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "standard", "method": "accept_all", "chosen": ["advertising"], "granted": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "standard", "method": "accept_all", "chosen": ["Not a code"], "granted": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "standard", "method": "reject_all", "chosen": [], "granted": ["necessary"]},
+    {"policy": "standard", "method": "reject_all", "chosen": ["marketing", "statistics"], "granted": ["necessary"]},
+    {"policy": "standard", "method": "withdraw", "chosen": ["statistics"], "granted": ["necessary"]},
+    {"policy": "standard", "method": "withdraw", "chosen": ["advertising"], "granted": ["necessary"]},
+    {"policy": "standard", "method": "gpc", "chosen": [], "granted": ["necessary"]},
+    {"policy": "standard", "method": "gpc", "chosen": ["marketing"], "granted": ["necessary"]},
+    {"policy": "standard", "method": "custom", "chosen": [], "granted": ["necessary"]},
+    {"policy": "standard", "method": "custom", "chosen": ["necessary"], "granted": ["necessary"]},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics"], "granted": ["necessary", "statistics"]},
+    {"policy": "standard", "method": "custom", "chosen": ["marketing", "preferences"], "granted": ["necessary", "preferences", "marketing"]},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics", "statistics"], "granted": ["necessary", "statistics"]},
+    {"policy": "standard", "method": "custom", "chosen": ["marketing", "statistics", "preferences", "necessary"], "granted": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics"], "id": "00000000-0000-4000-8000-000000000000", "decidedAt": 1000000000, "granted": ["necessary", "statistics"]},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics"], "id": "ffffffff-ffff-4fff-bfff-ffffffffffff", "decidedAt": 9999999999, "granted": ["necessary", "statistics"]},
+    {"policy": "essential_last", "method": "accept_all", "chosen": [], "granted": ["statistics", "marketing", "necessary"]},
+    {"policy": "essential_last", "method": "custom", "chosen": ["statistics"], "granted": ["statistics", "necessary"]},
+    {"policy": "essential_last", "method": "reject_all", "chosen": [], "granted": ["necessary"]},
+    {"policy": "essential_only", "method": "accept_all", "chosen": [], "granted": ["necessary"]},
+    {"policy": "essential_only", "method": "custom", "chosen": ["necessary"], "granted": ["necessary"]},
+    {"policy": "standard", "method": "custom", "chosen": ["advertising"], "error": "unknown_code"},
+    {"policy": "essential_only", "method": "custom", "chosen": ["statistics"], "error": "unknown_code"},
+    {"policy": "standard", "method": "custom", "chosen": ["Marketing"], "error": "invalid_code"},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics", "1st"], "error": "invalid_code"},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics", ""], "error": "invalid_code"},
+    {"policy": "standard", "method": "custom", "chosen": ["advertising", "Marketing"], "error": "unknown_code"},
+    {"policy": "standard", "method": "custom", "chosen": ["Marketing", "advertising"], "error": "invalid_code"},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics"], "id": "3F2B8A5E-9C1D-4E7A-B1F0-2D6C8E4A7B90", "error": "invalid_id"},
+    {"policy": "standard", "method": "accept_all", "chosen": [], "id": "3f2b8a5e-9c1d-1e7a-b1f0-2d6c8e4a7b90", "error": "invalid_id"},
+    {"policy": "standard", "method": "reject_all", "chosen": [], "id": "", "error": "invalid_id"},
+    {"policy": "standard", "method": "custom", "chosen": ["statistics"], "decidedAt": 999999999, "error": "invalid_time"},
+    {"policy": "standard", "method": "withdraw", "chosen": [], "decidedAt": 10000000000, "error": "invalid_time"},
+    {"policy": "standard", "method": "gpc", "chosen": [], "decidedAt": 0, "error": "invalid_time"},
+    {"policy": "standard", "method": "custom", "chosen": ["Marketing"], "id": "not-a-uuid", "decidedAt": 1794, "error": "invalid_id"},
+    {"policy": "standard", "method": "custom", "chosen": ["advertising"], "decidedAt": 1794, "error": "invalid_time"},
+    {"policy": "standard", "method": "custom", "chosen": ["advertising"], "id": "not-a-uuid", "error": "invalid_id"}
+  ]
+}

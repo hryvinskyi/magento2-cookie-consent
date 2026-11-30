@@ -1,0 +1,80 @@
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/*
+ * The banner preview at the top of the Banner fieldset, in the stock admin theme: a grey panel holding the bar of
+ * segmented choices, the scaled frame and a note. The frame's own document carries the storefront's styles; nothing
+ * here reaches into it.
+ */
+.hcc-config-preview {
+    background: #f8f8f8;
+    border: 1px solid #e3e3e3;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0 0 26px;
+    padding: 16px;
+}
+
+.hcc-config-preview__bar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+.hcc-config-preview__title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hcc-config-preview__group {
+    display: inline-flex;
+    padding-left: 1px;
+}
+
+.hcc-config-preview__option {
+    background: #e3e3e3;
+    border: 1px solid #adadad;
+    border-radius: 0;
+    color: #514943;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-left: -1px;
+    padding: 5px 11px;
+}
+
+.hcc-config-preview__option[aria-pressed='true'] {
+    background: #514943;
+    color: #ffffff;
+}
+
+.hcc-config-preview__option:focus-visible {
+    outline: 2px solid #007bdb;
+    outline-offset: 1px;
+    position: relative;
+}
+
+.hcc-config-preview__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.hcc-config-preview__note {
+    color: #808080;
+    font-size: 12px;
+    margin: 0;
+}
+
+.hcc-preview__failure {
+    color: #303030;
+    font-size: 14px;
+    margin: 0;
+}

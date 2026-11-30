@@ -1,0 +1,466 @@
+{
+  "gates": {
+    "input": "A store whose policy holds four active categories in this display order: necessary, the essential one, then preferences, statistics and marketing. The slice is their codes in the same order.",
+    "policy": {
+      "model": "opt_in",
+      "revision": 7,
+      "lifetime": 31536000,
+      "categories": [
+        {
+          "code": "necessary",
+          "essential": true
+        },
+        {
+          "code": "preferences",
+          "essential": false
+        },
+        {
+          "code": "statistics",
+          "essential": false
+        },
+        {
+          "code": "marketing",
+          "essential": false
+        }
+      ]
+    },
+    "slice": [
+      "necessary",
+      "preferences",
+      "statistics",
+      "marketing"
+    ]
+  },
+  "guard-script": {
+    "input": "Five blocking rules of the store, in the order its rule set is built from: a script host, an inline-text fragment, a frame address with a path, a script host behind a wildcard and a frame host. The slice lists under rules the rules for script and frame addresses, as {target, pattern, category, label} in the same order, with the stored rule's id as a number under id for the rules the merchant stored (the script host and the frame host here; ids 7 and 12) and none for a contributed rule; the inline-text rule (stored, id 9) is left out, because the script guard judges no text a script creates. Under holds, an element a page creates under a consent that allows only the essential category, the address it gives it, and the category it is held back by with the label written on it, or null when no rule names the address. The store lists two never-block lines under its base path, a store code; the slice carries them under skip as the absolute paths the browser compares the page's path with, and on the page under skipped the guard holds nothing back.",
+    "base": "/de/",
+    "lines": [
+      "/checkout",
+      "/customer/account/"
+    ],
+    "skipped": "/de/checkout/onepage/success",
+    "rules": [
+      {
+        "target": "script_src",
+        "pattern": "tracker.example",
+        "category": "marketing",
+        "label": "Advertising",
+        "id": 7
+      },
+      {
+        "target": "script_inline",
+        "pattern": "statsQueue.push(",
+        "category": "statistics",
+        "label": "",
+        "id": 9
+      },
+      {
+        "target": "embed_src",
+        "pattern": "www.video.example/embed/",
+        "category": "marketing",
+        "label": "Video player"
+      },
+      {
+        "target": "script_src",
+        "pattern": "*.stats.example",
+        "category": "statistics",
+        "label": ""
+      },
+      {
+        "target": "embed_src",
+        "pattern": "maps.example",
+        "category": "preferences",
+        "label": "Map",
+        "id": 12
+      }
+    ],
+    "slice": {
+      "rules": [
+        {
+          "target": "script_src",
+          "pattern": "tracker.example",
+          "category": "marketing",
+          "label": "Advertising",
+          "id": 7
+        },
+        {
+          "target": "embed_src",
+          "pattern": "www.video.example/embed/",
+          "category": "marketing",
+          "label": "Video player"
+        },
+        {
+          "target": "script_src",
+          "pattern": "*.stats.example",
+          "category": "statistics",
+          "label": ""
+        },
+        {
+          "target": "embed_src",
+          "pattern": "maps.example",
+          "category": "preferences",
+          "label": "Map",
+          "id": 12
+        }
+      ],
+      "skip": [
+        "/de/checkout",
+        "/de/customer/account/"
+      ]
+    },
+    "holds": [
+      {
+        "element": "script",
+        "address": "https://tracker.example/t.js?id=1",
+        "category": "marketing",
+        "label": ""
+      },
+      {
+        "element": "script",
+        "address": "https://cdn.stats.example/s.js",
+        "category": "statistics",
+        "label": ""
+      },
+      {
+        "element": "iframe",
+        "address": "https://www.video.example/embed/abc",
+        "category": "marketing",
+        "label": "Video player"
+      },
+      {
+        "element": "iframe",
+        "address": "https://maps.example/embed?q=shop",
+        "category": "preferences",
+        "label": "Map"
+      },
+      {
+        "element": "script",
+        "address": "https://cdn.example/library.js",
+        "category": null,
+        "label": ""
+      },
+      {
+        "element": "iframe",
+        "address": "https://www.video.example/watch/abc",
+        "category": null,
+        "label": ""
+      }
+    ]
+  },
+  "rule": {
+    "input": "The rule library has no settings of its own. Its slice is empty, and an empty slice is not printed: a page that carries the script guard has no rule key among its slices and still builds the guard's rule set from the library.",
+    "slice": []
+  },
+  "pattern": {
+    "input": "Twelve stored trackers, in the order they were stored: two required cookies of the essential category; an essential cookie, stats_consent, whose name the broader statistics pattern stats_* would also match; statistics, marketing and preferences cookies and storage keys, exact and with wildcards; an IndexedDB database and a tracking image, which no script on the page can see; and legacy_*, a cookie of a category the store's policy does not hold. The slice lists the trackers a script can see, essential ones and the unknown category's included, as [pattern, kind, category code] in the stored order; the other two are left out. Under resolves, names a matcher built from the slice resolves, and the category whose tracker wins each, or null when no tracker matches.",
+    "trackers": [
+      {
+        "pattern": "hryvinskyi_cookie_consent",
+        "kind": "cookie",
+        "category": "necessary",
+        "required": true
+      },
+      {
+        "pattern": "form_key",
+        "kind": "cookie",
+        "category": "necessary",
+        "required": true
+      },
+      {
+        "pattern": "stats_consent",
+        "kind": "cookie",
+        "category": "necessary",
+        "required": false
+      },
+      {
+        "pattern": "stats_*",
+        "kind": "cookie",
+        "category": "statistics",
+        "required": false
+      },
+      {
+        "pattern": "stats_uid",
+        "kind": "cookie",
+        "category": "statistics",
+        "required": false
+      },
+      {
+        "pattern": "ads_click_*",
+        "kind": "cookie",
+        "category": "marketing",
+        "required": false
+      },
+      {
+        "pattern": "recently_viewed",
+        "kind": "local_storage",
+        "category": "preferences",
+        "required": false
+      },
+      {
+        "pattern": "ads_*",
+        "kind": "local_storage",
+        "category": "marketing",
+        "required": false
+      },
+      {
+        "pattern": "ab_test",
+        "kind": "session_storage",
+        "category": "statistics",
+        "required": false
+      },
+      {
+        "pattern": "offline_catalog",
+        "kind": "indexed_db",
+        "category": "preferences",
+        "required": false
+      },
+      {
+        "pattern": "ads_beacon",
+        "kind": "pixel",
+        "category": "marketing",
+        "required": false
+      },
+      {
+        "pattern": "legacy_*",
+        "kind": "cookie",
+        "category": "retired",
+        "required": false
+      }
+    ],
+    "slice": [
+      [
+        "hryvinskyi_cookie_consent",
+        "cookie",
+        "necessary"
+      ],
+      [
+        "form_key",
+        "cookie",
+        "necessary"
+      ],
+      [
+        "stats_consent",
+        "cookie",
+        "necessary"
+      ],
+      [
+        "stats_*",
+        "cookie",
+        "statistics"
+      ],
+      [
+        "stats_uid",
+        "cookie",
+        "statistics"
+      ],
+      [
+        "ads_click_*",
+        "cookie",
+        "marketing"
+      ],
+      [
+        "recently_viewed",
+        "local_storage",
+        "preferences"
+      ],
+      [
+        "ads_*",
+        "local_storage",
+        "marketing"
+      ],
+      [
+        "ab_test",
+        "session_storage",
+        "statistics"
+      ],
+      [
+        "legacy_*",
+        "cookie",
+        "retired"
+      ]
+    ],
+    "resolves": [
+      {
+        "name": "stats_consent",
+        "kind": "cookie",
+        "category": "necessary"
+      },
+      {
+        "name": "stats_ABC",
+        "kind": "cookie",
+        "category": "statistics"
+      },
+      {
+        "name": "stats_uid",
+        "kind": "cookie",
+        "category": "statistics"
+      },
+      {
+        "name": "ads_click_42",
+        "kind": "cookie",
+        "category": "marketing"
+      },
+      {
+        "name": "form_key",
+        "kind": "cookie",
+        "category": "necessary"
+      },
+      {
+        "name": "legacy_cart",
+        "kind": "cookie",
+        "category": "retired"
+      },
+      {
+        "name": "unknown_name",
+        "kind": "cookie",
+        "category": null
+      },
+      {
+        "name": "recently_viewed",
+        "kind": "local_storage",
+        "category": "preferences"
+      },
+      {
+        "name": "ads_slot",
+        "kind": "local_storage",
+        "category": "marketing"
+      },
+      {
+        "name": "ab_test",
+        "kind": "session_storage",
+        "category": "statistics"
+      },
+      {
+        "name": "ab_test",
+        "kind": "cookie",
+        "category": null
+      }
+    ]
+  },
+  "native": {
+    "input": "A store of the second website with this module on and the platform's cookie restriction mode on, shipped lifetime stored as text, no category chosen for the signal, and a session cookie configured for the domain shop.example without a leading dot and for the path /, on a secure store. The policy is the gates entry's: one essential category, then preferences, statistics and marketing. The slice names the platform's cookie, the website's id, the lifetime in seconds, the path, the domain with the leading dot the platform's script adds, the secure flag, Lax, and every non-essential category of the policy as required.",
+    "settings": {
+      "enabled": true,
+      "restrictionMode": true,
+      "lifetime": "31536000",
+      "chosen": "",
+      "websiteId": 2,
+      "sessionPath": "/",
+      "sessionDomain": "shop.example",
+      "sessionSecure": true
+    },
+    "policy": {
+      "model": "opt_in",
+      "revision": 7,
+      "lifetime": 31536000,
+      "categories": [
+        {
+          "code": "necessary",
+          "essential": true
+        },
+        {
+          "code": "preferences",
+          "essential": false
+        },
+        {
+          "code": "statistics",
+          "essential": false
+        },
+        {
+          "code": "marketing",
+          "essential": false
+        }
+      ]
+    },
+    "slice": {
+      "name": "user_allowed_save_cookie",
+      "websiteId": 2,
+      "lifetime": 31536000,
+      "path": "/",
+      "domain": ".shop.example",
+      "secure": true,
+      "sameSite": "Lax",
+      "required": [
+        "preferences",
+        "statistics",
+        "marketing"
+      ]
+    }
+  },
+  "observer": {
+    "input": "An installation whose inbox takes sightings and where a quarter of the browser sessions report what they see, the sample stored as the text a settings form saves. The slice is that share as a number. A session whose 32-bit draw lies below the share of 2^32 reports; one whose draw is that share of 2^32 or more sends nothing.",
+    "settings": {
+      "enabled": "1",
+      "sample": "0.25"
+    },
+    "slice": {
+      "sample": 0.25
+    }
+  },
+  "guard-cookie": {
+    "input": "A store whose cookie guard is strict, with no category chosen for undeclared names (the empty value a settings form saves), under the gates entry's policy: one essential category, then preferences, statistics and marketing. The slice is the mode, the category an undeclared name is treated as: the policy's last category in display order, marketing, and the prefix of the storefront check's session keys, which only a tester's browser holds. Under writes, a cookie a script writes that no tracker declares, the categories the visitor's consent allows, and whether the guard lets the write reach the document; every such name is reported.",
+    "settings": {
+      "mode": "strict",
+      "unknownCategory": ""
+    },
+    "policy": {
+      "model": "opt_in",
+      "revision": 7,
+      "lifetime": 31536000,
+      "categories": [
+        {
+          "code": "necessary",
+          "essential": true
+        },
+        {
+          "code": "preferences",
+          "essential": false
+        },
+        {
+          "code": "statistics",
+          "essential": false
+        },
+        {
+          "code": "marketing",
+          "essential": false
+        }
+      ]
+    },
+    "slice": {
+      "mode": "strict",
+      "unknown": "marketing",
+      "own": [
+        [
+          "session_storage",
+          "hryvinskyi-consent-check"
+        ]
+      ]
+    },
+    "writes": [
+      {
+        "name": "_undeclared_tracker",
+        "allowed": [
+          "necessary"
+        ],
+        "written": false
+      },
+      {
+        "name": "_undeclared_tracker",
+        "allowed": [
+          "necessary",
+          "preferences",
+          "statistics"
+        ],
+        "written": false
+      },
+      {
+        "name": "_undeclared_tracker",
+        "allowed": [
+          "necessary",
+          "marketing"
+        ],
+        "written": true
+      }
+    ]
+  }
+}

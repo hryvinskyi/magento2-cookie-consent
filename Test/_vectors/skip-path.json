@@ -1,0 +1,197 @@
+{
+  "input": "The pages on which nothing is held back. Each case gives the lines a store lists (each a path relative to the store's base address), the path of the store's base address, the absolute paths the server joins them into and prints for the browser, the path of a page's address, and whether that page is one of them. A page path matches a joined path when it equals it or starts with it followed by a slash; a trailing slash on either side is ignored; letters are compared case-sensitively and nothing is decoded.",
+  "cases": [
+    {
+      "name": "exact",
+      "lines": ["/checkout"],
+      "base": "/",
+      "paths": ["/checkout"],
+      "request": "/checkout",
+      "skipped": true
+    },
+    {
+      "name": "nested",
+      "lines": ["/checkout"],
+      "base": "/",
+      "paths": ["/checkout"],
+      "request": "/checkout/onepage/success",
+      "skipped": true
+    },
+    {
+      "name": "sibling prefix",
+      "lines": ["/checkout"],
+      "base": "/",
+      "paths": ["/checkout"],
+      "request": "/checkoutx",
+      "skipped": false
+    },
+    {
+      "name": "sibling prefix under a nested line",
+      "lines": ["/customer/account"],
+      "base": "/",
+      "paths": ["/customer/account"],
+      "request": "/customer/accounts/login",
+      "skipped": false
+    },
+    {
+      "name": "parent of a line",
+      "lines": ["/customer/account"],
+      "base": "/",
+      "paths": ["/customer/account"],
+      "request": "/customer",
+      "skipped": false
+    },
+    {
+      "name": "trailing slash on the page",
+      "lines": ["/checkout"],
+      "base": "/",
+      "paths": ["/checkout"],
+      "request": "/checkout/",
+      "skipped": true
+    },
+    {
+      "name": "trailing slash on the line",
+      "lines": ["/checkout/"],
+      "base": "/",
+      "paths": ["/checkout/"],
+      "request": "/checkout",
+      "skipped": true
+    },
+    {
+      "name": "trailing slash on the line, nested page",
+      "lines": ["/checkout/"],
+      "base": "/",
+      "paths": ["/checkout/"],
+      "request": "/checkout/cart",
+      "skipped": true
+    },
+    {
+      "name": "trailing slashes on both sides",
+      "lines": ["/checkout//"],
+      "base": "/",
+      "paths": ["/checkout//"],
+      "request": "/checkout/",
+      "skipped": true
+    },
+    {
+      "name": "letters compared case-sensitively",
+      "lines": ["/checkout"],
+      "base": "/",
+      "paths": ["/checkout"],
+      "request": "/Checkout",
+      "skipped": false
+    },
+    {
+      "name": "nothing decoded on the page",
+      "lines": ["/caf%C3%A9"],
+      "base": "/",
+      "paths": ["/caf%C3%A9"],
+      "request": "/caf%C3%A9/menu",
+      "skipped": true
+    },
+    {
+      "name": "an encoded slash is not a slash",
+      "lines": ["/a/b"],
+      "base": "/",
+      "paths": ["/a/b"],
+      "request": "/a%2Fb",
+      "skipped": false
+    },
+    {
+      "name": "store code in the base path",
+      "lines": ["/checkout"],
+      "base": "/de/",
+      "paths": ["/de/checkout"],
+      "request": "/de/checkout/cart",
+      "skipped": true
+    },
+    {
+      "name": "store code in the base path, page without it",
+      "lines": ["/checkout"],
+      "base": "/de/",
+      "paths": ["/de/checkout"],
+      "request": "/checkout",
+      "skipped": false
+    },
+    {
+      "name": "store code in the base path, page of another store",
+      "lines": ["/checkout"],
+      "base": "/de/",
+      "paths": ["/de/checkout"],
+      "request": "/en/checkout",
+      "skipped": false
+    },
+    {
+      "name": "sub-directory install with a store code",
+      "lines": ["/checkout", "/customer/account/login"],
+      "base": "/shop/de/",
+      "paths": ["/shop/de/checkout", "/shop/de/customer/account/login"],
+      "request": "/shop/de/customer/account/login/",
+      "skipped": true
+    },
+    {
+      "name": "base path without its trailing slash",
+      "lines": ["/checkout"],
+      "base": "/de",
+      "paths": ["/de/checkout"],
+      "request": "/de/checkout",
+      "skipped": true
+    },
+    {
+      "name": "several lines, the second matches",
+      "lines": ["/checkout", "/payment/return"],
+      "base": "/",
+      "paths": ["/checkout", "/payment/return"],
+      "request": "/payment/return/confirm",
+      "skipped": true
+    },
+    {
+      "name": "the root line covers every page of the store",
+      "lines": ["/"],
+      "base": "/de/",
+      "paths": ["/de/"],
+      "request": "/de/catalog/product/view",
+      "skipped": true
+    },
+    {
+      "name": "the root line covers the store's home page",
+      "lines": ["/"],
+      "base": "/de/",
+      "paths": ["/de/"],
+      "request": "/de",
+      "skipped": true
+    },
+    {
+      "name": "the root line covers no other store",
+      "lines": ["/"],
+      "base": "/de/",
+      "paths": ["/de/"],
+      "request": "/den/catalog",
+      "skipped": false
+    },
+    {
+      "name": "the root line at the root of the host",
+      "lines": ["/"],
+      "base": "/",
+      "paths": ["/"],
+      "request": "/",
+      "skipped": true
+    },
+    {
+      "name": "empty list",
+      "lines": [],
+      "base": "/",
+      "paths": [],
+      "request": "/",
+      "skipped": false
+    },
+    {
+      "name": "empty list, store code in the base path",
+      "lines": [],
+      "base": "/de/",
+      "paths": [],
+      "request": "/de/checkout",
+      "skipped": false
+    }
+  ]
+}

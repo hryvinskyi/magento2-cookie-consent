@@ -1,0 +1,65 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\Admin\BannerPreview;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The live preview at the top of the Banner fieldset: its bar of three choices, the stage the preview module draws the
+ * sample shop and the storefront banner in, and the configs the preview module and the field logic start from
+ *
+ * The first option of each group is the one shown at first. The page config is a JSON block the preview module finds
+ * inside the preview's element; the field logic is started on that element the platform's way. The view model arrives
+ * as a layout argument; without it, nothing is printed.
+ *
+ * @var Template $block
+ */
+$preview = $block->getData('preview');
+if (!$preview instanceof BannerPreview) {
+    return;
+}
+$escaper = $preview->escaper();
+$groups = [
+    'view' => [__('View'), ['banner' => __('Banner'), 'after' => __('After a choice')]],
+    'device' => [__('Device'), ['desktop' => __('Desktop'), 'phone' => __('Phone')]],
+    'shop' => [__('Shop page'), ['light' => __('Light shop'), 'dark' => __('Dark shop')]],
+];
+?>
+<link rel="stylesheet" href="<?= $escaper->escapeUrl($preview->stylesheet()) ?>">
+<div class="hcc-config-preview" id="<?= $escaper->escapeHtmlAttr(BannerPreview::ROOT_ID) ?>">
+    <div class="hcc-config-preview__bar">
+        <span class="hcc-config-preview__title"><?= $escaper->escapeHtml(__('Preview')) ?></span>
+        <?php foreach ($groups as $group => [$label, $options]): ?>
+            <span class="hcc-config-preview__group"
+                  role="group"
+                  aria-label="<?= $escaper->escapeHtmlAttr($label) ?>"
+                  data-hcc-preview-group="<?= $escaper->escapeHtmlAttr($group) ?>">
+                <?php $first = true; ?>
+                <?php foreach ($options as $value => $text): ?>
+                    <button type="button"
+                            class="hcc-config-preview__option"
+                            data-hcc-preview-value="<?= $escaper->escapeHtmlAttr($value) ?>"
+                            aria-pressed="<?= $first ? 'true' : 'false' ?>"><?=
+                                $escaper->escapeHtml($text)
+                            ?></button>
+                    <?php $first = false; ?>
+                <?php endforeach; ?>
+            </span>
+        <?php endforeach; ?>
+    </div>
+    <div class="hcc-config-preview__stage" data-hcc-preview-stage></div>
+    <p class="hcc-config-preview__note"><?=
+        $escaper->escapeHtml(__('Follows the fields below and the texts, saved or not.'))
+    ?></p>
+    <script type="application/json" data-role="hryvinskyi-cookie-consent-preview-config"><?=
+        /* @noEscape */ $preview->pageConfig()
+    ?></script>
+</div>
+<script type="text/x-magento-init"><?= /* @noEscape */ $preview->fieldsInit() ?></script>
+<?= /* @noEscape */ $preview->moduleScript() ?>

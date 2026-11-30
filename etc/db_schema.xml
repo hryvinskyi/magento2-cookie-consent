@@ -1,0 +1,673 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hryvinskyi_cookie_consent_category" resource="default" engine="innodb"
+           comment="Cookie consent categories: the purposes a visitor can allow">
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" identity="true"
+                comment="Category ID, internal to the module"/>
+        <column xsi:type="varchar" name="code" length="32" nullable="false"
+                comment="Stable code consent is keyed by; never changes"/>
+        <column xsi:type="boolean" name="is_essential" nullable="false" default="0"
+                comment="Always granted; exactly one category; never changes"/>
+        <column xsi:type="boolean" name="is_active" nullable="false" default="1"
+                comment="Whether visitors are asked about the category"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0"
+                comment="Display order; ties break by code"/>
+        <column xsi:type="varchar" name="name_phrase" length="255" nullable="true"
+                comment="Untranslated source phrase of the name; null for a merchant category"/>
+        <column xsi:type="text" name="description_phrase" nullable="true"
+                comment="Untranslated source phrase of the description; null for a merchant category"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_CATEGORY_CODE">
+            <column name="code"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_category_text" resource="default" engine="innodb"
+           comment="Cookie consent category texts per store view; store 0 is the default text">
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; 0 is the default text"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" default="" comment="Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Description"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_CTGR_TEXT_CTGR_ID_HRYVINSKYI_COOKIE_CONSENT_CTGR_CTGR_ID"
+                    table="hryvinskyi_cookie_consent_category_text" column="category_id"
+                    referenceTable="hryvinskyi_cookie_consent_category" referenceColumn="category_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_COOKIE_CONSENT_CATEGORY_TEXT_STORE_ID_STORE_STORE_ID"
+                    table="hryvinskyi_cookie_consent_category_text" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_CATEGORY_TEXT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_revision" resource="default" engine="innodb"
+           comment="Cookie consent policy revisions: append-only history; the highest row is the current revision">
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" identity="true"
+                comment="The revision number, handed out by the database"/>
+        <column xsi:type="varchar" name="cause" length="32" nullable="false" comment="Why the revision was raised"/>
+        <column xsi:type="varchar" name="detail" length="255" nullable="false" default=""
+                comment="Category code of an automatic raise, or a person's note"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Raised at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="revision"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_snapshot" resource="default" engine="innodb"
+           comment="Cookie consent policy snapshots: what a store asked its visitors, once per store and hash">
+        <column xsi:type="int" name="snapshot_id" unsigned="true" nullable="false" identity="true"
+                comment="Snapshot ID, internal to the module"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: a snapshot outlives a deleted store view, as its records do"/>
+        <column xsi:type="char" name="hash" length="64" nullable="false"
+                comment="Lower-case SHA-256 of the document"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false"
+                comment="The policy revision the document carries"/>
+        <column xsi:type="mediumtext" name="document" nullable="false"
+                comment="The canonical JSON bytes; never changed once stored"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="First stored at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="snapshot_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_SNAPSHOT_STORE_ID_HASH">
+            <column name="store_id"/>
+            <column name="hash"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_tracker" resource="default" engine="innodb"
+           comment="Cookie consent trackers: the declared storage items, one per name pattern and storage kind">
+        <column xsi:type="int" name="tracker_id" unsigned="true" nullable="false" identity="true"
+                comment="Tracker ID, internal to the module"/>
+        <column xsi:type="varbinary" name="pattern" length="128" nullable="false"
+                comment="Name pattern in the tracker-pattern grammar; compared byte by byte, case included"/>
+        <column xsi:type="varchar" name="storage_kind" length="16" nullable="false"
+                comment="Where the tracker stores; never changes"/>
+        <column xsi:type="varchar" name="category_code" length="32" nullable="false"
+                comment="Code of the category a visitor must allow"/>
+        <column xsi:type="varchar" name="provider" length="100" nullable="false" default=""
+                comment="Who sets the tracker, as a name"/>
+        <column xsi:type="varchar" name="provider_url" length="1024" nullable="false" default=""
+                comment="The provider's privacy page; empty or an absolute https address"/>
+        <column xsi:type="boolean" name="is_required" nullable="false" default="0"
+                comment="The platform cannot work without it; never changes"/>
+        <column xsi:type="varchar" name="origin" length="32" nullable="false"
+                comment="manual, catalog, or the code of the advisor that proposed it; never changes"/>
+        <column xsi:type="decimal" name="confidence" scale="3" precision="4" unsigned="false" nullable="true"
+                comment="The confidence an advisor's proposal was declared with; null for any other origin"/>
+        <column xsi:type="boolean" name="is_reviewed" nullable="false" default="1"
+                comment="False only for a tracker declared without a person"/>
+        <column xsi:type="text" name="purpose_phrase" nullable="true"
+                comment="Untranslated source phrase of the purpose; null for a tracker a person typed"/>
+        <column xsi:type="varchar" name="retention_phrase" length="255" nullable="true"
+                comment="Untranslated source phrase of how long it is kept; null for a tracker a person typed"/>
+        <column xsi:type="varchar" name="source" length="16" nullable="false" default="hand"
+                comment="How the tracker reached the declaration: hand, known or observed; set once, when created"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tracker_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_STORAGE_KIND_PATTERN">
+            <column name="storage_kind"/>
+            <column name="pattern"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_CTGR_CODE_HRYVINSKYI_COOKIE_CONSENT_CTGR_CODE"
+                    table="hryvinskyi_cookie_consent_tracker" column="category_code"
+                    referenceTable="hryvinskyi_cookie_consent_category" referenceColumn="code"
+                    onDelete="NO ACTION"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_CATEGORY_CODE" indexType="btree">
+            <column name="category_code"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_tracker_text" resource="default" engine="innodb"
+           comment="Cookie consent tracker texts per store view; store 0 is the default text">
+        <column xsi:type="int" name="tracker_id" unsigned="true" nullable="false" comment="Tracker ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; 0 is the default text"/>
+        <column xsi:type="text" name="purpose" nullable="true" comment="What the tracker is for"/>
+        <column xsi:type="varchar" name="retention" length="255" nullable="false" default=""
+                comment="How long what it stores is kept"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tracker_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_TEXT_TRACKER_ID_HRYVINSKYI_COOKIE_CONSENT_TRACKER_TRACKER_ID"
+                    table="hryvinskyi_cookie_consent_tracker_text" column="tracker_id"
+                    referenceTable="hryvinskyi_cookie_consent_tracker" referenceColumn="tracker_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_TEXT_STORE_ID_STORE_STORE_ID"
+                    table="hryvinskyi_cookie_consent_tracker_text" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_TEXT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_tracker_change" resource="default" engine="innodb"
+           comment="Cookie consent tracker changes: what changed in the declaration under each policy revision">
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="false" identity="true"
+                comment="Change ID"/>
+        <column xsi:type="int" name="tracker_id" unsigned="true" nullable="true"
+                comment="The tracker that changed; no foreign key, a removal outlives its tracker"/>
+        <column xsi:type="varchar" name="storage_kind" length="16" nullable="false"
+                comment="Where the tracker stores"/>
+        <column xsi:type="varbinary" name="pattern" length="128" nullable="false"
+                comment="The tracker's pattern after the change; for a removal, the pattern it had"/>
+        <column xsi:type="varchar" name="change_kind" length="8" nullable="false"
+                comment="added, edited or removed"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false"
+                comment="The policy revision current when the change was made"/>
+        <column xsi:type="timestamp" name="changed_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Changed at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="change_id"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_TRACKER_CHANGE_REVISION_TRACKER_ID" indexType="btree">
+            <column name="revision"/>
+            <column name="tracker_id"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_rule" resource="default" engine="innodb"
+           comment="Cookie consent blocking rules a merchant stored: what the storefront holds back, behind which category">
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" identity="true"
+                comment="Rule ID, internal to the module; rules are read in this order"/>
+        <column xsi:type="varchar" name="target" length="16" nullable="false"
+                comment="What the rule is matched against: script_src, script_inline or embed_src; never changes"/>
+        <column xsi:type="varchar" name="category_code" length="32" nullable="false"
+                comment="Code of the category that holds back what the rule recognises"/>
+        <column xsi:type="varchar" name="label" length="100" nullable="false" default=""
+                comment="The rule's name; a source phrase"/>
+        <column xsi:type="boolean" name="is_active" nullable="false" default="1"
+                comment="Whether the rule takes part in what the storefront holds back"/>
+        <column xsi:type="boolean" name="has_placeholder" nullable="false" default="1"
+                comment="Whether a held-back embed is shown as a placeholder; a script rule ignores it"/>
+        <column xsi:type="varchar" name="placeholder_title" length="100" nullable="false" default=""
+                comment="What the placeholder calls the held-back embed; empty for the rule's name; a source phrase"/>
+        <column xsi:type="varchar" name="provider" length="100" nullable="false" default=""
+                comment="Who serves what the rule holds back, named in the placeholder"/>
+        <column xsi:type="varchar" name="origin" length="16" nullable="false" default="hand"
+                comment="How the rule came to be: hand, observed or setup; never changes"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_CATEGORY_CODE_CATEGORY_CODE"
+                    table="hryvinskyi_cookie_consent_rule" column="category_code"
+                    referenceTable="hryvinskyi_cookie_consent_category" referenceColumn="code" onDelete="NO ACTION"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_CATEGORY_CODE" indexType="btree">
+            <column name="category_code"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_rule_pattern" resource="default" engine="innodb"
+           comment="Cookie consent blocking rule addresses: what each stored rule recognises, one row per pattern">
+        <column xsi:type="int" name="pattern_id" unsigned="true" nullable="false" identity="true"
+                comment="Pattern ID; a rule's patterns are read in this order"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <column xsi:type="varchar" name="target" length="16" nullable="false"
+                comment="The rule's target, kept equal to it, so that a pattern belongs to one rule of a target"/>
+        <column xsi:type="varchar" name="pattern" length="512" nullable="false"
+                comment="The pattern as its target's grammar normalises it"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="pattern_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_PATTERN_TARGET_PATTERN">
+            <column name="target"/>
+            <column name="pattern"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_PATTERN_RULE_ID_RULE_RULE_ID"
+                    table="hryvinskyi_cookie_consent_rule_pattern" column="rule_id"
+                    referenceTable="hryvinskyi_cookie_consent_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_PATTERN_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_record" resource="default" engine="innodb"
+           comment="Cookie consent records: the server's proof of each consent, at most one per consent id">
+        <column xsi:type="bigint" name="record_id" unsigned="true" nullable="false" identity="true"
+                comment="Record ID, internal to the module"/>
+        <column xsi:type="char" name="consent_id" length="36" nullable="false"
+                comment="The consent id the browser made up, a lower-case UUID v4"/>
+        <column xsi:type="char" name="replaces_id" length="36" nullable="true"
+                comment="The consent this one replaced, as the browser said; never checked against a row"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: a proof outlives a deleted store view"/>
+        <column xsi:type="char" name="policy_hash" length="64" nullable="false"
+                comment="The hash of the policy snapshot the visitor was shown"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false"
+                comment="The policy revision the consent was given under"/>
+        <column xsi:type="varchar" name="method" length="16" nullable="false"
+                comment="What the visitor did: a decision method value"/>
+        <column xsi:type="text" name="granted_codes" nullable="false"
+                comment="The granted category codes joined by a hyphen, at most 1055 bytes"/>
+        <column xsi:type="bigint" name="decided_at" unsigned="true" nullable="false"
+                comment="When the browser says the decision was made, unix seconds"/>
+        <column xsi:type="timestamp" name="recorded_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="When the server recorded it, by the server's clock, UTC"/>
+        <column xsi:type="varchar" name="ip" length="45" nullable="true"
+                comment="The caller's address with its host part zeroed, or null; never a full address"/>
+        <column xsi:type="varchar" name="user_agent" length="255" nullable="false" default=""
+                comment="The caller's user agent, cleaned and cut to 255 bytes; client text"/>
+        <column xsi:type="smallint" name="is_test" unsigned="true" nullable="false" default="0"
+                comment="1 when the decision was made in test mode; never counted in the statistics"/>
+        <column xsi:type="varchar" name="source" length="16" nullable="false" default="unknown"
+                comment="Where on the storefront the decision was made, as the browser said; unknown before kept"/>
+        <column xsi:type="varchar" name="page" length="255" nullable="false" default=""
+                comment="The path of the page the decision was made on, never a query or fragment; client text"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="record_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_CONSENT_ID">
+            <column name="consent_id"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_RECORDED_AT" indexType="btree">
+            <column name="recorded_at"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_STORE_ID_RECORDED_AT" indexType="btree">
+            <column name="store_id"/>
+            <column name="recorded_at"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_STORE_ID_POLICY_HASH" indexType="btree">
+            <column name="store_id"/>
+            <column name="policy_hash"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_REPLACES_ID" indexType="btree">
+            <column name="replaces_id"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_METHOD_RECORDED_AT" indexType="btree">
+            <column name="method"/>
+            <column name="recorded_at"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_STORE_ID_METHOD_RECORDED_AT" indexType="btree">
+            <column name="store_id"/>
+            <column name="method"/>
+            <column name="recorded_at"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_observation" resource="default" engine="innodb"
+           comment="Cookie consent observations: storage names seen that no tracker declared">
+        <column xsi:type="int" name="observation_id" unsigned="true" nullable="false" identity="true"
+                comment="Observation ID, internal to the module"/>
+        <column xsi:type="varchar" name="storage_kind" length="16" nullable="false" comment="A storage kind value"/>
+        <column xsi:type="varbinary" name="name" length="128" nullable="false"
+                comment="The observed name; binary, so names differing only in case are two names"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="waiting"
+                comment="waiting, declared or ignored"/>
+        <column xsi:type="varchar" name="evidence" length="8" nullable="false"
+                comment="browser or server; only ever rises to server"/>
+        <column xsi:type="int" name="days_seen" unsigned="true" nullable="false" default="1"
+                comment="Distinct UTC days it was reported on"/>
+        <column xsi:type="date" name="first_seen_on" nullable="false" comment="First UTC day reported"/>
+        <column xsi:type="date" name="last_seen_on" nullable="false" comment="Last UTC day reported"/>
+        <column xsi:type="varchar" name="path" length="255" nullable="false" default=""
+                comment="The first page path it was reported on"/>
+        <column xsi:type="varchar" name="initiator" length="253" nullable="false" default=""
+                comment="The host of the script that wrote it, as the first report said"/>
+        <column xsi:type="int" name="tracker_id" unsigned="true" nullable="true"
+                comment="The tracker it was declared as; null when none or gone"/>
+        <column xsi:type="boolean" name="is_auto_barred" nullable="false" default="0"
+                comment="Never declared without a person again"/>
+        <column xsi:type="timestamp" name="decided_at" on_update="false" nullable="true"
+                comment="When it was declared or ignored, or its declaration last reviewed; null while waiting"/>
+        <column xsi:type="varchar" name="decided_by" length="40" nullable="false" default=""
+                comment="The admin user name that decided it; empty when no person is named"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="observation_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STORAGE_KIND_NAME">
+            <column name="storage_kind"/>
+            <column name="name"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_TRACKER_ID_HRYVINSKYI_COOKIE_CONSENT_TRACKER_TRACKER_ID"
+                    table="hryvinskyi_cookie_consent_observation" column="tracker_id"
+                    referenceTable="hryvinskyi_cookie_consent_tracker" referenceColumn="tracker_id"
+                    onDelete="SET NULL"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STATUS_EVIDENCE_DAYS_SEEN_LAST_SEEN_ON"
+               indexType="btree">
+            <column name="status"/>
+            <column name="evidence"/>
+            <column name="days_seen"/>
+            <column name="last_seen_on"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STATUS_LAST_SEEN_ON" indexType="btree">
+            <column name="status"/>
+            <column name="last_seen_on"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_TRACKER_ID" indexType="btree">
+            <column name="tracker_id"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_STATUS_DECIDED_AT" indexType="btree">
+            <column name="status"/>
+            <column name="decided_at"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_suggestion" resource="default" engine="innodb"
+           comment="Cookie Consent Suggestion: what each advisor said about an observation, and how often it was asked">
+        <column xsi:type="int" name="observation_id" unsigned="true" nullable="false" comment="Observation ID"/>
+        <column xsi:type="varchar" name="advisor" length="32" nullable="false" comment="The advisor's code"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0"
+                comment="Calls that tried: a suggestion or nothing"/>
+        <column xsi:type="date" name="last_asked_on" nullable="true" comment="The last UTC day the advisor was asked"/>
+        <column xsi:type="boolean" name="has_suggestion" nullable="false" default="0"
+                comment="Whether the advisor proposed a tracker; once set it stays"/>
+        <column xsi:type="varchar" name="category_code" length="32" nullable="true" comment="Proposed category code"/>
+        <column xsi:type="varbinary" name="pattern" length="128" nullable="true" comment="Proposed name pattern"/>
+        <column xsi:type="varchar" name="provider" length="100" nullable="true" comment="Who sets the tracker"/>
+        <column xsi:type="varchar" name="provider_url" length="1024" nullable="true"
+                comment="The provider's privacy page"/>
+        <column xsi:type="text" name="purpose" nullable="true" comment="What the tracker is for"/>
+        <column xsi:type="varchar" name="retention" length="255" nullable="true" comment="How long it is kept"/>
+        <column xsi:type="decimal" name="confidence" scale="3" precision="4" unsigned="false" nullable="true"
+                comment="How sure the advisor is, from 0 to 1"/>
+        <column xsi:type="boolean" name="is_estimated" nullable="false" default="0"
+                comment="Whether the confidence is the advisor's own estimate"/>
+        <column xsi:type="date" name="auto_declared_on" nullable="true"
+                comment="The UTC day the suggestion was declared without a person; kept when it is undone"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="observation_id"/>
+            <column name="advisor"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_SUGGESTION_OBSERVATION_ID_HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_OBSERVATION_ID"
+                    table="hryvinskyi_cookie_consent_suggestion" column="observation_id"
+                    referenceTable="hryvinskyi_cookie_consent_observation" referenceColumn="observation_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_SUGGESTION_AUTO_DECLARED_ON" indexType="btree">
+            <column name="auto_declared_on"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_decision" resource="default" engine="innodb"
+           comment="Cookie consent statistics: decisions per UTC day, store and method, counted from the records">
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server recorded the decisions"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="varchar" name="method" length="16" nullable="false"
+                comment="A decision method value"/>
+        <column xsi:type="int" name="decisions" unsigned="true" nullable="false" default="0"
+                comment="How many decisions of the day, store and method were recorded"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+            <column name="method"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_grant" resource="default" engine="innodb"
+           comment="Cookie consent statistics: decisions per UTC day and store that granted each category">
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server recorded the decisions"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="varchar" name="category_code" length="32" nullable="false"
+                comment="A category code; no foreign key: the numbers outlive a deleted category"/>
+        <column xsi:type="int" name="grants" unsigned="true" nullable="false" default="0"
+                comment="How many decisions of the day and store granted the category"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+            <column name="category_code"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_visit" resource="default" engine="innodb"
+           comment="Cookie consent statistics: visits per UTC day, store and kind, reported by browsers in the sample">
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server took the visit reports"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="varchar" name="kind" length="16" nullable="false"
+                comment="A visit kind value"/>
+        <column xsi:type="int" name="visits" unsigned="true" nullable="false" default="0"
+                comment="How many visits of the day, store and kind, each report weighed by the sample"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+            <column name="kind"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_watermark" resource="default" engine="innodb"
+           comment="Cookie consent statistics: the highest record id each counter has counted, locked while it counts">
+        <column xsi:type="varchar" name="code" length="32" nullable="false"
+                comment="The counter's code"/>
+        <column xsi:type="bigint" name="record_id" unsigned="true" nullable="false" default="0"
+                comment="The highest record id counted; 0 before anything was counted"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="code"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_check_run" resource="default" engine="innodb"
+           comment="Cookie consent storefront check runs: one row per test visit an admin started">
+        <column xsi:type="int" name="run_id" unsigned="true" nullable="false" identity="true"
+                comment="Run ID, internal to the module"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="The store view checked"/>
+        <column xsi:type="int" name="admin_user_id" unsigned="true" nullable="false" default="0"
+                comment="The admin user who started the run; no foreign key"/>
+        <column xsi:type="varbinary" name="token_hash" length="32" nullable="false"
+                comment="The SHA-256 of the run's token, 32 raw bytes; never the token"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="running"
+                comment="running, finished or stopped; timed out is read from the times"/>
+        <column xsi:type="varchar" name="stage" length="32" nullable="false" default="start"
+                comment="The stage the run waits for; finish past the last step"/>
+        <column xsi:type="char" name="fingerprint" length="64" nullable="false"
+                comment="The store's settings fingerprint when the run started"/>
+        <column xsi:type="mediumtext" name="observations" nullable="false"
+                comment="JSON: pages, reports and the server's inspection; no cookie or storage value"/>
+        <column xsi:type="text" name="results" nullable="false"
+                comment="JSON: the six results by check code once the run ended; an empty object before"/>
+        <column xsi:type="bigint" name="created_at" unsigned="true" nullable="false"
+                comment="When the run started, unix seconds"/>
+        <column xsi:type="bigint" name="reported_at" unsigned="true" nullable="true"
+                comment="When the last report was taken, unix seconds"/>
+        <column xsi:type="bigint" name="finished_at" unsigned="true" nullable="true"
+                comment="When the run ended, unix seconds"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="run_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_COOKIE_CONSENT_CHECK_RUN_TOKEN_HASH">
+            <column name="token_hash"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_COOKIE_CONSENT_CHECK_RUN_STORE_ID_STORE_STORE_ID"
+                    table="hryvinskyi_cookie_consent_check_run" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_CHECK_RUN_STORE_ID_CREATED_AT" indexType="btree">
+            <column name="store_id"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_record_export" resource="default" engine="innodb"
+           comment="Cookie consent record exports: one CSV file built in the background per row">
+        <column xsi:type="int" name="export_id" unsigned="true" nullable="false" identity="true"
+                comment="Export ID"/>
+        <column xsi:type="int" name="admin_user_id" unsigned="true" nullable="false"
+                comment="The admin user who asked for it, the only one who may see or fetch it"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="queued"
+                comment="queued, running, ready, cancelled or failed"/>
+        <column xsi:type="text" name="filters" nullable="false"
+                comment="The filters as JSON: period bounds, store view, method, whether test-mode records count"/>
+        <column xsi:type="int" name="total" unsigned="true" nullable="false" default="0"
+                comment="How many records matched at the start, at most the record search's count cap"/>
+        <column xsi:type="smallint" name="total_capped" unsigned="true" nullable="false" default="0"
+                comment="1 when more records matched than the total says"/>
+        <column xsi:type="int" name="done" unsigned="true" nullable="false" default="0"
+                comment="How many records the file holds so far"/>
+        <column xsi:type="bigint" name="cursor_id" unsigned="true" nullable="true"
+                comment="The last record id written; the next batch starts below it"/>
+        <column xsi:type="varchar" name="file" length="64" nullable="true"
+                comment="The file's random name in var/hryvinskyi_cookie_consent/exports"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="When the export was asked for, UTC"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP"
+                comment="The last change: a run's heartbeat and its hold on the export; written by the module only"/>
+        <column xsi:type="timestamp" name="ready_at" on_update="false" nullable="true"
+                comment="When the file was complete, UTC"/>
+        <column xsi:type="timestamp" name="expires_at" on_update="false" nullable="true"
+                comment="When the file stops being offered and is deleted, UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="export_id"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_EXPORT_ADMIN_USER_ID_STATUS" indexType="btree">
+            <column name="admin_user_id"/>
+            <column name="status"/>
+        </index>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RECORD_EXPORT_STATUS_UPDATED_AT" indexType="btree">
+            <column name="status"/>
+            <column name="updated_at"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_observation_day" resource="default" engine="innodb"
+           comment="Cookie consent observations: sightings of a waiting name per UTC day, store and consent state">
+        <column xsi:type="int" name="observation_id" unsigned="true" nullable="false" comment="Observation ID"/>
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server took the reports"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="varchar" name="state" length="8" nullable="false" default=""
+                comment="before, refused or allowed, as the browser said; empty when it did not say"/>
+        <column xsi:type="int" name="sightings" unsigned="true" nullable="false" default="0"
+                comment="How many visits the reports stand for, each weighed by the browser sample"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="observation_id"/>
+            <column name="day"/>
+            <column name="store_id"/>
+            <column name="state"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_DAY_OBSERVATION_ID_HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_OBSERVATION_ID"
+                    table="hryvinskyi_cookie_consent_observation_day" column="observation_id"
+                    referenceTable="hryvinskyi_cookie_consent_observation" referenceColumn="observation_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_DAY_DAY" indexType="btree">
+            <column name="day"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_observation_page" resource="default" engine="innodb"
+           comment="Cookie consent observations: the pages a waiting name was reported on, at most ten a name">
+        <column xsi:type="int" name="observation_id" unsigned="true" nullable="false" comment="Observation ID"/>
+        <column xsi:type="varbinary" name="path" length="255" nullable="false"
+                comment="The page path a browser reported; binary, so paths differing only in case are two paths"/>
+        <column xsi:type="int" name="sightings" unsigned="true" nullable="false" default="0"
+                comment="How many visits the reports from the page stand for, each weighed by the browser sample"/>
+        <column xsi:type="date" name="last_seen_on" nullable="false"
+                comment="The last UTC day the name was reported from the page"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="observation_id"/>
+            <column name="path"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_PAGE_OBSERVATION_ID_HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_OBSERVATION_ID"
+                    table="hryvinskyi_cookie_consent_observation_page" column="observation_id"
+                    referenceTable="hryvinskyi_cookie_consent_observation" referenceColumn="observation_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_OBSERVATION_PAGE_LAST_SEEN_ON" indexType="btree">
+            <column name="last_seen_on"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_observation_report" resource="default" engine="innodb"
+           comment="Cookie consent statistics: browser sessions that reported observed names, per UTC day and store">
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server took the first report of each session"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="int" name="reports" unsigned="true" nullable="false" default="0"
+                comment="How many sessions the first reports stand for, each weighed by the browser sample"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+        </constraint>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_rule_hit" resource="default" engine="innodb"
+           comment="Cookie consent statistics: sessions a stored blocking rule held something back in, per UTC day and store">
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server took the reports"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="0"
+                comment="How many sessions the reports stand for, each weighed by the browser sample"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_STAT_RULE_HIT_RULE_ID_HRYVINSKYI_COOKIE_CONSENT_RULE_RULE_ID"
+                    table="hryvinskyi_cookie_consent_stat_rule_hit" column="rule_id"
+                    referenceTable="hryvinskyi_cookie_consent_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_STAT_RULE_HIT_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_rule_seen" resource="default" engine="innodb"
+           comment="Cookie consent blocking rules: the addresses a stored rule held back, at most five a rule, with their first pages">
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <column xsi:type="varbinary" name="address_hash" length="32" nullable="false"
+                comment="Binary SHA-256 of the address, so addresses differing only in case are two"/>
+        <column xsi:type="varchar" name="address" length="512" nullable="false"
+                comment="The held-back address without query string and fragment, as a browser reported it"/>
+        <column xsi:type="varchar" name="paths" length="768" nullable="false" default=""
+                comment="Up to three page paths it was reported from, separated by a line feed"/>
+        <column xsi:type="int" name="more_paths" unsigned="true" nullable="false" default="0"
+                comment="How many reports came from any other page"/>
+        <column xsi:type="int" name="sightings" unsigned="true" nullable="false" default="0"
+                comment="How many sessions the reports stand for, each weighed by the browser sample"/>
+        <column xsi:type="date" name="last_seen_on" nullable="false"
+                comment="The last UTC day the address was reported"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+            <column name="address_hash"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_SEEN_RULE_ID_HRYVINSKYI_COOKIE_CONSENT_RULE_RULE_ID"
+                    table="hryvinskyi_cookie_consent_rule_seen" column="rule_id"
+                    referenceTable="hryvinskyi_cookie_consent_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_COOKIE_CONSENT_RULE_SEEN_LAST_SEEN_ON" indexType="btree">
+            <column name="last_seen_on"/>
+        </index>
+    </table>
+    <table name="hryvinskyi_cookie_consent_stat_hit_report" resource="default" engine="innodb"
+           comment="Cookie consent statistics: browser sessions that sent a rule hit report, per UTC day and store">
+        <column xsi:type="date" name="day" nullable="false"
+                comment="The UTC date on which the server took the first report of each session"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"
+                comment="Store ID; no foreign key: the numbers outlive a deleted store view"/>
+        <column xsi:type="int" name="reports" unsigned="true" nullable="false" default="0"
+                comment="How many sessions the first reports stand for, each weighed by the browser sample"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+        </constraint>
+    </table>
+</schema>

@@ -1,0 +1,371 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!--
+The page draws its settings in seven fieldsets. A field drawn in a fieldset other than the group of its stored path
+names that path in config_path, so every stored path stays where readers, deployment files and the setup wizard
+expect it.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="hryvinskyi_cookie_consent" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Cookie Consent</label>
+            <tab>hryvinskyi</tab>
+            <resource>Hryvinskyi_CookieConsent::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <comment>Most of these settings are easier to change in Cookie Consent › Setup, which previews the banner and checks the storefront. This page lists every one of them as an ordinary setting.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show the Banner to Visitors</label>
+                    <comment>Switched on in the last step of the setup.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\BannerSwitch</backend_model>
+                </field>
+                <field id="test_mode" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Test Mode</label>
+                    <comment>The banner is also shown to a browser that opens the storefront with ?consent_test=1, whatever the setting above says.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="revision" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Revision</label>
+                    <comment>A whole number. Raising it asks every visitor again. It can only go up. Saving a higher number raises the revision once, to the next number of its history, which can differ from the number typed here.</comment>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\Revision</backend_model>
+                    <validate>required-entry hryvinskyi-cc-revision</validate>
+                </field>
+            </group>
+            <group id="consent" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Consent Rules</label>
+                <field id="model" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Consent model</label>
+                    <comment>Opt-in is what EU and UK law expects. Under the other two, optional categories are on until a visitor refuses them.</comment>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\ConsentModels</source_model>
+                </field>
+                <field id="lifetime_days" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>A Choice Lasts</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\LifetimeChoices</source_model>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\LifetimeDays</backend_model>
+                    <frontend_model>HryvinskyiCookieConsentKeepStoredLifetime</frontend_model>
+                </field>
+                <field id="privacy_signal" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Respect the Browser’s Privacy Signal</label>
+                    <comment>Global Privacy Control is applied as “Reject all” without asking.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="reload_on_withdraw" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>When Consent Is Withdrawn</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\WithdrawalBehaviours</source_model>
+                </field>
+                <field id="retention_days" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Keep Consent Records For</label>
+                    <comment>How long a record is kept after it was made; older records are deleted once a day, with the old policy snapshots no remaining record names. The decision statistics stay. The shortest choice equals the longest a consent can last: a record is the proof of a consent, so it is kept at least that long.</comment>
+                    <config_path>hryvinskyi_cookie_consent/records/retention_days</config_path>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\RetentionChoices</source_model>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\RetentionDays</backend_model>
+                    <frontend_model>HryvinskyiCookieConsentKeepStoredRetention</frontend_model>
+                </field>
+                <field id="cookie_name" translate="label comment" type="text" sortOrder="55" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Consent Cookie Name</label>
+                    <comment>Changing it makes every stored choice unreadable, so all visitors are asked again.</comment>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\CookieName</backend_model>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="ip_mode" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Visitor address in a record</label>
+                    <comment>Anonymised keeps the address with its last part set to zero: the last 8 bits of an IPv4 address, the last 80 bits of an IPv6 address. No setting keeps a full address.</comment>
+                    <config_path>hryvinskyi_cookie_consent/records/ip_mode</config_path>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\AddressModes</source_model>
+                </field>
+                <field id="client_limit_per_minute" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Records per visitor and minute</label>
+                    <comment>How many records one visitor's address may cause in a minute; a decision over the limit is sent again by the browser later. A visitor can claim another address wherever no proxy overwrites the forwarding header, so this limit slows an honest flood, not a determined caller. 0 means no limit; at most 1000.</comment>
+                    <config_path>hryvinskyi_cookie_consent/records/client_limit_per_minute</config_path>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-1000</validate>
+                </field>
+                <field id="store_limit_per_minute" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Records per store view and minute</label>
+                    <comment>How many records the store view accepts in a minute from all visitors together. This is the limit that bounds how fast the records grow, whatever address a caller claims. 0 means no limit; at most 100000.</comment>
+                    <config_path>hryvinskyi_cookie_consent/records/store_limit_per_minute</config_path>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-100000</validate>
+                </field>
+                <field id="native_categories" translate="label comment" type="multiselect" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Categories that set the cookie restriction cookie</label>
+                    <comment>Applies only while Stores › Configuration › General › Web › Default Cookie Settings › Cookie Restriction Mode is Yes. The platform's cookie means that cookies are allowed, so it is set only when the visitor allows every category chosen here and removed otherwise. Leave empty to require every optional category of the store.</comment>
+                    <config_path>hryvinskyi_cookie_consent/signals/native_categories</config_path>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Runtime\Native\NonEssentialCategories</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+            <group id="banner" translate="label" sortOrder="22" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Banner</label>
+                <frontend_model>Hryvinskyi\CookieConsent\Block\Adminhtml\System\Config\BannerPreview</frontend_model>
+                <field id="look" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Look</label>
+                    <comment>Ink is black on white, Contrast is always the opposite of the page, Paper is tinted with the accent colour.</comment>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\BannerLooks</source_model>
+                </field>
+                <field id="layout" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Layout</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\BannerLayouts</source_model>
+                </field>
+                <field id="position" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bar Position</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\BarPositions</source_model>
+                    <depends>
+                        <field id="layout">bar</field>
+                    </depends>
+                </field>
+                <field id="corner" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Corner</label>
+                    <comment>For the corner box and the floating “Cookie settings” button. End is the right-hand side in left-to-right languages.</comment>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\BannerCorners</source_model>
+                </field>
+                <field id="scheme" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Colour Scheme</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\ColourSchemes</source_model>
+                </field>
+                <field id="corners" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Corners</label>
+                    <comment>Choosing a look sets this to the look’s own shape: Soft for Ink, Round for Contrast and Paper.</comment>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\CornerShapes</source_model>
+                </field>
+                <field id="buttons" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Buttons</label>
+                    <comment>Applies to the Ink look.</comment>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\ButtonStyles</source_model>
+                    <depends>
+                        <field id="look">ink</field>
+                    </depends>
+                </field>
+                <field id="accent" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accent Colour</label>
+                    <comment>Six-digit hex colour. Used by Paper, and by Ink when Buttons is “Your colour”.</comment>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\HexColour</backend_model>
+                    <validate>required-entry hryvinskyi-cc-colour</validate>
+                </field>
+                <field id="trigger" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>“Cookie Settings” After a Choice</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\SettingsTriggers</source_model>
+                </field>
+                <field id="z_index" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Stacking Level</label>
+                    <comment>The z-index of every consent layer. Raise it if a part of your theme covers the banner.</comment>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\StackingLevel</backend_model>
+                    <validate>required-entry hryvinskyi-cc-level</validate>
+                </field>
+            </group>
+            <group id="texts" translate="label comment" sortOrder="24" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Texts</label>
+                <comment>Category and tracker texts are edited in Cookie Consent › Declaration. A text left empty shows the built-in wording in the store view's language.</comment>
+                <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <backend_model>HryvinskyiCookieConsentBannerTitleBackend</backend_model>
+                </field>
+                <field id="message" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message</label>
+                    <backend_model>HryvinskyiCookieConsentBannerMessageBackend</backend_model>
+                </field>
+                <field id="accept" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>“Accept All” Button</label>
+                    <backend_model>HryvinskyiCookieConsentBannerLabelBackend</backend_model>
+                </field>
+                <field id="reject" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>“Reject All” Button</label>
+                    <backend_model>HryvinskyiCookieConsentBannerLabelBackend</backend_model>
+                </field>
+                <field id="choose" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>“Let Me Choose” Button</label>
+                    <backend_model>HryvinskyiCookieConsentBannerLabelBackend</backend_model>
+                </field>
+                <field id="link" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy Link Text</label>
+                    <backend_model>HryvinskyiCookieConsentBannerLabelBackend</backend_model>
+                </field>
+                <field id="privacy_page" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy Page</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\PrivacyPages</source_model>
+                </field>
+                <field id="renewal_title" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Renewal Title</label>
+                    <comment>Shown instead of the title when the revision was raised after the visitor’s last choice.</comment>
+                    <backend_model>HryvinskyiCookieConsentBannerTitleBackend</backend_model>
+                </field>
+                <field id="renewal_message" translate="label" type="textarea" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Renewal Message</label>
+                    <backend_model>HryvinskyiCookieConsentBannerMessageBackend</backend_model>
+                </field>
+                <field id="signal_notice" translate="label" type="textarea" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Signal Notice</label>
+                    <backend_model>HryvinskyiCookieConsentBannerMessageBackend</backend_model>
+                </field>
+                <field id="saved" translate="label" type="textarea" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Saved Message</label>
+                    <backend_model>HryvinskyiCookieConsentBannerMessageBackend</backend_model>
+                </field>
+                <field id="keep_default_texts" translate="label comment" type="select" sortOrder="120" showInDefault="0" showInWebsite="0" showInStore="1">
+                    <label>Keep the Default texts</label>
+                    <comment>Turn this on when this store view is meant to show the Default texts in their own language. It only stops the reminder to translate them: the texts visitors see do not change.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="observations" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Observed</label>
+                <comment>Cookies and storage keys seen on the storefront that no tracker declares wait in one inbox for the whole installation until someone classifies or ignores them. Being seen never allows anything.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Collect the Names of Undeclared Trackers</label>
+                    <comment>Names only: no values, no IP address.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="sample" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Report From</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\ReportShares</source_model>
+                    <frontend_model>HryvinskyiCookieConsentKeepStoredReportShare</frontend_model>
+                </field>
+                <field id="count_visits" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Count Visits</label>
+                    <comment>Browsers in the sample above also report each visit, so Overview, Observed and Blocking rules can show shares of visits. The report holds no ID and no address; it uses the browser's session storage to report a visit once.</comment>
+                    <config_path>hryvinskyi_cookie_consent/statistics/count_visits</config_path>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\CountVisits</backend_model>
+                </field>
+                <field id="keep_days" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Forget a Name After</label>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\ForgetAfter</source_model>
+                    <backend_model>HryvinskyiCookieConsentObservationKeepDaysBackend</backend_model>
+                    <frontend_model>HryvinskyiCookieConsentKeepStoredForgetAfter</frontend_model>
+                </field>
+                <field id="cap" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Names waiting at most</label>
+                    <comment>When the inbox is full, a new name a browser reported takes the place of the browser-reported name seen on one day only that was last seen longest ago; names seen on two days or more and names the server saw itself stay. A new name the server saw takes the place of the least-seen browser-reported name. Classified and ignored names do not count. From 100 to 10000.</comment>
+                    <backend_model>HryvinskyiCookieConsentObservationCapBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-100-10000</validate>
+                </field>
+                <field id="client_limit_per_minute" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Browser reports per visitor and minute</label>
+                    <comment>How many reports one visitor's address may send in a minute; a refused report is not sent again, its names are seen again on a later visit. These limits are apart from the records' limits, so reports never take the room a visitor's decision needs. 0 means no limit; at most 1000.</comment>
+                    <backend_model>HryvinskyiCookieConsentObservationClientLimitBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-1000</validate>
+                </field>
+                <field id="store_limit_per_minute" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Browser reports per store view and minute</label>
+                    <comment>How many reports a store view accepts in a minute from all visitors together. This is the limit that bounds the load of browser reports, whatever address a caller claims. 0 means no limit; at most 100000.</comment>
+                    <backend_model>HryvinskyiCookieConsentObservationStoreLimitBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-100000</validate>
+                </field>
+                <field id="run_limit" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Names one run looks at</label>
+                    <comment>Names the server saw itself come first, then those seen on the most days. An advisor is asked about a name at most once a day. From 1 to 1000.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/run_limit</config_path>
+                    <backend_model>HryvinskyiCookieConsentSuggestionRunLimitBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-1000</validate>
+                </field>
+                <field id="run_seconds" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Seconds one run may take</label>
+                    <comment>An advisor may wait on a network service; the run stops asking once this time is up and goes on at its next start. From 5 to 300.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/run_seconds</config_path>
+                    <backend_model>HryvinskyiCookieConsentSuggestionRunSecondsBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-5-300</validate>
+                </field>
+                <field id="auto_declare" translate="label comment" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Declare strong proposals automatically</label>
+                    <comment>When on, the run declares a proposal as a tracker without waiting for a person, but only within the limits below and never into the essential category. The declaration remains yours: such a tracker stays marked as not reviewed until someone reviews it, and undoing it returns the name to the observed names, where it is never declared automatically again.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/auto_declare</config_path>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="threshold" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Confidence a proposal needs</label>
+                    <comment>The built-in catalogue is always sure; another advisor's confidence is its own estimate. A higher value declares less on its own. From 0.5 to 1.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/threshold</config_path>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\SuggestionSettingsThresholdBackend</backend_model>
+                    <validate>required-entry validate-number validate-number-range number-range-0.5-1</validate>
+                    <depends>
+                        <field id="auto_declare">1</field>
+                    </depends>
+                </field>
+                <field id="min_days" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Days a name must have been seen on</label>
+                    <comment>Distinct days, so one burst of visits does not count twice. A name a browser reported can be invented by anyone; more days make that harder. From 1 to 30.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/min_days</config_path>
+                    <backend_model>HryvinskyiCookieConsentSuggestionMinDaysBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-30</validate>
+                    <depends>
+                        <field id="auto_declare">1</field>
+                    </depends>
+                </field>
+                <field id="run_cap" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Trackers one run may declare</label>
+                    <comment>The rest wait for the next run. 0 declares none. From 0 to 100.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/run_cap</config_path>
+                    <backend_model>HryvinskyiCookieConsentSuggestionRunCapBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-100</validate>
+                    <depends>
+                        <field id="auto_declare">1</field>
+                    </depends>
+                </field>
+                <field id="day_cap" translate="label comment" type="text" sortOrder="140" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Trackers one day may declare</label>
+                    <comment>Counted per day in UTC, undone ones included. Review what was declared before you raise it. 0 declares none. From 0 to 1000.</comment>
+                    <config_path>hryvinskyi_cookie_consent/suggestions/day_cap</config_path>
+                    <backend_model>HryvinskyiCookieConsentSuggestionDayCapBackend</backend_model>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-1000</validate>
+                    <depends>
+                        <field id="auto_declare">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="gate" translate="label comment" sortOrder="58" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Blocking</label>
+                <comment>Scripts and embedded frames that a blocking rule names leave the server held back, and run only once a visitor allows their category. Mark a script with data-consent-category="necessary" to keep any rule from holding it back.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Hold Back Scripts and Embeds</label>
+                    <comment>The rules themselves are managed in Cookie Consent › Blocking rules.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="skip_paths" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Never Block on These Pages</label>
+                    <comment>One path per line. For pages where a held-back script would break a payment or sign-in step.</comment>
+                    <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\SkipPaths</backend_model>
+                </field>
+                <field id="script_guard" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Also hold back scripts created in the browser</label>
+                    <comment>Scripts and embedded frames that the page's own scripts create while the visitor browses are held back by the same rules. Applies only when a blocking rule names a script or frame address.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="mode" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guard mode</label>
+                    <comment>A cookie no declared tracker names is reported to the observed names under either guarding mode. Strict also holds it back until it is classified, which can stop a payment or fraud-check script that writes cookies of its own: review the observed names before you turn it on.</comment>
+                    <config_path>hryvinskyi_cookie_consent/guard/mode</config_path>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\GuardModes</source_model>
+                </field>
+                <field id="unknown_category" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Treat undeclared cookies as</label>
+                    <comment>Under the strict mode, a cookie no declared tracker names is written only when the visitor allows this category. A category that is inactive or no longer exists counts as the last active one.</comment>
+                    <config_path>hryvinskyi_cookie_consent/guard/unknown_category</config_path>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Guard\UnknownCategoryOptions</source_model>
+                    <depends>
+                        <field id="mode">strict</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="developer" translate="label" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Developer</label>
+                <field id="console_log" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Log to the Browser Console</label>
+                    <comment>Writes every decision (held back, released, recorded) to the console. For a test store.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="delivery" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Script delivery</label>
+                    <comment>External loads the consent script as one file the browser caches, synchronously in the head: pages stay small, and a first visit costs one extra request. Inline prints the whole script into every page: no extra request, but every page grows by the script's size.</comment>
+                    <config_path>hryvinskyi_cookie_consent/runtime/delivery</config_path>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliveryModes</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

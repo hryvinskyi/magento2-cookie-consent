@@ -1,0 +1,34 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\FooterLink;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The "Cookie settings" item of the page's footer links, printed only when the store chose the footer link as its
+ * way back to the settings
+ *
+ * An item of the footer's link list, which takes the footer's own link style, with the page's own `preferences`
+ * action: the click's default is prevented by that action, and a visitor without script follows the address, the
+ * store's privacy page when it has one. The same for every visitor of the store; no style, no script. A theme
+ * overrides this file the platform's way, keeping the hook. The view model arrives as a layout argument; without
+ * it, nothing is printed.
+ *
+ * @var Template $block
+ */
+$link = $block->getData('link');
+if (!$link instanceof FooterLink || !$link->isShown()) {
+    return;
+}
+$escaper = $link->escaper();
+?>
+<li class="nav item">
+    <a href="<?= $escaper->escapeUrl($link->address()) ?>"
+       data-consent-action="preferences"><?= $escaper->escapeHtml($link->label()) ?></a>
+</li>

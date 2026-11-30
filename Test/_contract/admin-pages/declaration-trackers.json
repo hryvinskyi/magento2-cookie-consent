@@ -1,0 +1,505 @@
+{
+    "trackers": [
+        {
+            "id": 1,
+            "pattern": "PHPSESSID",
+            "kind": "cookie",
+            "category": "necessary",
+            "provider": "",
+            "providerUrl": "",
+            "required": true,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Keeps you signed in and holds your basket while you browse.",
+                "retention": "1 hour"
+            },
+            "reference": {
+                "purpose": "Keeps you signed in and holds your basket while you browse.",
+                "retention": "1 hour"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 2,
+            "pattern": "form_key",
+            "kind": "cookie",
+            "category": "necessary",
+            "provider": "",
+            "providerUrl": "",
+            "required": true,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Protects forms against forged requests.",
+                "retention": "Session"
+            },
+            "reference": {
+                "purpose": "Protects forms against forged requests.",
+                "retention": "Session"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 3,
+            "pattern": "private_content_version",
+            "kind": "cookie",
+            "category": "necessary",
+            "provider": "",
+            "providerUrl": "",
+            "required": true,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Tells the page when your basket or account details have changed.",
+                "retention": "10 years"
+            },
+            "reference": {
+                "purpose": "Tells the page when your basket or account details have changed.",
+                "retention": "10 years"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 4,
+            "pattern": "mage-cache-sessid",
+            "kind": "cookie",
+            "category": "necessary",
+            "provider": "",
+            "providerUrl": "",
+            "required": true,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Refreshes locally stored basket data at the start of a visit.",
+                "retention": "Session"
+            },
+            "reference": {
+                "purpose": "Refreshes locally stored basket data at the start of a visit.",
+                "retention": "Session"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 5,
+            "pattern": "hryvinskyi_cookie_consent",
+            "kind": "cookie",
+            "category": "necessary",
+            "provider": "",
+            "providerUrl": "",
+            "required": true,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Remembers your cookie choice.",
+                "retention": ""
+            },
+            "reference": {
+                "purpose": "Remembers your cookie choice.",
+                "retention": ""
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": true
+        },
+        {
+            "id": 6,
+            "pattern": "store",
+            "kind": "cookie",
+            "category": "preferences",
+            "provider": "",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Remembers the language and store you picked.",
+                "retention": "1 year"
+            },
+            "reference": {
+                "purpose": "Remembers the language and store you picked.",
+                "retention": "1 year"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 7,
+            "pattern": "recently_viewed_product",
+            "kind": "local_storage",
+            "category": "preferences",
+            "provider": "",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Lists products you looked at recently.",
+                "retention": "Until cleared"
+            },
+            "reference": {
+                "purpose": "Lists products you looked at recently.",
+                "retention": "Until cleared"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 8,
+            "pattern": "loyalty_tier",
+            "kind": "cookie",
+            "category": "preferences",
+            "provider": "",
+            "providerUrl": "",
+            "required": false,
+            "source": "observed",
+            "createdAt": "2026-10-20T12:00:00Z",
+            "defaultText": {
+                "purpose": "Remembers the customer’s loyalty level, so the right prices are shown.",
+                "retention": "30 days"
+            },
+            "storeText": null,
+            "fallback": {
+                "purpose": "Remembers the customer’s loyalty level, so the right prices are shown.",
+                "retention": "30 days"
+            },
+            "reference": {
+                "purpose": "Remembers the customer’s loyalty level, so the right prices are shown.",
+                "retention": "30 days"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 9,
+            "pattern": "chat_session",
+            "kind": "cookie",
+            "category": "preferences",
+            "provider": "widget.helpdesk.example",
+            "providerUrl": "",
+            "required": false,
+            "source": "observed",
+            "createdAt": "2026-10-20T12:00:00Z",
+            "defaultText": {
+                "purpose": "Keeps a support chat open while the visitor moves between pages.",
+                "retention": "Session"
+            },
+            "storeText": null,
+            "fallback": {
+                "purpose": "Keeps a support chat open while the visitor moves between pages.",
+                "retention": "Session"
+            },
+            "reference": {
+                "purpose": "Keeps a support chat open while the visitor moves between pages.",
+                "retention": "Session"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 10,
+            "pattern": "_ga",
+            "kind": "cookie",
+            "category": "statistics",
+            "provider": "Google",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": {
+                "purpose": "Tells visitors apart to count visits and returning visitors.",
+                "retention": "2 years"
+            },
+            "storeText": null,
+            "fallback": {
+                "purpose": "Tells visitors apart to count visits and returning visitors.",
+                "retention": "2 years"
+            },
+            "reference": {
+                "purpose": "Tells visitors apart to count visits and returning visitors.",
+                "retention": "2 years"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": "edited",
+            "followsLifetime": false
+        },
+        {
+            "id": 11,
+            "pattern": "_ga_*",
+            "kind": "cookie",
+            "category": "statistics",
+            "provider": "Google",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Keeps the state of a visit for Google Analytics.",
+                "retention": "2 years"
+            },
+            "reference": {
+                "purpose": "Keeps the state of a visit for Google Analytics.",
+                "retention": "2 years"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 12,
+            "pattern": "_clck",
+            "kind": "cookie",
+            "category": "statistics",
+            "provider": "Microsoft",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Recognises a returning visitor in usage recordings.",
+                "retention": "1 year"
+            },
+            "reference": {
+                "purpose": "Recognises a returning visitor in usage recordings.",
+                "retention": "1 year"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 13,
+            "pattern": "ab_bucket",
+            "kind": "local_storage",
+            "category": "statistics",
+            "provider": "",
+            "providerUrl": "",
+            "required": false,
+            "source": "observed",
+            "createdAt": "2026-10-20T12:00:00Z",
+            "defaultText": {
+                "purpose": "Keeps the visitor in the same test group between visits.",
+                "retention": "Until cleared"
+            },
+            "storeText": null,
+            "fallback": {
+                "purpose": "Keeps the visitor in the same test group between visits.",
+                "retention": "Until cleared"
+            },
+            "reference": {
+                "purpose": "Keeps the visitor in the same test group between visits.",
+                "retention": "Until cleared"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 14,
+            "pattern": "_clsk",
+            "kind": "cookie",
+            "category": "statistics",
+            "provider": "Microsoft",
+            "providerUrl": "",
+            "required": false,
+            "source": "observed",
+            "createdAt": "2026-11-06T10:00:00Z",
+            "defaultText": {
+                "purpose": "Joins the page views of one visit into a single recording.",
+                "retention": "1 day"
+            },
+            "storeText": null,
+            "fallback": {
+                "purpose": "Joins the page views of one visit into a single recording.",
+                "retention": "1 day"
+            },
+            "reference": {
+                "purpose": "Joins the page views of one visit into a single recording.",
+                "retention": "1 day"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": "added",
+            "followsLifetime": false
+        },
+        {
+            "id": 15,
+            "pattern": "_fbp",
+            "kind": "cookie",
+            "category": "marketing",
+            "provider": "Meta",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Identifies a browser to measure and deliver Meta ads.",
+                "retention": "3 months"
+            },
+            "reference": {
+                "purpose": "Identifies a browser to measure and deliver Meta ads.",
+                "retention": "3 months"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 16,
+            "pattern": "_gcl_au",
+            "kind": "cookie",
+            "category": "marketing",
+            "provider": "Google",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Links ad clicks to later purchases.",
+                "retention": "3 months"
+            },
+            "reference": {
+                "purpose": "Links ad clicks to later purchases.",
+                "retention": "3 months"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 17,
+            "pattern": "_uetsid",
+            "kind": "cookie",
+            "category": "marketing",
+            "provider": "Microsoft",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Groups the page views of one visit for Microsoft Advertising.",
+                "retention": "1 day"
+            },
+            "reference": {
+                "purpose": "Groups the page views of one visit for Microsoft Advertising.",
+                "retention": "1 day"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 18,
+            "pattern": "_uetvid",
+            "kind": "cookie",
+            "category": "marketing",
+            "provider": "Microsoft",
+            "providerUrl": "",
+            "required": false,
+            "source": "known",
+            "createdAt": "2026-09-01T08:00:00Z",
+            "defaultText": null,
+            "storeText": null,
+            "fallback": {
+                "purpose": "Recognises a returning visitor for Microsoft Advertising.",
+                "retention": "13 months"
+            },
+            "reference": {
+                "purpose": "Recognises a returning visitor for Microsoft Advertising.",
+                "retention": "13 months"
+            },
+            "ownText": true,
+            "needsText": false,
+            "change": null,
+            "followsLifetime": false
+        },
+        {
+            "id": 19,
+            "pattern": "_uetmsclkid",
+            "kind": "cookie",
+            "category": "marketing",
+            "provider": "Microsoft",
+            "providerUrl": "",
+            "required": false,
+            "source": "observed",
+            "createdAt": "2026-11-02T09:00:00Z",
+            "defaultText": {
+                "purpose": "",
+                "retention": "90 days"
+            },
+            "storeText": null,
+            "fallback": {
+                "purpose": "",
+                "retention": "90 days"
+            },
+            "reference": {
+                "purpose": "",
+                "retention": "90 days"
+            },
+            "ownText": false,
+            "needsText": true,
+            "change": "added",
+            "followsLifetime": false
+        }
+    ],
+    "changes": {
+        "revision": 4,
+        "added": 2,
+        "edited": 1,
+        "removed": 0,
+        "since": "2026-11-02T09:00:00Z"
+    },
+    "lifetimeDays": 365
+}

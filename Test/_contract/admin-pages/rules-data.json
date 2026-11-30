@@ -1,0 +1,175 @@
+{
+    "data": {
+        "rules": [
+            {
+                "id": 3,
+                "kind": "script",
+                "label": "Analytics script",
+                "patterns": ["static.example.net/js/analytics.js"],
+                "category": "statistics",
+                "active": true,
+                "placeholder": true,
+                "placeholderTitle": "",
+                "origin": "setup",
+                "createdAt": 1772539200,
+                "heldBack": 3100,
+                "share": 0.31,
+                "basis": "visits",
+                "stale": false,
+                "replacement": null,
+                "seen": [
+                    {"address": "https://static.example.net/js/analytics.js", "paths": ["/"], "morePaths": 0}
+                ]
+            },
+            {
+                "id": 5,
+                "kind": "embed",
+                "label": "Embedded video",
+                "patterns": ["video.example.net/embed", "www.video.example.net/embed"],
+                "category": "marketing",
+                "active": true,
+                "placeholder": true,
+                "placeholderTitle": "Example video",
+                "origin": "observed",
+                "createdAt": 1789205400,
+                "heldBack": 120,
+                "share": 0.06,
+                "basis": "reports",
+                "stale": false,
+                "replacement": null,
+                "seen": [
+                    {
+                        "address": "https://www.video.example.net/embed/abc123",
+                        "paths": ["/journal/how-we-wax-canvas", "/bags/field-satchel.html", "/about"],
+                        "morePaths": 4
+                    },
+                    {"address": "https://video.example.net/embed/def456", "paths": ["/care"], "morePaths": 0}
+                ]
+            },
+            {
+                "id": 6,
+                "kind": "embed",
+                "label": "Map",
+                "patterns": ["maps.example.net/embed"],
+                "category": "marketing",
+                "active": false,
+                "placeholder": true,
+                "placeholderTitle": "Example map",
+                "origin": "hand",
+                "createdAt": 1772539200,
+                "heldBack": 0,
+                "share": 0.0,
+                "basis": "visits",
+                "stale": false,
+                "replacement": null,
+                "seen": [
+                    {"address": "https://maps.example.net/embed/x1", "paths": ["/contact"], "morePaths": 0}
+                ]
+            },
+            {
+                "id": 8,
+                "kind": "script",
+                "label": "Old snippet",
+                "patterns": ["old.example.net/c/snippet-2291044.js"],
+                "category": "statistics",
+                "active": true,
+                "placeholder": true,
+                "placeholderTitle": "",
+                "origin": "hand",
+                "createdAt": 1772539200,
+                "heldBack": 0,
+                "share": 0.0,
+                "basis": "visits",
+                "stale": true,
+                "replacement": "snippets.example.net",
+                "seen": []
+            },
+            {
+                "id": 9,
+                "kind": "inline",
+                "label": "",
+                "patterns": ["window.exampleLayer = [", "exampleLayer.push("],
+                "category": "marketing",
+                "active": true,
+                "placeholder": true,
+                "placeholderTitle": "",
+                "origin": "hand",
+                "createdAt": 1794303000,
+                "heldBack": 0,
+                "share": 0.0,
+                "basis": "visits",
+                "stale": false,
+                "replacement": null,
+                "seen": []
+            }
+        ],
+        "contributed": [
+            {
+                "source": "tag_manager",
+                "label": "Example tag manager",
+                "status": "passed_through",
+                "category": "",
+                "reason": "Its tags get the choice through the consent signal and are not held back here.",
+                "addresses": ["tags.example.net/loader.js"],
+                "managedBy": "Example data layer",
+                "stores": []
+            },
+            {
+                "source": "chat",
+                "label": "Example chat",
+                "status": "held_back",
+                "category": "preferences",
+                "reason": "Its widget waits until preferences are allowed.",
+                "addresses": ["chat.example.net/widget.js"],
+                "managedBy": "",
+                "stores": ["German"]
+            },
+            {
+                "source": "beta",
+                "label": "Example beta tags",
+                "status": "off",
+                "category": "",
+                "reason": "Switched off in its own settings.",
+                "addresses": [],
+                "managedBy": "",
+                "stores": []
+            }
+        ],
+        "uncovered": [
+            {
+                "host": "snippets.example.net",
+                "names": ["_sn_user_*", "_sn_session_*"],
+                "flag": "before",
+                "share": 0.31,
+                "basis": "visits",
+                "suggestedName": "Example Snippets",
+                "suggestedCategory": "statistics"
+            },
+            {
+                "host": "pixel.example.com",
+                "names": ["_px_id"],
+                "flag": "refused",
+                "share": 0.14,
+                "basis": "reports",
+                "suggestedName": "pixel.example.com",
+                "suggestedCategory": null
+            }
+        ],
+        "categories": [
+            {"code": "necessary", "name": "Necessary", "essential": true},
+            {"code": "preferences", "name": "Preferences", "essential": false},
+            {"code": "statistics", "name": "Statistics", "essential": false},
+            {"code": "marketing", "name": "Marketing", "essential": false}
+        ],
+        "howItWorks": [
+            "Example chat starts as soon as preferences are allowed.",
+            "Example data layer passes the choice to the tags it loads, so they are not held back here."
+        ],
+        "days": 7,
+        "staleDays": 30,
+        "links": {
+            "setup": "https://admin.test/admin/hryvinskyi_setup_wizard/wizard/index/id/cookie_consent/key/k/",
+            "observed": "https://admin.test/admin/cookieconsent/observed/index/key/k/"
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "name": "hryvinskyi/magento2-cookie-consent",
+    "description": "Cookie consent for Magento 2 without a third-party service: banner and preferences, consent categories, a public declaration of cookies, script and embed gates, cookie guards and a server-side record of every choice",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-intl": "*",
+        "hryvinskyi/magento2-admin-setup-wizard": "^1.0",
+        "hryvinskyi/magento2-admin-ui": "^1.2",
+        "hryvinskyi/magento2-base": "^2.3 || ^3.0",
+        "hryvinskyi/magento2-client-address": "^1.0",
+        "hryvinskyi/magento2-clock": "^1.0",
+        "hryvinskyi/magento2-configuration-fields": "^1.0.11",
+        "hryvinskyi/magento2-document-export": "^1.0",
+        "hryvinskyi/magento2-head-tag-manager": "^4.0",
+        "hryvinskyi/magento2-rate-limit": "^1.0",
+        "hryvinskyi/magento2-theme-assets": "^1.0.1",
+        "laminas/laminas-http": "^2.15",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-cms": "*",
+        "magento/module-config": "*",
+        "magento/module-cookie": "*",
+        "magento/module-cron": "*",
+        "magento/module-page-cache": "*",
+        "magento/module-store": "*",
+        "magento/module-theme": "*",
+        "magento/module-ui": "*",
+        "magento/module-webapi": "*",
+        "magento/module-widget": "*",
+        "psr/clock": "^1.0",
+        "psr/log": "^1.1 || ^2.0 || ^3.0",
+        "symfony/console": "^5.4 || ^6.0 || ^7.0"
+    },
+    "require-dev": {
+        "magento/zend-pdf": "^1.16"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\CookieConsent\\": ""
+        }
+    }
+}

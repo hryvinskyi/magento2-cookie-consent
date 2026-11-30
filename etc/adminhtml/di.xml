@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- The tabs every consent admin page prints under its header, in the order of the menu -->
+    <type name="Hryvinskyi\CookieConsent\ViewModel\Admin\ModuleNavigation">
+        <arguments>
+            <argument name="items" xsi:type="array">
+                <item name="overview" xsi:type="array">
+                    <item name="label" xsi:type="string">Overview</item>
+                    <item name="route" xsi:type="string">hryvinskyi_cookieconsent/overview/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::overview</item>
+                    <item name="sortOrder" xsi:type="number">10</item>
+                </item>
+                <item name="setup" xsi:type="array">
+                    <item name="label" xsi:type="string">Setup</item>
+                    <item name="route" xsi:type="string">hryvinskyi_setup_wizard/wizard/index</item>
+                    <item name="params" xsi:type="array">
+                        <item name="id" xsi:type="string">cookie_consent</item>
+                    </item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::setup</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                </item>
+                <item name="declaration" xsi:type="array">
+                    <item name="label" xsi:type="string">Declaration</item>
+                    <item name="route" xsi:type="string">hryvinskyi_cookieconsent/declaration/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::declaration</item>
+                    <item name="sortOrder" xsi:type="number">30</item>
+                </item>
+                <item name="observed" xsi:type="array">
+                    <item name="label" xsi:type="string">Observed</item>
+                    <item name="route" xsi:type="string">hryvinskyi_cookieconsent/observed/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::observed</item>
+                    <item name="sortOrder" xsi:type="number">40</item>
+                    <item name="count" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\ObservedCount</item>
+                </item>
+                <item name="rules" xsi:type="array">
+                    <item name="label" xsi:type="string">Blocking rules</item>
+                    <item name="route" xsi:type="string">hryvinskyi_cookieconsent/rules/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::rules</item>
+                    <item name="sortOrder" xsi:type="number">50</item>
+                </item>
+                <item name="records" xsi:type="array">
+                    <item name="label" xsi:type="string">Records</item>
+                    <item name="route" xsi:type="string">hryvinskyi_cookieconsent/records/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::records</item>
+                    <item name="sortOrder" xsi:type="number">60</item>
+                </item>
+                <item name="settings" xsi:type="array">
+                    <item name="label" xsi:type="string">Advanced settings</item>
+                    <item name="route" xsi:type="string">adminhtml/system_config/edit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="section" xsi:type="string">hryvinskyi_cookie_consent</item>
+                    </item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_CookieConsent::config</item>
+                    <item name="sortOrder" xsi:type="number">70</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- The Overview island: its wording, its document and its built entry -->
+    <virtualType name="HryvinskyiCookieConsentOverviewIsland" type="Hryvinskyi\CookieConsent\ViewModel\Admin\AdminPage">
+        <arguments>
+            <argument name="phrases" xsi:type="object">Hryvinskyi\CookieConsent\Model\Admin\Overview\OverviewPhrases</argument>
+            <argument name="content" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\OverviewPage</argument>
+            <argument name="name" xsi:type="string">cookie-consent-overview</argument>
+            <argument name="entry" xsi:type="string">Hryvinskyi_CookieConsent::js/admin-pages/overview.js</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\CookieConsent\Controller\Adminhtml\Overview\Index">
+        <arguments>
+            <argument name="island" xsi:type="object">HryvinskyiCookieConsentOverviewIsland</argument>
+        </arguments>
+    </type>
+
+    <!-- The Declaration island: its wording, its document and its built entry -->
+    <virtualType name="HryvinskyiCookieConsentDeclarationIsland" type="Hryvinskyi\CookieConsent\ViewModel\Admin\AdminPage">
+        <arguments>
+            <argument name="phrases" xsi:type="object">Hryvinskyi\CookieConsent\Model\Admin\Declaration\DeclarationIslandPhrases</argument>
+            <argument name="content" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\DeclarationPage</argument>
+            <argument name="name" xsi:type="string">cookie-consent-declaration</argument>
+            <argument name="entry" xsi:type="string">Hryvinskyi_CookieConsent::js/admin-pages/declaration.js</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\CookieConsent\Controller\Adminhtml\Declaration\Index">
+        <arguments>
+            <argument name="island" xsi:type="object">HryvinskyiCookieConsentDeclarationIsland</argument>
+        </arguments>
+    </type>
+
+    <!-- The Blocking rules island: its wording, its document and its built entry -->
+    <virtualType name="HryvinskyiCookieConsentRulesIsland" type="Hryvinskyi\CookieConsent\ViewModel\Admin\AdminPage">
+        <arguments>
+            <argument name="phrases" xsi:type="object">Hryvinskyi\CookieConsent\Model\Admin\Rules\RulesPhrases</argument>
+            <argument name="content" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\RulesPage</argument>
+            <argument name="name" xsi:type="string">cookie-consent-rules</argument>
+            <argument name="entry" xsi:type="string">Hryvinskyi_CookieConsent::js/admin-pages/rules.js</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\CookieConsent\Controller\Adminhtml\Rules\Index">
+        <arguments>
+            <argument name="island" xsi:type="object">HryvinskyiCookieConsentRulesIsland</argument>
+        </arguments>
+    </type>
+    <!-- The categories a blocking rule waits for are named as the category list names them -->
+    <type name="Hryvinskyi\CookieConsent\Model\Admin\Rules\RuleCategories">
+        <arguments>
+            <argument name="categoryNames" xsi:type="object">Hryvinskyi\CookieConsent\Model\Config\Source\Categories</argument>
+        </arguments>
+    </type>
+
+    <!-- The Observed island: its wording, its document and its built entry -->
+    <virtualType name="HryvinskyiCookieConsentObservedIsland" type="Hryvinskyi\CookieConsent\ViewModel\Admin\AdminPage">
+        <arguments>
+            <argument name="phrases" xsi:type="object">Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservedPhrases</argument>
+            <argument name="content" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\ObservedPage</argument>
+            <argument name="name" xsi:type="string">cookie-consent-observed</argument>
+            <argument name="entry" xsi:type="string">Hryvinskyi_CookieConsent::js/admin-pages/observed.js</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\CookieConsent\Controller\Adminhtml\Observed\Index">
+        <arguments>
+            <argument name="island" xsi:type="object">HryvinskyiCookieConsentObservedIsland</argument>
+        </arguments>
+    </type>
+
+    <!-- The Records island: its wording, its document and its built entry -->
+    <virtualType name="HryvinskyiCookieConsentRecordsIsland" type="Hryvinskyi\CookieConsent\ViewModel\Admin\AdminPage">
+        <arguments>
+            <argument name="phrases" xsi:type="object">Hryvinskyi\CookieConsent\Model\Admin\Records\RecordsPhrases</argument>
+            <argument name="content" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\RecordsPage</argument>
+            <argument name="name" xsi:type="string">cookie-consent-records</argument>
+            <argument name="entry" xsi:type="string">Hryvinskyi_CookieConsent::js/admin-pages/records.js</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\CookieConsent\Controller\Adminhtml\Records\Index">
+        <arguments>
+            <argument name="island" xsi:type="object">HryvinskyiCookieConsentRecordsIsland</argument>
+        </arguments>
+    </type>
+    <!-- The records' words: the categories' names, and the retention as the setting offers it -->
+    <type name="Hryvinskyi\CookieConsent\Model\Admin\Records\CategoryNames">
+        <arguments>
+            <argument name="categoryNames" xsi:type="object">Hryvinskyi\CookieConsent\Model\Config\Source\Categories</argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\CookieConsent\Model\Admin\Records\RecordNoticePresenter">
+        <arguments>
+            <argument name="retentionChoices" xsi:type="object">Hryvinskyi\CookieConsent\Model\Config\Source\RetentionChoices</argument>
+        </arguments>
+    </type>
+</config>

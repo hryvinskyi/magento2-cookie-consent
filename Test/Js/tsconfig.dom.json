@@ -1,0 +1,45 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": [
+            "ES2022",
+            "DOM"
+        ],
+        "module": "ES2022",
+        "types": [],
+        "allowJs": true,
+        "checkJs": true,
+        "noEmit": true,
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "files": [
+        "../../view/frontend/web/js/runtime/logger.js",
+        "../../view/frontend/web/js/runtime/clock.js",
+        "../../view/frontend/web/js/runtime/id.js",
+        "../../view/frontend/web/js/runtime/cookie-jar.js",
+        "../../view/frontend/web/js/runtime/page.js",
+        "../../view/frontend/web/js/runtime/signals.js",
+        "../../view/frontend/web/js/runtime/pending-receipts.js",
+        "../../view/frontend/web/js/runtime/sweep.js",
+        "../../view/frontend/web/js/runtime/gates.js",
+        "../../view/frontend/web/js/runtime/ui-loader.js",
+        "../../view/frontend/web/js/runtime/receipt.js",
+        "../../view/frontend/web/js/runtime/api.js",
+        "../../view/frontend/web/js/runtime/observer.js",
+        "../../view/frontend/web/js/runtime/guard-cookie.js",
+        "../../view/frontend/web/js/runtime/guard-script.js",
+        "../../view/frontend/web/js/runtime/main.js"
+    ],
+    "include": [
+        "types/*.d.ts",
+        "types/dom/*.d.ts"
+    ]
+}

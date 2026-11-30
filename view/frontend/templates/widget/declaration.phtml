@@ -1,0 +1,119 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\Block\Widget\Declaration as DeclarationWidget;
+use Hryvinskyi\CookieConsent\ViewModel\Declaration;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The cookie declaration widget: a heading, the card where the visitor's own choice is shown and changed, and every
+ * active category with its description and its tracker table
+ *
+ * The same for every visitor of the store, so a content page that holds it stays cacheable. The card is the element
+ * marked `data-consent-ui="declaration"`, with the decision's source `declaration`: it is hidden, and the
+ * declaration module fills it in the browser from the visitor's consent cookie. It holds one entry per active
+ * category (each with an icon for either state and the words for both), a status line slot, the notices and the line
+ * of when the choice was made or withdrawn (each with its phrases in `data-cc-phrase-*`), the primary button, which
+ * is the page's own `preferences` action, and "Withdraw my consent". The categories are printed by the template the
+ * declaration fragment is served by. No style, no script; icons are drawn inline. A theme overrides this file the
+ * platform's way, keeping the hooks and the phrases. The view model arrives as the block's data; without it, or
+ * for any other block, nothing is printed.
+ *
+ * @var Template $block
+ */
+$declaration = $block->getData('declaration');
+if (!$block instanceof DeclarationWidget || !$declaration instanceof Declaration) {
+    return;
+}
+$escaper = $declaration->escaper();
+?>
+<div class="hryvinskyi-cc hryvinskyi-cc-declaration">
+    <h2 class="hcc-decl__title"><?= $escaper->escapeHtml(__('Cookies in this shop')) ?></h2>
+    <div class="hcc-decl__card"
+         data-consent-ui="declaration"
+         data-consent-source="declaration"
+         hidden>
+        <h3 class="hcc-decl__card-title"><?= $escaper->escapeHtml(__('Your current choice')) ?></h3>
+        <div class="hcc-decl__status" role="status">
+            <p class="hcc-decl__notice"
+               data-cc-notice
+               data-cc-phrase-undecided="<?= $escaper->escapeHtmlAttr(
+                   __('You have not made a choice yet. Only necessary cookies are in use.')
+               ) ?>"
+               data-cc-phrase-withdrawn="<?= $escaper->escapeHtmlAttr(
+                   __('Your consent is withdrawn. Only necessary cookies are in use from now on.')
+               ) ?>"
+               hidden>
+                <svg class="hcc-icon hcc-decl__icon hcc-decl__icon--undecided"
+                     viewBox="0 0 24 24"
+                     focusable="false"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.8"/>
+                    <path d="M12 11v5.5M12 7.6v.1"/>
+                </svg>
+                <svg class="hcc-icon hcc-decl__icon hcc-decl__icon--withdrawn"
+                     viewBox="0 0 24 24"
+                     focusable="false"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.8"/>
+                    <path d="m8.2 12.4 2.6 2.6 5-5.2"/>
+                </svg>
+                <span data-cc-notice-text></span>
+            </p>
+        </div>
+        <ul class="hcc-decl__states" data-cc-states>
+            <?php foreach ($declaration->categories() as $category): ?>
+                <li class="hcc-decl__state"
+                    data-consent-category="<?= $escaper->escapeHtmlAttr($category->getCode()) ?>">
+                    <span class="hcc-decl__state-name"><?= $escaper->escapeHtml($category->getName()) ?></span>
+                    <span class="hcc-decl__state-value">
+                        <svg class="hcc-icon hcc-decl__icon hcc-decl__icon--allowed"
+                             viewBox="0 0 24 24"
+                             focusable="false"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="8.8"/>
+                            <path d="m8.2 12.4 2.6 2.6 5-5.2"/>
+                        </svg>
+                        <svg class="hcc-icon hcc-decl__icon hcc-decl__icon--denied"
+                             viewBox="0 0 24 24"
+                             focusable="false"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="8.8"/>
+                            <path d="m6.2 6.2 11.6 11.6"/>
+                        </svg>
+                        <span data-cc-word
+                              data-cc-yes="<?= $escaper->escapeHtmlAttr(__('Allowed')) ?>"
+                              data-cc-no="<?= $escaper->escapeHtmlAttr(__('Not allowed')) ?>"></span>
+                    </span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        <p class="hcc-decl__line"
+           data-cc-line
+           data-cc-phrase-chosen="<?= $escaper->escapeHtmlAttr(__('Chosen on %1 · Consent ID %2')) ?>"
+           data-cc-phrase-withdrawn="<?= $escaper->escapeHtmlAttr(__('Withdrawn on %1 · Consent ID %2')) ?>"
+           hidden></p>
+        <div class="hcc-decl__actions">
+            <button type="button"
+                    class="hcc-button hcc-button--first"
+                    data-consent-action="preferences"
+                    data-cc-primary
+                    data-cc-phrase-choose="<?= $escaper->escapeHtmlAttr(__('Choose cookies')) ?>"
+                    data-cc-phrase-change="<?= $escaper->escapeHtmlAttr(__('Change my choice')) ?>"><?=
+                $escaper->escapeHtml(__('Choose cookies'))
+            ?></button>
+            <button type="button" class="hcc-button hcc-button--second" data-cc-withdraw hidden><?=
+                $escaper->escapeHtml(__('Withdraw my consent'))
+            ?></button>
+        </div>
+    </div>
+    <div class="hcc-decl__categories"><?= /* @noEscape the declaration template escapes every value it prints */
+        $block->categoriesHtml()
+    ?></div>
+</div>

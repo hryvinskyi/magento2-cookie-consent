@@ -1,0 +1,188 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\Preferences;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The markup of the cookie settings dialog, inert until the preferences module copies its layer
+ *
+ * The same for every visitor of the store: the heading, the close button, one row per active category in the store's
+ * order, and the actions. Every row carries its category's code in `data-consent-category`, its name as a heading,
+ * its description and a button that discloses its list; the essential category says it is always on, every other
+ * one has a switch that starts off. Accept all and Reject all carry the store's own labels and share one class; they
+ * are the page's delegated actions, and the layer's `data-consent-source` names the dialog as their source. The
+ * wording the module writes later is held in `data-cc-phrase` with its placeholders, and the parts it draws into a
+ * row's list while the list loads or after it failed sit beside the layer as `data-cc-part`. The declaration's
+ * address is on the layer as `data-cc-declaration`; nothing of a visitor's choice is printed here. No style, no
+ * script, icons drawn inline. A theme overrides this file the platform's way, keeping the id, the ids it derives,
+ * the `data-cc-*` and `data-consent-*` hooks and the phrases. The view model arrives as a layout argument; without
+ * it, nothing is printed.
+ *
+ * @var Template $block
+ */
+$preferences = $block->getData('preferences');
+if (!$preferences instanceof Preferences) {
+    return;
+}
+$escaper = $preferences->escaper();
+$texts = $preferences->texts();
+$counts = $preferences->trackerCounts();
+$id = 'hryvinskyi-cookie-consent-preferences';
+$intro = __(
+    'Choose which cookies the shop may use. Your choice applies to this browser and you can change it at any time.'
+);
+?>
+<template id="<?= $escaper->escapeHtmlAttr($id) ?>">
+    <div class="hryvinskyi-cc hryvinskyi-cc-preferences"
+         data-cc-layer="preferences"
+         data-consent-source="preferences"
+         data-cc-declaration="<?= $escaper->escapeHtmlAttr($preferences->declarationAddress()) ?>">
+        <div class="hcc-prefs__backdrop"></div>
+        <div class="hcc-prefs__panel"
+             data-cc-panel
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="<?= $escaper->escapeHtmlAttr($id . '-title') ?>"
+             aria-describedby="<?= $escaper->escapeHtmlAttr($id . '-intro') ?>">
+            <div class="hcc-prefs__head">
+                <div class="hcc-prefs__heading">
+                    <span class="hcc-mark" aria-hidden="true">
+                        <svg class="hcc-icon" viewBox="0 0 24 24" focusable="false">
+                            <path d="M20.8 12.6a8.8 8.8 0 1 1-9.4-9.4 3 3 0 0 0 3.3 3.4
+                                     3 3 0 0 0 3.3 3.3 2.6 2.6 0 0 0 2.8 2.7Z"/>
+                            <circle class="hcc-icon__dot" cx="8.6" cy="9.4" r="1.2"/>
+                            <circle class="hcc-icon__dot" cx="8.2" cy="14.6" r="1.2"/>
+                            <circle class="hcc-icon__dot" cx="13" cy="12.8" r="1"/>
+                            <circle class="hcc-icon__dot" cx="15" cy="16.6" r="1.2"/>
+                        </svg>
+                    </span>
+                    <div class="hcc-prefs__text">
+                        <h2 class="hcc-prefs__title"
+                            id="<?= $escaper->escapeHtmlAttr($id . '-title') ?>"
+                            tabindex="-1"
+                            data-cc-title><?= $escaper->escapeHtml(__('Cookie settings')) ?></h2>
+                        <p class="hcc-prefs__intro" id="<?= $escaper->escapeHtmlAttr($id . '-intro') ?>"><?=
+                            $escaper->escapeHtml($intro)
+                        ?></p>
+                    </div>
+                </div>
+                <button type="button"
+                        class="hcc-prefs__close"
+                        data-cc-close
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">
+                    <svg class="hcc-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="hcc-prefs__body">
+                <?php foreach ($preferences->categories() as $category): ?>
+                    <?php
+                    $code = $category->getCode();
+                    $list = $id . '-list-' . $code;
+                    $count = $counts[$code] ?? 0;
+                    ?>
+                    <div class="hcc-prefs__row" data-consent-category="<?= $escaper->escapeHtmlAttr($code) ?>">
+                        <div class="hcc-prefs__line">
+                            <div class="hcc-prefs__summary">
+                                <h3 class="hcc-prefs__name"><?= $escaper->escapeHtml($category->getName()) ?></h3>
+                                <button type="button"
+                                        class="hcc-prefs__disclosure"
+                                        data-cc-disclosure
+                                        aria-expanded="false"
+                                        aria-controls="<?= $escaper->escapeHtmlAttr($list) ?>">
+                                    <span><?= $escaper->escapeHtml($preferences->countLabel($count)) ?></span>
+                                    <svg class="hcc-icon hcc-prefs__chevron"
+                                         viewBox="0 0 24 24"
+                                         focusable="false"
+                                         aria-hidden="true">
+                                        <path d="m7 10 5 5 5-5"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <?php if ($category->isEssential()): ?>
+                                <span class="hcc-prefs__lock">
+                                    <svg class="hcc-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                                        <rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/>
+                                        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>
+                                    </svg>
+                                    <?= $escaper->escapeHtml(__('Always on')) ?>
+                                </span>
+                            <?php else: ?>
+                                <button type="button"
+                                        class="hcc-switch"
+                                        role="switch"
+                                        aria-checked="false"
+                                        aria-label="<?= $escaper->escapeHtmlAttr($category->getName()) ?>"
+                                        data-cc-switch>
+                                    <span class="hcc-switch__track" aria-hidden="true">
+                                        <span class="hcc-switch__knob">
+                                            <svg class="hcc-icon hcc-switch__check" viewBox="0 0 24 24"
+                                                 focusable="false">
+                                                <path d="m5.5 12.5 4 4 9-9"/>
+                                            </svg>
+                                        </span>
+                                    </span>
+                                </button>
+                            <?php endif; ?>
+                        </div>
+                        <p class="hcc-prefs__description"><?=
+                            $escaper->escapeHtml($category->getDescription())
+                        ?></p>
+                        <div class="hcc-prefs__list"
+                             id="<?= $escaper->escapeHtmlAttr($list) ?>"
+                             data-cc-list
+                             hidden></div>
+                    </div>
+                <?php endforeach; ?>
+                <p class="hcc-prefs__chosen"
+                   data-cc-chosen
+                   data-cc-phrase="<?= $escaper->escapeHtmlAttr(__('Chosen on %1 · Consent ID %2')) ?>"
+                   hidden></p>
+            </div>
+            <p class="hcc-prefs__status"
+               role="status"
+               data-cc-status
+               data-cc-phrase="<?= $escaper->escapeHtmlAttr(
+                   __('Your choice could not be saved. Please try again.')
+               ) ?>"></p>
+            <div class="hcc-prefs__actions">
+                <button type="button"
+                        class="hcc-button hcc-button--second"
+                        data-consent-action="accept-all"><?= $escaper->escapeHtml($texts->getAcceptLabel()) ?></button>
+                <button type="button"
+                        class="hcc-button hcc-button--second"
+                        data-consent-action="reject-all"><?= $escaper->escapeHtml($texts->getRejectLabel()) ?></button>
+                <span class="hcc-prefs__spacer"></span>
+                <button type="button" class="hcc-button hcc-button--first" data-cc-save><?=
+                    $escaper->escapeHtml(__('Save my choice'))
+                ?></button>
+            </div>
+        </div>
+    </div>
+    <div class="hcc-prefs__loading" data-cc-part="loading">
+        <p class="hcc-prefs__state"><?= $escaper->escapeHtml(__('Loading the list…')) ?></p>
+        <span class="hcc-prefs__bar" aria-hidden="true"></span>
+        <span class="hcc-prefs__bar" aria-hidden="true"></span>
+        <span class="hcc-prefs__bar" aria-hidden="true"></span>
+    </div>
+    <div class="hcc-prefs__failed" data-cc-part="failed" role="alert">
+        <p class="hcc-prefs__state">
+            <svg class="hcc-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.8"/>
+                <path d="M12 7.5v5.5M12 16.4v.1"/>
+            </svg>
+            <span><?= $escaper->escapeHtml(__('The list could not be loaded. Your choice still works.')) ?></span>
+        </p>
+        <button type="button" class="hcc-button hcc-button--second" data-cc-retry><?=
+            $escaper->escapeHtml(__('Try again'))
+        ?></button>
+    </div>
+</template>

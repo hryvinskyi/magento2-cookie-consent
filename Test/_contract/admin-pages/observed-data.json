@@ -1,0 +1,106 @@
+{
+    "row": {
+        "id": 11,
+        "name": "_exa_uid_3912",
+        "kind": "cookie",
+        "status": "waiting",
+        "firstSeen": "2026-11-09",
+        "lastSeen": "2026-11-15",
+        "host": "static.analytics.example",
+        "flag": "before",
+        "sightings": 4812,
+        "share": 0.3117,
+        "basis": "visits",
+        "pages": [
+            {
+                "path": "/",
+                "sightings": 1620
+            },
+            {
+                "path": "/bags.html",
+                "sightings": 1204
+            }
+        ],
+        "storeIds": [
+            1,
+            2
+        ],
+        "suggestion": {
+            "category": "statistics",
+            "pattern": "_exa_uid_*",
+            "provider": "Example Analytics",
+            "providerUrl": "https://analytics.example/privacy",
+            "purpose": "Recognises a returning visitor in recordings and surveys.",
+            "retention": "1 year"
+        },
+        "decidedAt": null,
+        "decidedBy": "",
+        "tracker": null
+    },
+    "declaredRow": {
+        "id": 21,
+        "name": "_exb_click",
+        "kind": "cookie",
+        "status": "declared",
+        "firstSeen": "2026-11-02",
+        "lastSeen": "2026-11-14",
+        "host": "tags.ads.example",
+        "flag": "unknown",
+        "sightings": 0,
+        "share": 0.0,
+        "basis": "reports",
+        "pages": [],
+        "storeIds": [],
+        "suggestion": null,
+        "decidedAt": 1794316800,
+        "decidedBy": "",
+        "tracker": {
+            "id": 7,
+            "pattern": "_exb_click",
+            "category": "statistics",
+            "provider": "Example Ads",
+            "automatic": true
+        }
+    },
+    "outcome": {
+        "result": "declared",
+        "declared": true,
+        "id": 11,
+        "name": "_exa_uid_3912",
+        "detail": "",
+        "trackerId": 31,
+        "trackerPattern": "_exa_uid_*",
+        "category": "statistics",
+        "holdBack": "created",
+        "rule": {
+            "id": 9,
+            "host": "static.analytics.example",
+            "label": "Example Analytics",
+            "category": "statistics",
+            "active": true
+        }
+    },
+    "refusedOutcome": {
+        "result": "tracker_refused",
+        "declared": false,
+        "id": 12,
+        "name": "_exc_visitor",
+        "detail": "pattern_taken",
+        "trackerId": null,
+        "trackerPattern": "",
+        "category": "",
+        "holdBack": "none",
+        "rule": null
+    },
+    "collection": {
+        "on": true,
+        "sampleEvery": 10,
+        "keepDays": 30
+    },
+    "counts": {
+        "waiting": 7,
+        "declared": 2,
+        "ignored": 2,
+        "flagged": 4
+    }
+}

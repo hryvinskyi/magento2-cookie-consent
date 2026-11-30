@@ -1,0 +1,18 @@
+{
+  "input": "The inert template the storefront prints at the end of the page for the placeholder of a held-back embed, and what the embed module relies on in it. The layer is the element with data-cc-layer directly inside the template's content, with the class hryvinskyi-cc and the role given. Inside it, each attribute under hooks is carried by exactly one element, and every hook's text is empty except the one under fixed, whose text is not; each hook under phrases carries every attribute listed with it, none empty. The allow and the settings hooks are buttons of type button and carry no data-consent-action. For each kind there is exactly one element with data-cc-icon of that value, inside an element hidden from assistive technology. Each part is an element with data-cc-part of the value given directly inside the template's content, beside the layer, one per active category in the store's order, carrying data-cc-category and every attribute under partPhrases, none empty. No element carries a style attribute or an event handler, and the template holds no script.",
+  "id": "hryvinskyi-cookie-consent-embed",
+  "layer": "embed",
+  "role": "group",
+  "hooks": ["data-cc-name", "data-cc-text", "data-cc-allow", "data-cc-settings"],
+  "fixed": "data-cc-settings",
+  "phrases": [
+    {
+      "hook": "data-cc-text",
+      "attributes": ["data-cc-phrase-provider"]
+    }
+  ],
+  "buttons": ["data-cc-allow", "data-cc-settings"],
+  "kinds": ["video", "map", "other"],
+  "part": "category",
+  "partPhrases": ["data-cc-phrase-allow", "data-cc-phrase-watch", "data-cc-phrase-see"]
+}

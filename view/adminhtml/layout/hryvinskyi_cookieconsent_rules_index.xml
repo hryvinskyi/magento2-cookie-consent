@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!-- The consent admin's Blocking rules: the shared header and navigation, its tab current, and its island -->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="hryvinskyi_cookieconsent_page"/>
+    <body>
+        <referenceBlock name="hryvinskyi.cookieconsent.header">
+            <arguments>
+                <argument name="current" xsi:type="string">rules</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

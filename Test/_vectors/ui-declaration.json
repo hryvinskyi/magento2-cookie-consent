@@ -1,0 +1,24 @@
+{
+  "input": "The cookie declaration widget the storefront prints in a content page, and what the declaration module relies on in it. The widget is the element with the classes hryvinskyi-cc and hryvinskyi-cc-declaration. Inside it, exactly one card carries data-consent-ui with the value given and data-consent-source with the source given, and is hidden. Each attribute under hooks is carried by exactly one element of the card; the data-cc-states element holds one entry per category in the store's order, each carrying data-consent-category and one element with data-cc-word whose data-cc-yes and data-cc-no are not empty and whose text is empty. Each hook under phrases carries every attribute listed with it, none empty, and its text is empty except the primary button, whose text is its choose phrase. The primary button carries the data-consent-action given; the withdraw button has no data-consent-action, is a button and is hidden; the line, the notice and the notice's text are hidden or empty. The card's status region has role status. No element carries a style attribute, and the widget holds no script.",
+  "root": ["hryvinskyi-cc", "hryvinskyi-cc-declaration"],
+  "card": {
+    "ui": "declaration",
+    "source": "declaration"
+  },
+  "hooks": ["data-cc-states", "data-cc-notice", "data-cc-notice-text", "data-cc-line", "data-cc-primary", "data-cc-withdraw"],
+  "phrases": [
+    {
+      "hook": "data-cc-notice",
+      "attributes": ["data-cc-phrase-undecided", "data-cc-phrase-withdrawn"]
+    },
+    {
+      "hook": "data-cc-line",
+      "attributes": ["data-cc-phrase-chosen", "data-cc-phrase-withdrawn"]
+    },
+    {
+      "hook": "data-cc-primary",
+      "attributes": ["data-cc-phrase-choose", "data-cc-phrase-change"]
+    }
+  ],
+  "primaryAction": "preferences"
+}

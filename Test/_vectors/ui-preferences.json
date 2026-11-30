@@ -1,0 +1,25 @@
+{
+  "input": "The inert template the storefront prints at the end of the page for the cookie settings dialog, and what the preferences module relies on in it. The layer is the element with data-cc-layer directly inside the template's content, with the class hryvinskyi-cc, its data-consent-source the source given and a data-cc-declaration address. Inside it, each attribute under hooks is carried by exactly one element; the element carrying data-cc-panel has the role and aria-modal given and is labelled by the element carrying data-cc-title; each attribute under phrases is carried by an element whose data-cc-phrase is not empty and whose text is empty; the data-consent-action hooks come in the order given. Every category row carries data-consent-category and holds one data-cc-disclosure button, collapsed, whose aria-controls names the id of the row's one data-cc-list, which is empty and hidden; the essential row holds no switch, every other row one button with role switch, off, named by aria-label. Each part is an element with data-cc-part directly inside the template's content, beside the layer, with the role given (none when empty) and carrying each attribute under its hooks once. No element carries a style attribute, and the template holds no script.",
+  "id": "hryvinskyi-cookie-consent-preferences",
+  "layer": "preferences",
+  "source": "preferences",
+  "panel": {
+    "role": "dialog",
+    "modal": "true"
+  },
+  "hooks": ["data-cc-panel", "data-cc-title", "data-cc-close", "data-cc-chosen", "data-cc-status", "data-cc-save"],
+  "phrases": ["data-cc-chosen", "data-cc-status"],
+  "actions": ["accept-all", "reject-all"],
+  "parts": [
+    {
+      "part": "loading",
+      "role": "",
+      "hooks": []
+    },
+    {
+      "part": "failed",
+      "role": "alert",
+      "hooks": ["data-cc-retry"]
+    }
+  ]
+}

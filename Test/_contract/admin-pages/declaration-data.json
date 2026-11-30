@@ -1,0 +1,116 @@
+{
+    "data": {
+        "categories": [
+            {
+                "code": "necessary",
+                "essential": true,
+                "offered": true,
+                "sortOrder": 0,
+                "namePhrase": "Necessary",
+                "descriptionPhrase": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off.",
+                "defaultText": null,
+                "storeText": null,
+                "ownText": true,
+                "fallback": {
+                    "name": "Necessary",
+                    "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                },
+                "trackers": 5,
+                "rules": 0
+            },
+            {
+                "code": "preferences",
+                "essential": false,
+                "offered": true,
+                "sortOrder": 10,
+                "namePhrase": "Preferences",
+                "descriptionPhrase": "Remember choices you make, such as language, currency or recently viewed products.",
+                "defaultText": null,
+                "storeText": null,
+                "ownText": true,
+                "fallback": {
+                    "name": "Preferences",
+                    "description": "Remember choices you make, such as language, currency or recently viewed products."
+                },
+                "trackers": 4,
+                "rules": 0
+            },
+            {
+                "code": "statistics",
+                "essential": false,
+                "offered": true,
+                "sortOrder": 20,
+                "namePhrase": "Statistics",
+                "descriptionPhrase": "Help us understand how the shop is used, so we can improve it.",
+                "defaultText": null,
+                "storeText": null,
+                "ownText": true,
+                "fallback": {
+                    "name": "Statistics",
+                    "description": "Help us understand how the shop is used, so we can improve it."
+                },
+                "trackers": 6,
+                "rules": 1
+            },
+            {
+                "code": "marketing",
+                "essential": false,
+                "offered": true,
+                "sortOrder": 30,
+                "namePhrase": "Marketing",
+                "descriptionPhrase": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works.",
+                "defaultText": null,
+                "storeText": null,
+                "ownText": true,
+                "fallback": {
+                    "name": "Marketing",
+                    "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                },
+                "trackers": 4,
+                "rules": 2
+            }
+        ],
+        "revision": {
+            "current": 4,
+            "since": "2026-11-02T08:15:00Z"
+        },
+        "stores": [
+            {
+                "id": 1,
+                "name": "English",
+                "website": "Main Website",
+                "locale": "en_GB"
+            },
+            {
+                "id": 2,
+                "name": "Deutsch",
+                "website": "Main Website",
+                "locale": "de_DE"
+            }
+        ],
+        "defaultLocale": "en_US",
+        "trackers": 19,
+        "storefront": [
+            {
+                "store": 0,
+                "url": "https://shop.test/privacy-policy"
+            },
+            {
+                "store": 1,
+                "url": "https://shop.test/privacy-policy"
+            },
+            {
+                "store": 2,
+                "url": "https://shop.test/de/"
+            }
+        ],
+        "limits": {
+            "name": 100,
+            "description": 1000,
+            "descriptionHint": 200
+        },
+        "textHelp": {
+            "present": false
+        }
+    }
+}

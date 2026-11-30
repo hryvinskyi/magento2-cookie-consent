@@ -1,0 +1,60 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Check;
+
+use Hryvinskyi\CookieConsent\Model\Check\PageMarkup;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * What a page's HTML holds: the runtime and its settings element, and the gated scripts and embeds
+ */
+class PageMarkupTest extends TestCase
+{
+    public function testAPageWithTheExternalRuntimeAndGatedElementsIsRead(): void
+    {
+        $html = '<html><head>'
+            . '<script type="application/json" id="hryvinskyi-cookie-consent-config" data-consent-category="necessary">'
+            . '{"v":1}</script>'
+            . '<script src="https://shop.example/cookie-consent/runtime/script/v/1/h/abc"'
+            . ' data-consent-category="necessary">'
+            . '</script>'
+            . '<script type="text/plain" data-consent-category="marketing"'
+            . ' data-consent-src="https://tags.example.net/t.js">'
+            . 'document.write("<iframe data-consent-src=x data-consent-category=marketing>")</script>'
+            . '<script type="TEXT/PLAIN" data-consent-category=\'statistics\'>track()</script>'
+            . '</head><body><iframe data-consent-src="https://video.example.org/e/1" data-consent-category="marketing">'
+            . '</iframe><iframe src="https://maps.example.com/m"></iframe></body></html>';
+
+        self::assertSame(
+            ['runtime' => true, 'settings' => true, 'scripts' => 2, 'embeds' => 1],
+            (new PageMarkup())->read($html)
+        );
+    }
+
+    public function testAnInlineRuntimeIsRecognisedBesideTheSettingsElement(): void
+    {
+        $html = '<script type="application/json" id="hryvinskyi-cookie-consent-config"'
+            . ' data-consent-category="necessary">'
+            . '{}</script><script data-consent-category="necessary">(function(){})()</script>';
+
+        self::assertSame(
+            ['runtime' => true, 'settings' => true, 'scripts' => 0, 'embeds' => 0],
+            (new PageMarkup())->read($html)
+        );
+    }
+
+    public function testAPageWithoutTheRuntimeSaysSo(): void
+    {
+        self::assertSame(
+            ['runtime' => false, 'settings' => false, 'scripts' => 0, 'embeds' => 0],
+            (new PageMarkup())->read('<html><body><script src="/app.js"></script></body></html>')
+        );
+    }
+}

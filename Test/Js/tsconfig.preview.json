@@ -1,0 +1,35 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": [
+            "ES2022",
+            "DOM"
+        ],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "types": [],
+        "allowJs": true,
+        "checkJs": true,
+        "noEmit": true,
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "files": [
+        "../../view/adminhtml/web/js/preview/banner-preview.js",
+        "../../view/adminhtml/web/js/config/banner-preview-page.js",
+        "../../view/adminhtml/web/js/config/banner-fields.js",
+        "preview-contract.ts"
+    ],
+    "include": [
+        "types/published.d.ts",
+        "types/dom/*.d.ts",
+        "types/admin/*.d.ts"
+    ]
+}

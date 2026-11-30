@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Hryvinskyi_CookieConsent::menu" title="Cookie Consent" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="90" parent="Magento_Backend::stores"
+             resource="Hryvinskyi_CookieConsent::cookie_consent"/>
+        <add id="Hryvinskyi_CookieConsent::setup" title="Setup" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="20" parent="Hryvinskyi_CookieConsent::menu"
+             action="hryvinskyi_setup_wizard/wizard/index/id/cookie_consent"
+             resource="Hryvinskyi_CookieConsent::setup"/>
+        <add id="Hryvinskyi_CookieConsent::overview" title="Overview" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="10" parent="Hryvinskyi_CookieConsent::menu"
+             action="hryvinskyi_cookieconsent/overview/index"
+             resource="Hryvinskyi_CookieConsent::overview"/>
+        <add id="Hryvinskyi_CookieConsent::declaration" title="Declaration" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="30" parent="Hryvinskyi_CookieConsent::menu"
+             action="hryvinskyi_cookieconsent/declaration/index"
+             resource="Hryvinskyi_CookieConsent::declaration"/>
+        <add id="Hryvinskyi_CookieConsent::observed" title="Observed" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="40" parent="Hryvinskyi_CookieConsent::menu"
+             action="hryvinskyi_cookieconsent/observed/index"
+             resource="Hryvinskyi_CookieConsent::observed"/>
+        <add id="Hryvinskyi_CookieConsent::rules" title="Blocking rules" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="50" parent="Hryvinskyi_CookieConsent::menu"
+             action="hryvinskyi_cookieconsent/rules/index"
+             resource="Hryvinskyi_CookieConsent::rules"/>
+        <add id="Hryvinskyi_CookieConsent::records" title="Records" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="60" parent="Hryvinskyi_CookieConsent::menu"
+             action="hryvinskyi_cookieconsent/records/index"
+             resource="Hryvinskyi_CookieConsent::records"/>
+        <add id="Hryvinskyi_CookieConsent::settings" title="Advanced settings" translate="title"
+             module="Hryvinskyi_CookieConsent" sortOrder="70" parent="Hryvinskyi_CookieConsent::menu"
+             action="adminhtml/system_config/edit/section/hryvinskyi_cookie_consent"
+             resource="Hryvinskyi_CookieConsent::config"/>
+    </menu>
+</config>

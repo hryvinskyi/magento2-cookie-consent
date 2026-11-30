@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::stores">
+                    <resource id="Hryvinskyi_CookieConsent::cookie_consent" title="Cookie Consent" translate="title">
+                        <resource id="Hryvinskyi_CookieConsent::overview" title="Overview" translate="title" sortOrder="10"/>
+                        <resource id="Hryvinskyi_CookieConsent::declaration" title="Declaration" translate="title" sortOrder="30"/>
+                        <resource id="Hryvinskyi_CookieConsent::observed" title="Observed" translate="title" sortOrder="40">
+                            <resource id="Hryvinskyi_CookieConsent::observation_settings" title="Switch collection on" translate="title" sortOrder="10"/>
+                        </resource>
+                        <resource id="Hryvinskyi_CookieConsent::rules" title="Blocking rules" translate="title" sortOrder="50"/>
+                        <resource id="Hryvinskyi_CookieConsent::records" title="Consent records" translate="title" sortOrder="60">
+                            <resource id="Hryvinskyi_CookieConsent::records_export" title="Export consent records" translate="title" sortOrder="10"/>
+                            <resource id="Hryvinskyi_CookieConsent::records_delete" title="Delete the history of a consent ID" translate="title" sortOrder="20"/>
+                        </resource>
+                        <resource id="Hryvinskyi_CookieConsent::setup" title="Set up cookie consent" translate="title" sortOrder="20"/>
+                        <resource id="Hryvinskyi_CookieConsent::check" title="Run the storefront check" translate="title" sortOrder="25"/>
+                    </resource>
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Hryvinskyi_CookieConsent::config" title="Cookie Consent Settings" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

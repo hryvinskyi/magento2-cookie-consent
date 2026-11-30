@@ -1,0 +1,25 @@
+{
+    "name": "@hryvinskyi/cookie-consent-setup",
+    "description": "Sources of the cookie consent setup wizard's step plug-in: the consent model's meaning, the scope cards, the language status of each store view, the category, tracker and blocking rule drafts, the categories, trackers, blocking, revision, banner switch and storefront check items, the Scope, Rules, Categories, Trackers, Blocking, Banner, Texts and Check steps, and the review's switch-on card, primary label, saved panel and header badge, built against the published declarations of the admin setup wizard's SDK and the admin UI kit into view/adminhtml/web/js/setup-wizard/.",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.15"
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "check": "node scripts/check.mjs",
+        "test": "node --import tsx --import ./test/page-modules.mjs --import ./test/setup-dom.ts --test 'src/**/*.test.{ts,tsx}' 'test/**/*.test.ts'",
+        "verify-build": "node scripts/verify-build.mjs"
+    },
+    "devDependencies": {
+        "@happy-dom/global-registrator": "21.0.4",
+        "@testing-library/preact": "3.2.4",
+        "@types/node": "26.6.3",
+        "esbuild": "0.28.2",
+        "happy-dom": "21.0.4",
+        "preact": "10.29.8",
+        "tsx": "4.23.15",
+        "typescript": "7.0.2"
+    }
+}

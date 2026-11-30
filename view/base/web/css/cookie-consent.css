@@ -1,0 +1,1782 @@
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/*
+ * The storefront's consent layers. Every layer root carries the class hryvinskyi-cc, its own layer class and the
+ * data-cc-* attributes the UI modules set from the store's options; every rule here is scoped under such a root.
+ *
+ * The colours, radii, heights, shadows and the stacking level are custom properties declared with no weight
+ * (:where), so one theme rule on .hryvinskyi-cc overrides any of them. A look is a set of values for a light and a
+ * dark scheme; "dark" is the banner's own scheme for Ink and Paper and the shop's for Contrast, which is always the
+ * opposite of the page, and "auto" follows the device. Paper mixes its tints from the shop's accent, which the
+ * modules set as --cc-shop-accent; Ink with the shop's own button colour gets its button colours from the modules.
+ *
+ * Layers use the shop's font, logical properties only (a right-to-left page mirrors them), targets of at least
+ * 44 by 44 px, a 3 px focus ring with a 2 px offset, buttons that grow with their text and wrap to full rows, and no
+ * motion when the visitor asks for less.
+ */
+
+/* ---------- Tokens ---------- */
+
+:where(.hryvinskyi-cc) {
+    --cc-surface: #ffffff;
+    --cc-ink: #151515;
+    --cc-ink-soft: #5f5f5f;
+    --cc-line: rgba(21, 21, 21, 0.1);
+    --cc-button: #151515;
+    --cc-on-button: #ffffff;
+    --cc-quiet: transparent;
+    --cc-outline: rgba(21, 21, 21, 0.24);
+    --cc-well: #f5f5f4;
+    --cc-switch-off: #8a8a8a;
+    --cc-accent: var(--cc-button);
+    --cc-on-accent: var(--cc-on-button);
+    --cc-radius: 14px;
+    --cc-control-radius: 10px;
+    --cc-control-height: 44px;
+    --cc-shadow: 0 0 0 1px rgba(21, 21, 21, 0.07), 0 2px 4px rgba(21, 21, 21, 0.04),
+        0 20px 48px -12px rgba(21, 21, 21, 0.22);
+    --cc-backdrop: rgba(14, 14, 14, 0.46);
+    --cc-z: 900;
+    --cc-shop-accent: #8c4a2b;
+}
+
+:where(.hryvinskyi-cc[data-cc-look='contrast']) {
+    --cc-surface: #131315;
+    --cc-ink: #ffffff;
+    --cc-ink-soft: #b7b7bd;
+    --cc-line: rgba(255, 255, 255, 0.12);
+    --cc-button: #ffffff;
+    --cc-on-button: #131315;
+    --cc-quiet: rgba(255, 255, 255, 0.12);
+    --cc-outline: transparent;
+    --cc-well: rgba(255, 255, 255, 0.065);
+    --cc-switch-off: #8f8f96;
+    --cc-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 28px 64px -18px rgba(0, 0, 0, 0.55),
+        0 6px 16px rgba(0, 0, 0, 0.18);
+    --cc-radius: 26px;
+    --cc-control-radius: 999px;
+}
+
+:where(.hryvinskyi-cc[data-cc-look='paper']) {
+    --cc-surface: #fdfaf5;
+    --cc-ink: #2a231c;
+    --cc-ink-soft: #6c6156;
+    --cc-line: rgba(42, 35, 28, 0.11);
+    --cc-button: #f6efe6;
+    --cc-on-button: #2a231c;
+    --cc-quiet: transparent;
+    --cc-outline: transparent;
+    --cc-well: #f6efe6;
+    --cc-switch-off: #978b7f;
+    --cc-accent: var(--cc-shop-accent);
+    --cc-on-accent: #ffffff;
+    --cc-shadow: 0 0 0 1px rgba(42, 35, 28, 0.08), 0 2px 6px rgba(70, 45, 20, 0.06),
+        0 24px 56px -20px rgba(70, 45, 20, 0.34);
+    --cc-radius: 28px;
+    --cc-control-radius: 14px;
+    --cc-control-height: 46px;
+}
+
+:where(.hryvinskyi-cc[data-cc-look='ink'][data-cc-scheme='dark']) {
+    --cc-surface: #18181a;
+    --cc-ink: #f4f4f4;
+    --cc-ink-soft: #a9a9ad;
+    --cc-line: rgba(255, 255, 255, 0.12);
+    --cc-button: #f4f4f4;
+    --cc-on-button: #151515;
+    --cc-outline: rgba(255, 255, 255, 0.3);
+    --cc-well: #222224;
+    --cc-switch-off: #7e7e83;
+    --cc-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+}
+
+:where(.hryvinskyi-cc[data-cc-look='contrast'][data-cc-scheme='dark']) {
+    --cc-surface: #f7f7f4;
+    --cc-ink: #131315;
+    --cc-ink-soft: #56565c;
+    --cc-line: rgba(19, 19, 21, 0.12);
+    --cc-button: #131315;
+    --cc-on-button: #ffffff;
+    --cc-quiet: rgba(19, 19, 21, 0.08);
+    --cc-well: rgba(19, 19, 21, 0.05);
+    --cc-switch-off: #85858b;
+    --cc-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.9);
+}
+
+:where(.hryvinskyi-cc[data-cc-look='paper'][data-cc-scheme='dark']) {
+    --cc-surface: #1c1e22;
+    --cc-ink: #f2f2f4;
+    --cc-ink-soft: #a7aab2;
+    --cc-line: rgba(255, 255, 255, 0.1);
+    --cc-button: #25272c;
+    --cc-on-button: #f2f2f4;
+    --cc-well: #25272c;
+    --cc-switch-off: #7d8088;
+    --cc-accent: #f2f2f4;
+    --cc-on-accent: #1c1e22;
+    --cc-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 24px 64px -16px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-color-scheme: dark) {
+    :where(.hryvinskyi-cc[data-cc-look='ink'][data-cc-scheme='auto']) {
+        --cc-surface: #18181a;
+        --cc-ink: #f4f4f4;
+        --cc-ink-soft: #a9a9ad;
+        --cc-line: rgba(255, 255, 255, 0.12);
+        --cc-button: #f4f4f4;
+        --cc-on-button: #151515;
+        --cc-outline: rgba(255, 255, 255, 0.3);
+        --cc-well: #222224;
+        --cc-switch-off: #7e7e83;
+        --cc-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    :where(.hryvinskyi-cc[data-cc-look='contrast'][data-cc-scheme='auto']) {
+        --cc-surface: #f7f7f4;
+        --cc-ink: #131315;
+        --cc-ink-soft: #56565c;
+        --cc-line: rgba(19, 19, 21, 0.12);
+        --cc-button: #131315;
+        --cc-on-button: #ffffff;
+        --cc-quiet: rgba(19, 19, 21, 0.08);
+        --cc-well: rgba(19, 19, 21, 0.05);
+        --cc-switch-off: #85858b;
+        --cc-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.9);
+    }
+
+    :where(.hryvinskyi-cc[data-cc-look='paper'][data-cc-scheme='auto']) {
+        --cc-surface: #1c1e22;
+        --cc-ink: #f2f2f4;
+        --cc-ink-soft: #a7aab2;
+        --cc-line: rgba(255, 255, 255, 0.1);
+        --cc-button: #25272c;
+        --cc-on-button: #f2f2f4;
+        --cc-well: #25272c;
+        --cc-switch-off: #7d8088;
+        --cc-accent: #f2f2f4;
+        --cc-on-accent: #1c1e22;
+        --cc-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 24px 64px -16px rgba(0, 0, 0, 0.85);
+    }
+}
+
+/* Paper's tints from the accent; the plain values above stand in where a browser cannot mix colours. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    :where(.hryvinskyi-cc[data-cc-look='paper']) {
+        --cc-button: color-mix(in srgb, var(--cc-shop-accent) 16%, #fdfaf5);
+        --cc-on-button: color-mix(in srgb, var(--cc-shop-accent) 75%, #000000);
+    }
+
+    :where(.hryvinskyi-cc[data-cc-look='paper'][data-cc-scheme='dark']) {
+        --cc-button: color-mix(in srgb, var(--cc-shop-accent) 30%, #1c1e22);
+        --cc-on-button: color-mix(in srgb, var(--cc-shop-accent) 25%, #ffffff);
+        --cc-accent: color-mix(in srgb, var(--cc-shop-accent) 55%, #ffffff);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :where(.hryvinskyi-cc[data-cc-look='paper'][data-cc-scheme='auto']) {
+            --cc-button: color-mix(in srgb, var(--cc-shop-accent) 30%, #1c1e22);
+            --cc-on-button: color-mix(in srgb, var(--cc-shop-accent) 25%, #ffffff);
+            --cc-accent: color-mix(in srgb, var(--cc-shop-accent) 55%, #ffffff);
+        }
+    }
+}
+
+/* Corners: square and soft for every look; round is each look's own shape, and Ink's own round one. */
+:where(.hryvinskyi-cc[data-cc-corners='square']) {
+    --cc-radius: 0px;
+    --cc-control-radius: 0px;
+}
+
+:where(.hryvinskyi-cc[data-cc-corners='soft']) {
+    --cc-radius: 14px;
+    --cc-control-radius: 10px;
+}
+
+:where(.hryvinskyi-cc[data-cc-look='ink'][data-cc-corners='round']) {
+    --cc-radius: 24px;
+    --cc-control-radius: 999px;
+}
+
+/* ---------- Shared ---------- */
+
+.hryvinskyi-cc {
+    color: var(--cc-ink);
+    font: inherit;
+    font-size: medium;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.hryvinskyi-cc *,
+.hryvinskyi-cc *::before,
+.hryvinskyi-cc *::after {
+    box-sizing: border-box;
+}
+
+.hryvinskyi-cc :focus-visible {
+    outline: 3px solid var(--cc-ink);
+    outline-offset: 2px;
+}
+
+.hryvinskyi-cc[data-cc-look='paper'] :focus-visible {
+    outline-color: var(--cc-accent);
+}
+
+.hryvinskyi-cc .hcc-icon {
+    flex: none;
+    inline-size: 22px;
+    block-size: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hryvinskyi-cc .hcc-icon__dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+/*
+ * "Accept all" and "Reject all" are one button: one class, one size, one colour, in every look and layout.
+ */
+.hryvinskyi-cc .hcc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: max(44px, var(--cc-control-height));
+    margin: 0;
+    padding: 6px 20px;
+    border: 0;
+    border-radius: var(--cc-control-radius);
+    box-shadow: none;
+    background: var(--cc-button);
+    color: var(--cc-on-button);
+    font: inherit;
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: none;
+    text-transform: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.hryvinskyi-cc .hcc-button--quiet {
+    padding-inline: 18px;
+    box-shadow: inset 0 0 0 1px var(--cc-outline);
+    background: var(--cc-quiet);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc[data-cc-look='paper'] .hcc-button--quiet {
+    text-decoration: underline;
+    text-decoration-color: var(--cc-switch-off);
+    text-underline-offset: 4px;
+}
+
+.hryvinskyi-cc .hcc-mark {
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 15px;
+    background: var(--cc-button);
+    color: var(--cc-on-button);
+}
+
+.hryvinskyi-cc .hcc-mark .hcc-icon {
+    inline-size: 24px;
+    block-size: 24px;
+}
+
+/* ---------- Banner ---------- */
+
+.hryvinskyi-cc-banner .hcc-banner__backdrop {
+    display: none;
+}
+
+.hryvinskyi-cc-banner[data-cc-layout='dialog'] .hcc-banner__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--cc-z);
+    background: var(--cc-backdrop);
+}
+
+.hryvinskyi-cc-banner .hcc-banner__panel {
+    position: fixed;
+    inset-block: auto 10px;
+    inset-inline: 10px;
+    z-index: var(--cc-z);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    max-block-size: calc(100% - 20px);
+    margin: 0;
+    padding: 20px;
+    overflow: auto;
+    border: 0;
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc-banner .hcc-banner__panel:focus {
+    outline: none;
+}
+
+.hryvinskyi-cc-banner[data-cc-layout='bar'][data-cc-position='top'] .hcc-banner__panel {
+    inset-block: 10px auto;
+}
+
+/* Ink's bar is flush with the page's edge and draws an edge line instead of floating. */
+.hryvinskyi-cc-banner[data-cc-look='ink'][data-cc-layout='bar'] .hcc-banner__panel {
+    inset-block: auto 0;
+    inset-inline: 0;
+    max-block-size: 100%;
+    padding: 20px 20px 26px;
+    border-radius: 0;
+    box-shadow: 0 -1px 0 var(--cc-line), 0 -18px 48px -20px rgba(21, 21, 21, 0.22);
+}
+
+.hryvinskyi-cc-banner[data-cc-look='ink'][data-cc-layout='bar'][data-cc-position='top'] .hcc-banner__panel {
+    inset-block: 0 auto;
+    box-shadow: 0 1px 0 var(--cc-line), 0 18px 48px -20px rgba(21, 21, 21, 0.22);
+}
+
+.hryvinskyi-cc-banner[data-cc-layout='dialog'] .hcc-banner__panel {
+    inset: 0;
+    inline-size: calc(100% - 20px);
+    block-size: fit-content;
+    margin: auto;
+    padding: 22px;
+}
+
+.hryvinskyi-cc-banner .hcc-banner__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-inline-size: 0;
+    max-inline-size: 640px;
+}
+
+.hryvinskyi-cc-banner[data-cc-look='paper'] .hcc-banner__text {
+    gap: 12px;
+}
+
+.hryvinskyi-cc-banner .hcc-banner__title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.0625em;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-transform: none;
+}
+
+.hryvinskyi-cc-banner[data-cc-look='paper'] .hcc-mark--title {
+    display: flex;
+}
+
+.hryvinskyi-cc-banner .hcc-banner__message {
+    margin: 0;
+    color: var(--cc-ink-soft);
+    font-size: 0.875em;
+    line-height: 1.55;
+}
+
+/* The link's hit area is 44 px high without moving the lines around it or widening its focus ring. */
+.hryvinskyi-cc-banner .hcc-banner__link {
+    position: relative;
+    color: var(--cc-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--cc-switch-off);
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.hryvinskyi-cc-banner .hcc-banner__link::after {
+    content: '';
+    position: absolute;
+    inset: -12px 0;
+}
+
+.hryvinskyi-cc-banner .hcc-banner__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hryvinskyi-cc-banner .hcc-button--decide {
+    flex: 1 1 calc(50% - 4px);
+    min-inline-size: max-content;
+}
+
+.hryvinskyi-cc-banner .hcc-button--quiet {
+    flex: 1 1 100%;
+}
+
+/* ---------- Privacy-signal notice ---------- */
+
+.hryvinskyi-cc-notice {
+    position: fixed;
+    inset-block: auto 10px;
+    inset-inline: 10px;
+    z-index: var(--cc-z);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+}
+
+.hryvinskyi-cc-notice .hcc-notice__text {
+    margin: 0;
+    font-size: 0.875em;
+    line-height: 1.55;
+}
+
+.hryvinskyi-cc-notice .hcc-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.hryvinskyi-cc-notice .hcc-notice__dismiss {
+    min-inline-size: 72px;
+}
+
+/* ---------- Floating button and saved message ---------- */
+
+.hryvinskyi-cc-trigger {
+    position: fixed;
+    inset-block: auto 10px;
+    z-index: var(--cc-z);
+}
+
+.hryvinskyi-cc-trigger[data-cc-corner='end'] {
+    inset-inline-end: 10px;
+}
+
+.hryvinskyi-cc-trigger[data-cc-corner='start'] {
+    inset-inline-start: 10px;
+}
+
+.hryvinskyi-cc-trigger .hcc-trigger__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-inline-size: 48px;
+    block-size: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+    color: var(--cc-ink);
+    font: inherit;
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.hryvinskyi-cc-trigger[data-cc-corners='soft'] .hcc-trigger__button {
+    border-radius: 12px;
+}
+
+.hryvinskyi-cc-trigger[data-cc-corners='square'] .hcc-trigger__button {
+    border-radius: 0;
+}
+
+.hryvinskyi-cc-trigger .hcc-trigger__label {
+    display: none;
+}
+
+.hryvinskyi-cc-toast {
+    position: fixed;
+    inset-block: auto 70px;
+    inset-inline: 10px;
+    z-index: var(--cc-z);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+    font-size: 0.875em;
+    line-height: 1.5;
+}
+
+.hryvinskyi-cc-toast[data-cc-trigger='footer'] {
+    inset-block-end: 10px;
+}
+
+.hryvinskyi-cc-toast .hcc-toast__text {
+    margin: 0;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 48em) {
+    .hryvinskyi-cc-banner .hcc-banner__panel {
+        inset-block: auto 24px;
+        inset-inline: 24px;
+        padding: 24px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='bar'][data-cc-position='top'] .hcc-banner__panel {
+        inset-block: 24px auto;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='box'] .hcc-banner__panel {
+        inset-inline: auto;
+        inline-size: 400px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='box'][data-cc-corner='end'] .hcc-banner__panel {
+        inset-inline-end: 24px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='box'][data-cc-corner='start'] .hcc-banner__panel {
+        inset-inline-start: 24px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='dialog'] .hcc-banner__panel {
+        inset: 0;
+        inline-size: 500px;
+        padding: 28px;
+    }
+
+    .hryvinskyi-cc-notice,
+    .hryvinskyi-cc-toast {
+        inset-inline: auto;
+        inline-size: 380px;
+    }
+
+    .hryvinskyi-cc-notice {
+        inset-block-end: 24px;
+    }
+
+    .hryvinskyi-cc-notice[data-cc-corner='end'],
+    .hryvinskyi-cc-toast[data-cc-corner='end'] {
+        inset-inline-end: 24px;
+    }
+
+    .hryvinskyi-cc-notice[data-cc-corner='start'],
+    .hryvinskyi-cc-toast[data-cc-corner='start'] {
+        inset-inline-start: 24px;
+    }
+
+    .hryvinskyi-cc-toast {
+        inset-block-end: 84px;
+    }
+
+    .hryvinskyi-cc-toast[data-cc-trigger='footer'] {
+        inset-block-end: 24px;
+    }
+
+    .hryvinskyi-cc-trigger {
+        inset-block-end: 24px;
+    }
+
+    .hryvinskyi-cc-trigger[data-cc-corner='end'] {
+        inset-inline-end: 24px;
+    }
+
+    .hryvinskyi-cc-trigger[data-cc-corner='start'] {
+        inset-inline-start: 24px;
+    }
+
+    .hryvinskyi-cc-trigger .hcc-trigger__button {
+        padding-inline: 16px;
+    }
+
+    .hryvinskyi-cc-trigger .hcc-trigger__label {
+        display: inline;
+    }
+}
+
+/* The bar lays its text and its buttons side by side once there is room for both. */
+@media (min-width: 64em) {
+    .hryvinskyi-cc-banner[data-cc-layout='bar'] .hcc-banner__panel {
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+        padding-block: 18px;
+        padding-inline: 26px 18px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-look='ink'][data-cc-layout='bar'] .hcc-banner__panel {
+        gap: 44px;
+        padding: 22px 36px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='bar'] .hcc-banner__actions {
+        flex-wrap: nowrap;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='bar'] .hcc-button {
+        flex: 0 0 auto;
+        min-inline-size: 44px;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-look='paper'][data-cc-layout='bar'] .hcc-mark--row {
+        display: flex;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-look='paper'][data-cc-layout='bar'] .hcc-mark--title {
+        display: none;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-look='paper'][data-cc-layout='bar'] .hcc-banner__text {
+        gap: 4px;
+    }
+}
+
+/* The narrowest screens give every button a full row, and a long label wraps inside its button. */
+@media (max-width: 21em) {
+    .hryvinskyi-cc .hcc-button,
+    .hryvinskyi-cc-banner .hcc-button--decide {
+        flex: 1 1 100%;
+        min-inline-size: 0;
+        white-space: normal;
+    }
+}
+
+/* ---------- Cookie settings ---------- */
+
+/*
+ * A sheet from the bottom on narrow screens, a centred modal on wider ones, over a backdrop that blocks the page.
+ * Ink divides its rows with hairlines; Contrast and Paper set each row in a well. Accept all and Reject all are one
+ * secondary button; Save my choice is the primary one, in the look's accent.
+ */
+.hryvinskyi-cc-preferences .hcc-prefs__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--cc-z);
+    background: var(--cc-backdrop);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__panel {
+    position: fixed;
+    inset-block: auto 0;
+    inset-inline: 0;
+    z-index: var(--cc-z);
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100% - 24px);
+    margin: 0;
+    overflow: hidden;
+    border-start-start-radius: var(--cc-radius);
+    border-start-end-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__head {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px 14px;
+    padding-inline: 18px 10px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-inline-size: 0;
+    padding-block-start: 8px;
+}
+
+.hryvinskyi-cc-preferences[data-cc-look='paper'] .hcc-mark {
+    display: flex;
+    margin-block-start: -6px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-inline-size: 0;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__title {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__title:focus {
+    outline: none;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__intro {
+    max-inline-size: 480px;
+    margin: 0;
+    color: var(--cc-ink-soft);
+    font-size: 0.875em;
+    line-height: 1.55;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__close {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cc-control-radius);
+    background: transparent;
+    color: var(--cc-ink-soft);
+    cursor: pointer;
+}
+
+.hryvinskyi-cc-preferences[data-cc-look='contrast'] .hcc-prefs__close {
+    background: var(--cc-quiet);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    padding-inline: 18px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__row {
+    flex: none;
+    padding-block: 6px 16px;
+    border-block-start: 1px solid var(--cc-line);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 4px;
+    min-inline-size: 0;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__name {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375em;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__disclosure {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 4px;
+    border: 0;
+    border-radius: var(--cc-control-radius);
+    background: none;
+    color: var(--cc-ink-soft);
+    font: inherit;
+    font-size: 0.8125em;
+    line-height: 1.3;
+    text-align: start;
+    cursor: pointer;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__chevron {
+    inline-size: 18px;
+    block-size: 18px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__disclosure[aria-expanded='true'] .hcc-prefs__chevron {
+    transform: rotate(180deg);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__lock {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    min-block-size: 28px;
+    border-radius: 999px;
+    color: var(--cc-ink-soft);
+    font-size: 0.8125em;
+    font-weight: 500;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__lock .hcc-icon {
+    inline-size: 16px;
+    block-size: 16px;
+}
+
+.hryvinskyi-cc-preferences[data-cc-look='contrast'] .hcc-prefs__lock {
+    padding-inline: 9px 12px;
+    background: var(--cc-quiet);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc-preferences[data-cc-look='paper'] .hcc-prefs__lock {
+    padding-inline: 9px 12px;
+    background: var(--cc-button);
+    color: var(--cc-on-button);
+}
+
+/* The switch: off is an outlined track with a grey knob; on fills the track and carries a check mark. */
+.hryvinskyi-cc-preferences .hcc-switch {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    inline-size: 52px;
+    block-size: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.hryvinskyi-cc-preferences .hcc-switch__track {
+    position: relative;
+    display: block;
+    inline-size: 46px;
+    block-size: 28px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1.5px var(--cc-switch-off);
+    background: transparent;
+}
+
+.hryvinskyi-cc-preferences .hcc-switch__knob {
+    position: absolute;
+    inset-block-start: 5px;
+    inset-inline-start: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 18px;
+    block-size: 18px;
+    border-radius: 50%;
+    background: var(--cc-switch-off);
+}
+
+.hryvinskyi-cc-preferences .hcc-switch__check {
+    display: none;
+    inline-size: 14px;
+    block-size: 14px;
+    stroke: var(--cc-accent);
+    stroke-width: 3;
+}
+
+.hryvinskyi-cc-preferences .hcc-switch[aria-checked='true'] .hcc-switch__track {
+    box-shadow: inset 0 0 0 1.5px var(--cc-accent);
+    background: var(--cc-accent);
+}
+
+.hryvinskyi-cc-preferences .hcc-switch[aria-checked='true'] .hcc-switch__knob {
+    inset-inline-start: 23px;
+    background: var(--cc-on-accent);
+}
+
+.hryvinskyi-cc-preferences .hcc-switch[aria-checked='true'] .hcc-switch__check {
+    display: block;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__description {
+    max-inline-size: 500px;
+    margin: 0;
+    color: var(--cc-ink-soft);
+    font-size: 0.84375em;
+    line-height: 1.5;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__list {
+    margin-block-start: 12px;
+    font-size: 0.8125em;
+    line-height: 1.45;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__loading,
+.hryvinskyi-cc-preferences .hcc-prefs__failed {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--cc-line);
+    font-size: 1.04em;
+    line-height: 1.5;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__loading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__loading .hcc-prefs__state {
+    color: var(--cc-ink-soft);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__state {
+    margin: 0;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__bar {
+    display: block;
+    inline-size: 85%;
+    block-size: 10px;
+    border-radius: 5px;
+    background: var(--cc-line);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__bar:nth-of-type(1) {
+    inline-size: 92%;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__bar:nth-of-type(2) {
+    inline-size: 78%;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__failed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__failed .hcc-prefs__state {
+    display: flex;
+    flex: 1 1 220px;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__failed .hcc-icon {
+    inline-size: 20px;
+    block-size: 20px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__chosen {
+    flex: none;
+    margin: 0;
+    padding-block: 12px;
+    border-block-start: 1px solid var(--cc-line);
+    color: var(--cc-ink-soft);
+    font-size: 0.78125em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__status {
+    margin: 0;
+    padding-block: 10px 0;
+    padding-inline: 18px;
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__status:empty {
+    padding: 0;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-block: 14px 16px;
+    padding-inline: 12px;
+    border-block-start: 1px solid var(--cc-line);
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__actions .hcc-button--second {
+    flex: 1 1 120px;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__actions .hcc-button--first {
+    flex: 1 1 100%;
+}
+
+.hryvinskyi-cc-preferences .hcc-prefs__spacer {
+    display: none;
+}
+
+.hryvinskyi-cc-preferences .hcc-button--second {
+    box-shadow: inset 0 0 0 1px var(--cc-outline);
+    background: var(--cc-quiet);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc-preferences[data-cc-look='paper'] .hcc-button--second {
+    box-shadow: none;
+    background: var(--cc-button);
+    color: var(--cc-on-button);
+}
+
+.hryvinskyi-cc-preferences .hcc-button--first {
+    background: var(--cc-accent);
+    color: var(--cc-on-accent);
+}
+
+/* Contrast and Paper set every row in a well and drop the hairlines. */
+.hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__body {
+    gap: 8px;
+    padding-inline: 10px;
+}
+
+.hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__row {
+    padding-block: 4px 16px;
+    padding-inline: 18px 14px;
+    border: 0;
+    border-radius: min(20px, var(--cc-radius));
+    background: var(--cc-well);
+}
+
+.hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__chosen {
+    padding-inline: 18px;
+    border: 0;
+}
+
+.hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__actions {
+    border: 0;
+}
+
+/*
+ * The declaration's table, in the dialog and in the declaration widget: five columns on wide screens, each tracker
+ * a stacked block on narrow ones.
+ */
+.hryvinskyi-cc .hcc-declaration__narrow {
+    display: none;
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__empty {
+    margin: 0;
+    color: var(--cc-ink-soft);
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table {
+    inline-size: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: inherit;
+    font: inherit;
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table th {
+    padding-block: 0 8px;
+    padding-inline: 0 14px;
+    border: 0;
+    background: none;
+    color: var(--cc-ink-soft);
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: start;
+    text-transform: uppercase;
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table td {
+    padding-block: 10px;
+    padding-inline: 0 14px;
+    border: 0;
+    border-block-start: 1px solid var(--cc-line);
+    background: none;
+    vertical-align: top;
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__name {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.923em;
+    overflow-wrap: anywhere;
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__purpose {
+    color: var(--cc-ink-soft);
+}
+
+:is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--cc-switch-off);
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 47.99em) {
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table,
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table tbody,
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table td {
+        display: block;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table thead {
+        display: none;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table tr {
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 3px;
+        padding-block: 10px;
+        border-block-start: 1px solid var(--cc-line);
+        font-size: 1.04em;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table td {
+        padding: 0;
+        border: 0;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__name {
+        flex: 1 1 100%;
+        order: 1;
+        font-weight: 700;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table .hcc-declaration__purpose {
+        flex: 1 1 100%;
+        order: 2;
+        color: var(--cc-ink);
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__provider {
+        order: 3;
+        color: var(--cc-ink-soft);
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__kind {
+        order: 4;
+        color: var(--cc-ink-soft);
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__kept {
+        order: 5;
+        color: var(--cc-ink-soft);
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__kind::before,
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__kept::before {
+        content: '\00a0·\00a0';
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__wide {
+        display: none;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__narrow {
+        display: inline;
+    }
+}
+
+@media (min-width: 48em) {
+    .hryvinskyi-cc-preferences .hcc-prefs__panel {
+        inset: 0;
+        inline-size: min(680px, calc(100% - 48px));
+        block-size: fit-content;
+        max-block-size: min(900px, calc(100% - 48px));
+        margin: auto;
+        border-radius: var(--cc-radius);
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__head {
+        padding-block: 20px 18px;
+        padding-inline: 28px 16px;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__body {
+        padding-inline: 28px;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__status {
+        padding-inline: 28px;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__actions {
+        padding-block: 16px;
+        padding-inline: 28px;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__actions .hcc-button {
+        flex: 0 0 auto;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__spacer {
+        display: block;
+        flex: 1 1 0;
+    }
+
+    .hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__head {
+        padding-block: 22px 18px;
+        padding-inline: 28px 18px;
+    }
+
+    .hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__body {
+        padding-inline: 14px;
+    }
+
+    .hryvinskyi-cc-preferences:is([data-cc-look='contrast'], [data-cc-look='paper']) .hcc-prefs__actions {
+        padding-block: 16px 14px;
+        padding-inline: 14px;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table th:nth-child(1) {
+        inline-size: 22%;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table th:nth-child(2) {
+        inline-size: 14%;
+    }
+
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table th:nth-child(4),
+    :is(.hryvinskyi-cc-preferences, .hryvinskyi-cc-declaration) .hcc-declaration__table th:nth-child(5) {
+        inline-size: 13%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hryvinskyi-cc-preferences .hcc-prefs__panel {
+        animation: hryvinskyi-cc-enter 0.2s ease-out both;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__backdrop {
+        animation: hryvinskyi-cc-fade 0.2s ease-out both;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-switch__knob {
+        transition: inset-inline-start 0.15s ease-out;
+    }
+
+    .hryvinskyi-cc-preferences .hcc-prefs__chevron {
+        transition: transform 0.15s ease-out;
+    }
+}
+
+/* Whatever the module hides stays hidden, whichever display a rule above gives it. */
+.hryvinskyi-cc-preferences [hidden] {
+    display: none;
+}
+
+/* ---------- Cookie declaration widget ---------- */
+
+/*
+ * The widget lives in the page's own content: its text takes the page's colour, and only the card, the entries and
+ * the tables are surfaces of the consent look. The tables are the dialog's, so their rules are shared above.
+ */
+.hryvinskyi-cc.hryvinskyi-cc-declaration {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    color: inherit;
+}
+
+.hryvinskyi-cc.hryvinskyi-cc-declaration [hidden] {
+    display: none;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__title {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.75em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__card-title {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1875em;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-transform: none;
+}
+
+/* The status region is always in the page; it takes no room until a notice is in it. */
+.hryvinskyi-cc-declaration .hcc-decl__status {
+    margin-block-end: -16px;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__status:has(> .hcc-decl__notice:not([hidden])) {
+    margin-block-end: 0;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: min(14px, var(--cc-radius));
+    background: var(--cc-well);
+    font-size: 0.875em;
+    line-height: 1.5;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__notice .hcc-decl__icon {
+    display: none;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__notice[data-cc-kind='undecided'] .hcc-decl__icon--undecided,
+.hryvinskyi-cc-declaration .hcc-decl__notice[data-cc-kind='withdrawn'] .hcc-decl__icon--withdrawn {
+    display: block;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__states {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__state {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: min(14px, var(--cc-radius));
+    background: var(--cc-well);
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__state-name {
+    font-size: 0.875em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__state-value {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8125em;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__state-value .hcc-decl__icon {
+    display: none;
+    inline-size: 17px;
+    block-size: 17px;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__state[data-cc-state='allowed'] .hcc-decl__icon--allowed,
+.hryvinskyi-cc-declaration .hcc-decl__state[data-cc-state='denied'] .hcc-decl__icon--denied {
+    display: block;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__state[data-cc-state='denied'] .hcc-decl__state-value {
+    color: var(--cc-ink-soft);
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__line {
+    margin: 0;
+    color: var(--cc-ink-soft);
+    font-size: 0.8125em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hryvinskyi-cc-declaration .hcc-button--first {
+    background: var(--cc-accent);
+    color: var(--cc-on-accent);
+}
+
+.hryvinskyi-cc-declaration .hcc-button--second {
+    box-shadow: inset 0 0 0 1px var(--cc-outline);
+    background: var(--cc-quiet);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc-declaration[data-cc-look='paper'] .hcc-button--second {
+    box-shadow: none;
+    background: var(--cc-button);
+    color: var(--cc-on-button);
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__categories section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-inline-size: 0;
+}
+
+.hryvinskyi-cc-declaration .hcc-decl__categories h3 {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.375em;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+.hryvinskyi-cc-declaration .hcc-declaration__description {
+    max-inline-size: 640px;
+    margin: 0;
+    font-size: 0.9375em;
+    line-height: 1.55;
+    opacity: 0.78;
+}
+
+.hryvinskyi-cc-declaration .hcc-declaration__empty {
+    color: inherit;
+    opacity: 0.78;
+}
+
+.hryvinskyi-cc-declaration .hcc-declaration__table {
+    padding-block: 4px;
+    padding-inline: 18px;
+    border-collapse: separate;
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    background: var(--cc-surface);
+    color: var(--cc-ink);
+    font-size: 0.84375em;
+    line-height: 1.45;
+}
+
+.hryvinskyi-cc-declaration .hcc-declaration__table th {
+    padding-block: 12px 8px;
+}
+
+/* The link a content page carries to open the settings; not a layer, so it takes the page's own colour and font. */
+.hcc-settings-link {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+button.hcc-settings-link {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+}
+
+.hcc-settings-link:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (min-width: 48em) {
+    .hryvinskyi-cc-declaration .hcc-declaration__table {
+        padding: 0;
+    }
+
+    .hryvinskyi-cc-declaration .hcc-declaration__table :is(th, td):first-child {
+        padding-inline-start: 18px;
+    }
+
+    .hryvinskyi-cc-declaration .hcc-declaration__table :is(th, td):last-child {
+        padding-inline-end: 18px;
+    }
+}
+
+/* A page with the declaration on it is worth printing. */
+@media print {
+    .hryvinskyi-cc.hryvinskyi-cc-declaration {
+        display: flex;
+    }
+}
+
+/* ---------- Embed placeholder ---------- */
+
+/*
+ * The module gives the placeholder the box of the embed it stands for (its position, width and height are set on the
+ * element), so its own layout follows that box: it is a size container, and a narrow or a short box rearranges its
+ * content instead of growing. Content that still does not fit scrolls inside the box. Its edge is also drawn inside
+ * the box, as a wrapper that clips the embed clips the placeholder's shadow too.
+ */
+.hryvinskyi-cc.hryvinskyi-cc-embed {
+    container: hcc-embed / size;
+    box-sizing: border-box;
+    z-index: auto;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow), inset 0 0 0 1px var(--cc-line);
+    background: var(--cc-surface);
+    color: var(--cc-ink);
+}
+
+.hryvinskyi-cc.hryvinskyi-cc-embed[hidden],
+.hryvinskyi-cc-embed [hidden] {
+    display: none;
+}
+
+.hryvinskyi-cc-embed .hcc-embed__body {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding: 24px;
+    overflow: auto;
+    text-align: center;
+}
+
+/* Centred while there is room; once the content is taller than the box it starts at the top and scrolls. */
+.hryvinskyi-cc-embed .hcc-embed__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-block: auto;
+}
+
+.hryvinskyi-cc-embed .hcc-embed__icon {
+    display: flex;
+}
+
+.hryvinskyi-cc-embed .hcc-embed__icon .hcc-icon {
+    display: none;
+    inline-size: 32px;
+    block-size: 32px;
+    stroke-width: 1.6;
+}
+
+.hryvinskyi-cc-embed[data-cc-kind='video'] [data-cc-icon='video'],
+.hryvinskyi-cc-embed[data-cc-kind='map'] [data-cc-icon='map'],
+.hryvinskyi-cc-embed[data-cc-kind='other'] [data-cc-icon='other'] {
+    display: block;
+}
+
+.hryvinskyi-cc-embed .hcc-embed__name {
+    margin: 0;
+    font-size: 1.125em;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.hryvinskyi-cc-embed .hcc-embed__text {
+    max-inline-size: 440px;
+    margin: 0;
+    color: var(--cc-ink-soft);
+    font-size: 0.875em;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+.hryvinskyi-cc-embed .hcc-embed__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-block-start: 6px;
+}
+
+.hryvinskyi-cc-embed .hcc-button {
+    flex: 1 1 auto;
+}
+
+/* A narrow box, such as a side column, stacks the buttons, each a full row whose label may wrap. */
+@container hcc-embed (max-width: 399px) {
+    .hryvinskyi-cc-embed .hcc-embed__body {
+        padding: 14px;
+    }
+
+    .hryvinskyi-cc-embed .hcc-embed__content {
+        align-self: stretch;
+    }
+
+    .hryvinskyi-cc-embed .hcc-embed__actions {
+        flex-direction: column;
+        align-self: stretch;
+    }
+
+    .hryvinskyi-cc-embed .hcc-button {
+        white-space: normal;
+    }
+}
+
+/* A box under 300 px high, such as a map in a side column, leaves out the icon: the words and buttons fit. */
+@container hcc-embed (max-height: 299px) {
+    .hryvinskyi-cc-embed .hcc-embed__icon {
+        display: none;
+    }
+}
+
+/*
+ * A box under 200 px high, such as a 16:9 video on a phone, tightens the words and puts both buttons side by side,
+ * each keeping its 44 px height and wrapping its label, so that the whole placeholder still fits.
+ */
+@container hcc-embed (max-height: 199px) {
+    .hryvinskyi-cc-embed .hcc-embed__body {
+        padding: 12px;
+    }
+
+    .hryvinskyi-cc-embed .hcc-embed__content {
+        align-self: stretch;
+        gap: 6px;
+    }
+
+    .hryvinskyi-cc-embed .hcc-embed__name {
+        font-size: 1em;
+    }
+
+    .hryvinskyi-cc-embed .hcc-embed__text {
+        font-size: 0.8125em;
+        line-height: 1.4;
+    }
+
+    .hryvinskyi-cc-embed .hcc-embed__actions {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-self: stretch;
+        margin-block-start: 2px;
+    }
+
+    .hryvinskyi-cc-embed .hcc-button {
+        flex: 1 1 0;
+        min-inline-size: 0;
+        padding-inline: 10px;
+        font-size: 0.8125em;
+        white-space: normal;
+    }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .hryvinskyi-cc-banner .hcc-banner__panel {
+        animation: hryvinskyi-cc-enter 0.2s ease-out both;
+    }
+
+    .hryvinskyi-cc-banner[data-cc-layout='dialog'] .hcc-banner__backdrop {
+        animation: hryvinskyi-cc-fade 0.2s ease-out both;
+    }
+
+    .hryvinskyi-cc-notice,
+    .hryvinskyi-cc-toast {
+        animation: hryvinskyi-cc-enter 0.2s ease-out 0.1s both;
+    }
+}
+
+@keyframes hryvinskyi-cc-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hryvinskyi-cc-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media print {
+    .hryvinskyi-cc {
+        display: none;
+    }
+}

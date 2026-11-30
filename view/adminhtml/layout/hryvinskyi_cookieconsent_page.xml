@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!--
+    What every page of the consent admin shares. A page takes <update handle="hryvinskyi_cookieconsent_page"/> in its
+    own layout, names its tab with the header block's "current" argument, and opens its island in its controller.
+    The handle hosts the island, links the pages' stylesheet after the kit's, removes the platform's page title (the
+    header names the page), and prints the header with the module navigation above the island.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="hryvinskyi_admin_ui_island"/>
+    <head>
+        <css src="Hryvinskyi_CookieConsent::css/admin-pages.css"/>
+    </head>
+    <body>
+        <referenceBlock name="page.title" remove="true"/>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template" name="hryvinskyi.cookieconsent.header" before="-"
+                   template="Hryvinskyi_CookieConsent::admin/header.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Hryvinskyi\CookieConsent\ViewModel\Admin\ModuleNavigation</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,115 @@
+{
+    "row": {
+        "consentId": "8d41c0f7-52ab-4c3e-9a6d-71e0b3f5c2a8",
+        "recordedAt": 1794661061,
+        "decidedAt": 1794661060,
+        "method": "withdraw",
+        "allowed": [],
+        "revision": 4,
+        "storeId": 1,
+        "source": "declaration",
+        "page": "/cookie-policy",
+        "test": false
+    },
+    "opened": {
+        "detail": {
+            "record": {
+                "consentId": "8d41c0f7-52ab-4c3e-9a6d-71e0b3f5c2a8",
+                "recordedAt": 1794661061,
+                "decidedAt": 1794661060,
+                "method": "withdraw",
+                "allowed": [],
+                "revision": 4,
+                "storeId": 1,
+                "source": "declaration",
+                "page": "/cookie-policy",
+                "test": false
+            },
+            "hasSnapshot": true,
+            "categories": [
+                {"code": "necessary", "name": "Necessary", "essential": true, "allowed": true},
+                {"code": "preferences", "name": "Preferences", "essential": false, "allowed": false},
+                {"code": "statistics", "name": "Statistics", "essential": false, "allowed": false},
+                {"code": "marketing", "name": "Marketing", "essential": false, "allowed": false}
+            ],
+            "revisionRaisedAt": 1793577600,
+            "askAgain": "next_visit",
+            "askAgainAt": null,
+            "deletedAt": 1857733061,
+            "shown": {
+                "hasWording": true,
+                "signalNotice": false,
+                "title": "We use cookies",
+                "message": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers.",
+                "buttons": ["Accept all", "Reject all", "Let me choose"],
+                "hasDeclaration": true,
+                "trackers": 17,
+                "categories": 4
+            },
+            "history": [
+                {
+                    "consentId": "a3c1e5b7-2d4f-4a6b-8c9d-0e1f2a3b4c5d",
+                    "recordedAt": 1794471244,
+                    "decidedAt": 1794471243,
+                    "method": "accept_all",
+                    "allowed": ["Preferences", "Statistics", "Marketing"],
+                    "revision": 4,
+                    "storeId": 1,
+                    "source": "banner",
+                    "page": "/",
+                    "test": false
+                },
+                {
+                    "consentId": "b4d2f6c8-3e5a-4b7c-9d0e-1f2a3b4c5d6e",
+                    "recordedAt": 1794598916,
+                    "decidedAt": 1794598915,
+                    "method": "custom",
+                    "allowed": ["Preferences"],
+                    "revision": 4,
+                    "storeId": 1,
+                    "source": "preferences",
+                    "page": "/bags/field-satchel.html",
+                    "test": false
+                },
+                {
+                    "consentId": "8d41c0f7-52ab-4c3e-9a6d-71e0b3f5c2a8",
+                    "recordedAt": 1794661061,
+                    "decidedAt": 1794661060,
+                    "method": "withdraw",
+                    "allowed": [],
+                    "revision": 4,
+                    "storeId": 1,
+                    "source": "declaration",
+                    "page": "/cookie-policy",
+                    "test": false
+                }
+            ]
+        },
+        "erase": {"count": 3, "tooLong": false}
+    },
+    "export": {
+        "id": 7,
+        "status": "ready",
+        "total": 48210,
+        "capped": false,
+        "done": 48210,
+        "test": false,
+        "fileName": "consent-records-2026-11-14.csv",
+        "createdAt": 1794660000,
+        "readyAt": 1794660600,
+        "expiresAt": 1794747000
+    },
+    "notice": {
+        "retentionDays": 730,
+        "retentionPeriod": "24 months",
+        "address": {
+            "all": "nothing",
+            "stores": [
+                {"id": 1, "mode": "nothing"},
+                {"id": 2, "mode": "nothing"},
+                {"id": 3, "mode": "nothing"}
+            ]
+        },
+        "userAgent": true
+    }
+}

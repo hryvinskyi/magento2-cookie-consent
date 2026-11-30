@@ -1,0 +1,15 @@
+{
+  "input": "Every name this module writes into a browser, with the consent cookie under its default name. A declared name is one a visitor's browser may hold: the declaration lists it, as a necessary tracker of the module. The others only a tester's browser holds, in test mode: the consent cookie of a test request, the test-mode marker and the storefront check's keys. The server never takes any of them into the inbox of observed names, and every name the browser code writes is one of them.",
+  "names": [
+    { "storage": "cookie", "name": "hryvinskyi_cookie_consent", "declared": true },
+    { "storage": "local_storage", "name": "hryvinskyi_cookie_consent_pending", "declared": true },
+    { "storage": "session_storage", "name": "hryvinskyi_cookie_consent_observed", "declared": true },
+    { "storage": "session_storage", "name": "hryvinskyi_cookie_consent_rule_hits", "declared": true },
+    { "storage": "session_storage", "name": "hryvinskyi_cookie_consent_visit", "declared": true },
+    { "storage": "session_storage", "name": "hryvinskyi-cc-withdrawn", "declared": true },
+    { "storage": "cookie", "name": "hryvinskyi_cookie_consent_test", "declared": false },
+    { "storage": "cookie", "name": "hryvinskyi_cookie_consent_test_mode", "declared": false },
+    { "storage": "session_storage", "name": "hryvinskyi-consent-check-run", "declared": false },
+    { "storage": "session_storage", "name": "hryvinskyi-consent-check-signal", "declared": false }
+  ]
+}

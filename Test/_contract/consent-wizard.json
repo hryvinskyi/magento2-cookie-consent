@@ -1,0 +1,2769 @@
+{
+    "extensionData": {
+        "cookie_consent": {
+            "v": 1,
+            "locales": {
+                "default": {
+                    "locale": "en_US",
+                    "language": "English"
+                },
+                "website:1": {
+                    "locale": "en_US",
+                    "language": "English"
+                },
+                "store:1": {
+                    "locale": "en_GB",
+                    "language": "English"
+                },
+                "store:2": {
+                    "locale": "de_DE",
+                    "language": "German"
+                }
+            },
+            "limits": {
+                "category": {
+                    "name": 100,
+                    "description": 1000,
+                    "code": "^[a-z][a-z0-9_]{0,31}$"
+                },
+                "texts": {
+                    "text_title": {
+                        "kind": "banner_title",
+                        "maxLength": 120
+                    },
+                    "text_message": {
+                        "kind": "banner_message",
+                        "maxLength": 1000
+                    },
+                    "text_accept": {
+                        "kind": "button_label",
+                        "maxLength": 60
+                    },
+                    "text_reject": {
+                        "kind": "button_label",
+                        "maxLength": 60
+                    },
+                    "text_choose": {
+                        "kind": "button_label",
+                        "maxLength": 60
+                    },
+                    "text_link": {
+                        "kind": "link_text",
+                        "maxLength": 60
+                    }
+                }
+            },
+            "textHelp": {
+                "present": true,
+                "presentation": {
+                    "translateLabel": "Translate the texts",
+                    "busyLabel": "Translating…",
+                    "progressLabel": "%1 of %2",
+                    "attribution": "Suggested text",
+                    "attributionNote": "Read it before you save.",
+                    "discardLabel": "",
+                    "notSetUpText": "Text help is not set up yet.",
+                    "setUpLabel": "Set it up"
+                },
+                "availability": {
+                    "state": "available",
+                    "reason": "",
+                    "setUp": {
+                        "label": "Set it up",
+                        "url": "https://admin.test/admin/texthelp/setup/index/key/5e6f7a/"
+                    },
+                    "link": null
+                },
+                "endpoint": "https://admin.test/admin/cookieconsent/texthelp/translate/key/1a2b3c/"
+            },
+            "rows": {
+                "sample": {
+                    "source": "sample",
+                    "title": "Sample tags",
+                    "provider": "Sample Ads",
+                    "kind": "script",
+                    "addresses": [
+                        "tags.example.net/tag.js"
+                    ],
+                    "status": "held_back",
+                    "reason": "Held back until a visitor allows Marketing.",
+                    "switchSetting": "sample_mode",
+                    "onValue": "held",
+                    "offValue": "told",
+                    "offNote": "Loads on every page and is told the choice.",
+                    "categorySetting": "sample_category",
+                    "switchFallback": "sample_shared_mode",
+                    "categoryFallback": "sample_shared_category",
+                    "enabled": [
+                        "sample_enabled",
+                        "sample_tag_used"
+                    ],
+                    "managedBy": null,
+                    "managedNote": null,
+                    "readOnly": false,
+                    "readOnlyReason": null
+                },
+                "sample_paused": {
+                    "source": "sample_paused",
+                    "title": "Sample pixel",
+                    "provider": "Sample Pixel",
+                    "kind": "script",
+                    "addresses": [
+                        "pixel.example.net/p.js"
+                    ],
+                    "status": null,
+                    "reason": null,
+                    "switchSetting": "sample_paused_mode",
+                    "onValue": "held",
+                    "offValue": "told",
+                    "offNote": "Loads on every page and is told the choice.",
+                    "categorySetting": "sample_paused_category",
+                    "switchFallback": null,
+                    "categoryFallback": null,
+                    "enabled": [
+                        "sample_paused_enabled"
+                    ],
+                    "managedBy": null,
+                    "managedNote": null,
+                    "readOnly": true,
+                    "readOnlyReason": "switched_off"
+                },
+                "sample_managed": {
+                    "source": "sample_managed",
+                    "title": "Sample site tags",
+                    "provider": "Sample Tags",
+                    "kind": "script",
+                    "addresses": [
+                        "tags.example.org"
+                    ],
+                    "status": null,
+                    "reason": null,
+                    "switchSetting": "sample_managed_mode",
+                    "onValue": "held",
+                    "offValue": "told",
+                    "offNote": "",
+                    "categorySetting": "sample_managed_category",
+                    "switchFallback": null,
+                    "categoryFallback": null,
+                    "enabled": [
+                        "sample_managed_enabled"
+                    ],
+                    "managedBy": "Sample Tag Manager",
+                    "managedNote": "Its tags load through that module, which tells them the visitor's choice.",
+                    "readOnly": true,
+                    "readOnlyReason": "managed"
+                }
+            },
+            "preview": {
+                "host": "@hryvinskyi/cookie-consent-banner-preview",
+                "banner": "https://admin.test/static/version1/adminhtml/Magento/backend/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+                "trigger": "https://admin.test/static/version1/adminhtml/Magento/backend/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js",
+                "styles": "https://admin.test/static/version1/adminhtml/Magento/backend/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+                "languages": {
+                    "en_GB": {
+                        "templates": "<template id=\"hryvinskyi-cookie-consent-banner\"><div class=\"hryvinskyi-cc hryvinskyi-cc-banner\" data-cc-layer=\"banner\" data-consent-source=\"banner\"><div class=\"hcc-banner__backdrop\"></div><div class=\"hcc-banner__panel\" data-cc-panel role=\"dialog\" aria-labelledby=\"hryvinskyi-cookie-consent-banner-title\" aria-describedby=\"hryvinskyi-cookie-consent-banner-message\"><div class=\"hcc-banner__text\"><h2 class=\"hcc-banner__title\" id=\"hryvinskyi-cookie-consent-banner-title\"><span data-consent-text=\"title\"></span></h2><p class=\"hcc-banner__message\" id=\"hryvinskyi-cookie-consent-banner-message\"><span data-consent-text=\"message\"></span> <a class=\"hcc-banner__link\" data-cc-privacy data-consent-text=\"link\"></a></p></div><div class=\"hcc-banner__actions\"><button type=\"button\" class=\"hcc-button hcc-button--decide\" data-consent-action=\"accept-all\" data-consent-text=\"accept\"></button><button type=\"button\" class=\"hcc-button hcc-button--decide\" data-consent-action=\"reject-all\" data-consent-text=\"reject\"></button><button type=\"button\" class=\"hcc-button hcc-button--quiet\" data-consent-action=\"preferences\" data-consent-text=\"choose\"></button></div></div></div><div class=\"hryvinskyi-cc hryvinskyi-cc-notice\" data-cc-layer=\"notice\" data-consent-source=\"banner\" role=\"status\"><p class=\"hcc-notice__text\" data-consent-text=\"notice\"></p><div class=\"hcc-notice__actions\"><button type=\"button\" class=\"hcc-button hcc-button--quiet\" data-consent-action=\"preferences\">Change</button><button type=\"button\" class=\"hcc-button hcc-button--decide hcc-notice__dismiss\" data-cc-dismiss>OK</button></div></div></template><template id=\"hryvinskyi-cookie-consent-trigger\"><div class=\"hryvinskyi-cc hryvinskyi-cc-trigger\" data-cc-layer=\"trigger\"><button type=\"button\" class=\"hcc-trigger__button\" data-consent-action=\"preferences\" aria-label=\"Cookie settings\"><span class=\"hcc-trigger__label\">Cookie settings</span></button></div><div class=\"hryvinskyi-cc hryvinskyi-cc-toast\" data-cc-layer=\"toast\" role=\"status\"><p class=\"hcc-toast__text\" data-consent-text=\"saved\"></p></div></template>",
+                        "texts": {
+                            "textTitle": "We use cookies",
+                            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers.",
+                            "textAccept": "Accept all",
+                            "textReject": "Reject all",
+                            "textChoose": "Let me choose",
+                            "textLink": "Privacy policy",
+                            "textRenewalTitle": "We have updated our cookie settings",
+                            "textRenewalMessage": "Our cookie policy changed since your last choice. Please choose again.",
+                            "textSignalNotice": "Your browser asks not to be tracked, so optional cookies stay off.",
+                            "textSaved": "Your choice is saved."
+                        }
+                    },
+                    "de_DE": {
+                        "templates": "<template id=\"hryvinskyi-cookie-consent-banner\"><div class=\"hryvinskyi-cc hryvinskyi-cc-banner\" data-cc-layer=\"banner\" data-consent-source=\"banner\"><div class=\"hcc-banner__backdrop\"></div><div class=\"hcc-banner__panel\" data-cc-panel role=\"dialog\" aria-labelledby=\"hryvinskyi-cookie-consent-banner-title\" aria-describedby=\"hryvinskyi-cookie-consent-banner-message\"><div class=\"hcc-banner__text\"><h2 class=\"hcc-banner__title\" id=\"hryvinskyi-cookie-consent-banner-title\"><span data-consent-text=\"title\"></span></h2><p class=\"hcc-banner__message\" id=\"hryvinskyi-cookie-consent-banner-message\"><span data-consent-text=\"message\"></span> <a class=\"hcc-banner__link\" data-cc-privacy data-consent-text=\"link\"></a></p></div><div class=\"hcc-banner__actions\"><button type=\"button\" class=\"hcc-button hcc-button--decide\" data-consent-action=\"accept-all\" data-consent-text=\"accept\"></button><button type=\"button\" class=\"hcc-button hcc-button--decide\" data-consent-action=\"reject-all\" data-consent-text=\"reject\"></button><button type=\"button\" class=\"hcc-button hcc-button--quiet\" data-consent-action=\"preferences\" data-consent-text=\"choose\"></button></div></div></div><div class=\"hryvinskyi-cc hryvinskyi-cc-notice\" data-cc-layer=\"notice\" data-consent-source=\"banner\" role=\"status\"><p class=\"hcc-notice__text\" data-consent-text=\"notice\"></p><div class=\"hcc-notice__actions\"><button type=\"button\" class=\"hcc-button hcc-button--quiet\" data-consent-action=\"preferences\">Ändern</button><button type=\"button\" class=\"hcc-button hcc-button--decide hcc-notice__dismiss\" data-cc-dismiss>OK</button></div></div></template><template id=\"hryvinskyi-cookie-consent-trigger\"><div class=\"hryvinskyi-cc hryvinskyi-cc-trigger\" data-cc-layer=\"trigger\"><button type=\"button\" class=\"hcc-trigger__button\" data-consent-action=\"preferences\" aria-label=\"Cookie-Einstellungen\"><span class=\"hcc-trigger__label\">Cookie-Einstellungen</span></button></div><div class=\"hryvinskyi-cc hryvinskyi-cc-toast\" data-cc-layer=\"toast\" role=\"status\"><p class=\"hcc-toast__text\" data-consent-text=\"saved\"></p></div></template>",
+                        "texts": {
+                            "textTitle": "Wir verwenden Cookies",
+                            "textMessage": "Notwendige Cookies sorgen dafür, dass der Shop funktioniert. Mit Ihrer Erlaubnis verwenden wir außerdem Cookies, um Ihre Einstellungen zu speichern, die Nutzung des Shops zu verstehen und Ihnen passende Angebote zu zeigen.",
+                            "textAccept": "Alle akzeptieren",
+                            "textReject": "Alle ablehnen",
+                            "textChoose": "Selbst auswählen",
+                            "textLink": "Datenschutzerklärung",
+                            "textRenewalTitle": "Wir haben unsere Cookie-Einstellungen geändert",
+                            "textRenewalMessage": "Unsere Cookie-Richtlinie hat sich seit Ihrer letzten Auswahl geändert. Bitte wählen Sie erneut.",
+                            "textSignalNotice": "Ihr Browser bittet darum, nicht verfolgt zu werden; optionale Cookies bleiben aus.",
+                            "textSaved": "Ihre Auswahl ist gespeichert."
+                        }
+                    }
+                },
+                "fallback": {
+                    "templates": "<template id=\"hryvinskyi-cookie-consent-banner\"><div class=\"hryvinskyi-cc hryvinskyi-cc-banner\" data-cc-layer=\"banner\" data-consent-source=\"banner\"><div class=\"hcc-banner__backdrop\"></div><div class=\"hcc-banner__panel\" data-cc-panel role=\"dialog\" aria-labelledby=\"hryvinskyi-cookie-consent-banner-title\" aria-describedby=\"hryvinskyi-cookie-consent-banner-message\"><div class=\"hcc-banner__text\"><h2 class=\"hcc-banner__title\" id=\"hryvinskyi-cookie-consent-banner-title\"><span data-consent-text=\"title\"></span></h2><p class=\"hcc-banner__message\" id=\"hryvinskyi-cookie-consent-banner-message\"><span data-consent-text=\"message\"></span> <a class=\"hcc-banner__link\" data-cc-privacy data-consent-text=\"link\"></a></p></div><div class=\"hcc-banner__actions\"><button type=\"button\" class=\"hcc-button hcc-button--decide\" data-consent-action=\"accept-all\" data-consent-text=\"accept\"></button><button type=\"button\" class=\"hcc-button hcc-button--decide\" data-consent-action=\"reject-all\" data-consent-text=\"reject\"></button><button type=\"button\" class=\"hcc-button hcc-button--quiet\" data-consent-action=\"preferences\" data-consent-text=\"choose\"></button></div></div></div><div class=\"hryvinskyi-cc hryvinskyi-cc-notice\" data-cc-layer=\"notice\" data-consent-source=\"banner\" role=\"status\"><p class=\"hcc-notice__text\" data-consent-text=\"notice\"></p><div class=\"hcc-notice__actions\"><button type=\"button\" class=\"hcc-button hcc-button--quiet\" data-consent-action=\"preferences\">Change</button><button type=\"button\" class=\"hcc-button hcc-button--decide hcc-notice__dismiss\" data-cc-dismiss>OK</button></div></div></template><template id=\"hryvinskyi-cookie-consent-trigger\"><div class=\"hryvinskyi-cc hryvinskyi-cc-trigger\" data-cc-layer=\"trigger\"><button type=\"button\" class=\"hcc-trigger__button\" data-consent-action=\"preferences\" aria-label=\"Cookie settings\"><span class=\"hcc-trigger__label\">Cookie settings</span></button></div><div class=\"hryvinskyi-cc hryvinskyi-cc-toast\" data-cc-layer=\"toast\" role=\"status\"><p class=\"hcc-toast__text\" data-consent-text=\"saved\"></p></div></template>",
+                    "texts": {
+                        "textTitle": "We use cookies",
+                        "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers.",
+                        "textAccept": "Accept all",
+                        "textReject": "Reject all",
+                        "textChoose": "Let me choose",
+                        "textLink": "Privacy policy",
+                        "textRenewalTitle": "We have updated our cookie settings",
+                        "textRenewalMessage": "Our cookie policy changed since your last choice. Please choose again.",
+                        "textSignalNotice": "Your browser asks not to be tracked, so optional cookies stay off.",
+                        "textSaved": "Your choice is saved."
+                    }
+                }
+            },
+            "links": {
+                "declaration": "https://admin.test/admin/cookieconsent/declaration/index/key/0a1b2c/",
+                "observed": "https://admin.test/admin/cookieconsent/observed/index/key/0a1b2c/",
+                "overview": "https://admin.test/admin/cookieconsent/overview/index/key/0a1b2c/"
+            },
+            "check": {
+                "testMode": true,
+                "testModeAnchor": "hryvinskyi_cookie_consent_general-link",
+                "stores": [
+                    {
+                        "scope": "store:1",
+                        "address": "https://www.example.com/?consent_test=1"
+                    },
+                    {
+                        "scope": "store:2",
+                        "address": "https://www.example.com/de/?consent_test=1"
+                    }
+                ],
+                "resolve": [
+                    {
+                        "scope": "default",
+                        "store": "store:1"
+                    },
+                    {
+                        "scope": "website:1",
+                        "store": "store:1"
+                    }
+                ]
+            }
+        }
+    },
+    "textHelpAbsent": {
+        "present": false
+    },
+    "items": {
+        "live": {
+            "endpoints": {
+                "save": "hryvinskyi_cookieconsent/wizard_live/save"
+            },
+            "state": {
+                "stored": false,
+                "setupFinished": false,
+                "scopes": [
+                    {
+                        "id": "website:1",
+                        "name": "Main Website",
+                        "own": false,
+                        "value": false
+                    },
+                    {
+                        "id": "store:1",
+                        "name": "English",
+                        "own": false,
+                        "value": false
+                    },
+                    {
+                        "id": "store:2",
+                        "name": "Deutsch",
+                        "own": false,
+                        "value": false
+                    }
+                ]
+            },
+            "switchOn": {
+                "body": {
+                    "on": true,
+                    "scope": "default"
+                },
+                "answer": {
+                    "stored": true,
+                    "setupFinished": true,
+                    "scopes": [
+                        {
+                            "id": "website:1",
+                            "name": "Main Website",
+                            "own": false,
+                            "value": true
+                        },
+                        {
+                            "id": "store:1",
+                            "name": "English",
+                            "own": false,
+                            "value": true
+                        },
+                        {
+                            "id": "store:2",
+                            "name": "Deutsch",
+                            "own": false,
+                            "value": true
+                        }
+                    ],
+                    "outcome": "saved",
+                    "reason": null,
+                    "message": null
+                }
+            },
+            "keepOff": {
+                "body": {
+                    "on": false,
+                    "scope": "default"
+                },
+                "answer": {
+                    "stored": false,
+                    "setupFinished": true,
+                    "scopes": [
+                        {
+                            "id": "website:1",
+                            "name": "Main Website",
+                            "own": false,
+                            "value": false
+                        },
+                        {
+                            "id": "store:1",
+                            "name": "English",
+                            "own": false,
+                            "value": false
+                        },
+                        {
+                            "id": "store:2",
+                            "name": "Deutsch",
+                            "own": false,
+                            "value": false
+                        }
+                    ],
+                    "outcome": "saved",
+                    "reason": null,
+                    "message": null
+                }
+            },
+            "locked": {
+                "body": {
+                    "on": true,
+                    "scope": "default"
+                },
+                "answer": {
+                    "stored": false,
+                    "setupFinished": false,
+                    "scopes": [
+                        {
+                            "id": "website:1",
+                            "name": "Main Website",
+                            "own": false,
+                            "value": false
+                        },
+                        {
+                            "id": "store:1",
+                            "name": "English",
+                            "own": false,
+                            "value": false
+                        },
+                        {
+                            "id": "store:2",
+                            "name": "Deutsch",
+                            "own": false,
+                            "value": false
+                        }
+                    ],
+                    "outcome": "refused",
+                    "reason": "locked",
+                    "message": "Locked in app/etc/env.php by your deployment configuration."
+                }
+            },
+            "keepOffStoreView": {
+                "state": {
+                    "stored": true,
+                    "setupFinished": true,
+                    "scopes": [
+                        {
+                            "id": "website:1",
+                            "name": "Main Website",
+                            "own": false,
+                            "value": true
+                        },
+                        {
+                            "id": "store:1",
+                            "name": "English",
+                            "own": false,
+                            "value": true
+                        },
+                        {
+                            "id": "store:2",
+                            "name": "Deutsch",
+                            "own": false,
+                            "value": true
+                        }
+                    ]
+                },
+                "body": {
+                    "on": false,
+                    "scope": "store:2"
+                },
+                "answer": {
+                    "stored": true,
+                    "setupFinished": true,
+                    "scopes": [
+                        {
+                            "id": "website:1",
+                            "name": "Main Website",
+                            "own": false,
+                            "value": true
+                        },
+                        {
+                            "id": "store:1",
+                            "name": "English",
+                            "own": false,
+                            "value": true
+                        },
+                        {
+                            "id": "store:2",
+                            "name": "Deutsch",
+                            "own": true,
+                            "value": false
+                        }
+                    ],
+                    "outcome": "saved",
+                    "reason": null,
+                    "message": null
+                }
+            }
+        },
+        "check": {
+            "endpoints": {
+                "start": "hryvinskyi_cookieconsent/check/start",
+                "inspect": "hryvinskyi_cookieconsent/check/inspect",
+                "status": "hryvinskyi_cookieconsent/check/status",
+                "stop": "hryvinskyi_cookieconsent/check/stop",
+                "latest": "hryvinskyi_cookieconsent/check/latest"
+            },
+            "state": {
+                "allowed": true,
+                "runs": [
+                    {
+                        "store": "store:1",
+                        "run": null
+                    },
+                    {
+                        "store": "store:2",
+                        "run": {
+                            "run_id": 5,
+                            "store_id": 2,
+                            "outcome": "finished",
+                            "stage": "finish",
+                            "step": 12,
+                            "steps": 12,
+                            "pages": [
+                                "/"
+                            ],
+                            "visited": [
+                                "/",
+                                "/gear.html"
+                            ],
+                            "results": {
+                                "banner": {
+                                    "status": "passed",
+                                    "reason": "",
+                                    "facts": {
+                                        "pages": [
+                                            "/",
+                                            "/gear.html"
+                                        ]
+                                    },
+                                    "fix": ""
+                                },
+                                "before": {
+                                    "status": "passed",
+                                    "reason": "",
+                                    "facts": {
+                                        "pages": [
+                                            "/",
+                                            "/gear.html"
+                                        ]
+                                    },
+                                    "fix": ""
+                                },
+                                "reject": {
+                                    "status": "passed",
+                                    "reason": "",
+                                    "facts": {
+                                        "pages": [
+                                            "/",
+                                            "/gear.html"
+                                        ]
+                                    },
+                                    "fix": ""
+                                },
+                                "accept": {
+                                    "status": "passed",
+                                    "reason": "",
+                                    "facts": {
+                                        "scripts": 1,
+                                        "embeds": 1,
+                                        "held": true
+                                    },
+                                    "fix": ""
+                                },
+                                "record": {
+                                    "status": "passed",
+                                    "reason": "",
+                                    "facts": {
+                                        "consent_id": "0b6f4e3c-8a7d-4f21-b6c9-1d2e3f4a5b6c",
+                                        "receipt": true,
+                                        "revision": 4,
+                                        "store": "en",
+                                        "test": true
+                                    },
+                                    "fix": ""
+                                },
+                                "gpc": {
+                                    "status": "passed",
+                                    "reason": "",
+                                    "facts": {
+                                        "method": "gpc",
+                                        "banner": false,
+                                        "notice": true
+                                    },
+                                    "fix": ""
+                                }
+                            },
+                            "stale": false,
+                            "error": "",
+                            "created_at": "2026-11-15T09:12:00Z",
+                            "reported_at": "2026-11-15T09:12:30Z",
+                            "finished_at": "2026-11-14T16:40:10Z"
+                        }
+                    }
+                ]
+            },
+            "start": {
+                "body": {
+                    "store_id": 1
+                },
+                "answer": {
+                    "address": "https://www.example.com/?consent_test=1#hryvinskyi-consent-check=SIAjO86ksPEC2qfdpXkx2F186xyb0-pqApDUiXRPuLU",
+                    "run": {
+                        "run_id": 7,
+                        "store_id": 1,
+                        "outcome": "running",
+                        "stage": "start",
+                        "step": 1,
+                        "steps": 12,
+                        "pages": [
+                            "/"
+                        ],
+                        "visited": [],
+                        "results": {
+                            "banner": {
+                                "status": "not_run",
+                                "reason": "",
+                                "facts": [],
+                                "fix": ""
+                            },
+                            "before": {
+                                "status": "not_run",
+                                "reason": "",
+                                "facts": [],
+                                "fix": ""
+                            },
+                            "reject": {
+                                "status": "not_run",
+                                "reason": "",
+                                "facts": [],
+                                "fix": ""
+                            },
+                            "accept": {
+                                "status": "not_run",
+                                "reason": "",
+                                "facts": [],
+                                "fix": ""
+                            },
+                            "record": {
+                                "status": "not_run",
+                                "reason": "",
+                                "facts": [],
+                                "fix": ""
+                            },
+                            "gpc": {
+                                "status": "not_run",
+                                "reason": "",
+                                "facts": [],
+                                "fix": ""
+                            }
+                        },
+                        "stale": false,
+                        "error": "",
+                        "created_at": "2026-11-15T09:12:00Z",
+                        "reported_at": null,
+                        "finished_at": null
+                    }
+                }
+            },
+            "running": {
+                "run_id": 7,
+                "store_id": 1,
+                "outcome": "running",
+                "stage": "before",
+                "step": 4,
+                "steps": 12,
+                "pages": [
+                    "/"
+                ],
+                "visited": [
+                    "/"
+                ],
+                "results": {
+                    "banner": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "before": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "reject": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "accept": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "record": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "gpc": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    }
+                },
+                "stale": false,
+                "error": "",
+                "created_at": "2026-11-15T09:12:00Z",
+                "reported_at": "2026-11-15T09:12:30Z",
+                "finished_at": null
+            },
+            "passed": {
+                "run_id": 7,
+                "store_id": 1,
+                "outcome": "finished",
+                "stage": "finish",
+                "step": 12,
+                "steps": 12,
+                "pages": [
+                    "/"
+                ],
+                "visited": [
+                    "/",
+                    "/gear.html"
+                ],
+                "results": {
+                    "banner": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "before": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "reject": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "accept": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "scripts": 1,
+                            "embeds": 1,
+                            "held": true
+                        },
+                        "fix": ""
+                    },
+                    "record": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "consent_id": "0b6f4e3c-8a7d-4f21-b6c9-1d2e3f4a5b6c",
+                            "receipt": true,
+                            "revision": 4,
+                            "store": "en",
+                            "test": true
+                        },
+                        "fix": ""
+                    },
+                    "gpc": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "method": "gpc",
+                            "banner": false,
+                            "notice": true
+                        },
+                        "fix": ""
+                    }
+                },
+                "stale": false,
+                "error": "",
+                "created_at": "2026-11-15T09:12:00Z",
+                "reported_at": "2026-11-15T09:12:30Z",
+                "finished_at": "2026-11-15T09:14:05Z"
+            },
+            "failed": {
+                "run_id": 7,
+                "store_id": 1,
+                "outcome": "finished",
+                "stage": "finish",
+                "step": 12,
+                "steps": 12,
+                "pages": [
+                    "/"
+                ],
+                "visited": [
+                    "/",
+                    "/gear.html"
+                ],
+                "results": {
+                    "banner": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "before": {
+                        "status": "failed",
+                        "reason": "",
+                        "facts": {
+                            "names": [
+                                "_track_id"
+                            ],
+                            "undeclared": [
+                                "_track_id"
+                            ],
+                            "http_only": [],
+                            "pages": [
+                                "/"
+                            ],
+                            "hosts": [
+                                "tags.example.net"
+                            ]
+                        },
+                        "fix": "blocking"
+                    },
+                    "reject": {
+                        "status": "failed",
+                        "reason": "",
+                        "facts": {
+                            "names": [
+                                "_track_id"
+                            ],
+                            "undeclared": [
+                                "_track_id"
+                            ],
+                            "where": [
+                                "/",
+                                "/gear.html"
+                            ],
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "accept": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "scripts": 1,
+                            "embeds": 1,
+                            "held": true
+                        },
+                        "fix": ""
+                    },
+                    "record": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "consent_id": "0b6f4e3c-8a7d-4f21-b6c9-1d2e3f4a5b6c",
+                            "receipt": true,
+                            "revision": 4,
+                            "store": "en",
+                            "test": true
+                        },
+                        "fix": ""
+                    },
+                    "gpc": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "method": "gpc",
+                            "banner": false,
+                            "notice": true
+                        },
+                        "fix": ""
+                    }
+                },
+                "stale": false,
+                "error": "",
+                "created_at": "2026-11-15T09:12:00Z",
+                "reported_at": "2026-11-15T09:12:30Z",
+                "finished_at": "2026-11-15T09:14:05Z"
+            },
+            "stale": {
+                "run_id": 7,
+                "store_id": 1,
+                "outcome": "finished",
+                "stage": "finish",
+                "step": 12,
+                "steps": 12,
+                "pages": [
+                    "/"
+                ],
+                "visited": [
+                    "/",
+                    "/gear.html"
+                ],
+                "results": {
+                    "banner": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "before": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "reject": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/",
+                                "/gear.html"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "accept": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "scripts": 1,
+                            "embeds": 1,
+                            "held": true
+                        },
+                        "fix": ""
+                    },
+                    "record": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "consent_id": "0b6f4e3c-8a7d-4f21-b6c9-1d2e3f4a5b6c",
+                            "receipt": true,
+                            "revision": 4,
+                            "store": "en",
+                            "test": true
+                        },
+                        "fix": ""
+                    },
+                    "gpc": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "method": "gpc",
+                            "banner": false,
+                            "notice": true
+                        },
+                        "fix": ""
+                    }
+                },
+                "stale": true,
+                "error": "",
+                "created_at": "2026-11-15T09:12:00Z",
+                "reported_at": "2026-11-15T09:12:30Z",
+                "finished_at": "2026-11-15T09:14:05Z"
+            },
+            "stopped": {
+                "run_id": 7,
+                "store_id": 1,
+                "outcome": "stopped",
+                "stage": "before",
+                "step": 4,
+                "steps": 12,
+                "pages": [
+                    "/"
+                ],
+                "visited": [
+                    "/"
+                ],
+                "results": {
+                    "banner": {
+                        "status": "passed",
+                        "reason": "",
+                        "facts": {
+                            "pages": [
+                                "/"
+                            ]
+                        },
+                        "fix": ""
+                    },
+                    "before": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "reject": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "accept": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "record": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    },
+                    "gpc": {
+                        "status": "not_run",
+                        "reason": "",
+                        "facts": [],
+                        "fix": ""
+                    }
+                },
+                "stale": false,
+                "error": "",
+                "created_at": "2026-11-15T09:12:00Z",
+                "reported_at": "2026-11-15T09:12:30Z",
+                "finished_at": "2026-11-15T09:13:00Z"
+            },
+            "testModeOff": {
+                "body": {
+                    "store_id": 1
+                },
+                "status": 400,
+                "answer": {
+                    "error": "test_mode_off"
+                }
+            }
+        },
+        "categories": {
+            "endpoints": {
+                "save": "hryvinskyi_cookieconsent/wizard_categories/save"
+            },
+            "state": {
+                "categories": [
+                    {
+                        "code": "necessary",
+                        "essential": true,
+                        "active": true,
+                        "sortOrder": 0,
+                        "trackers": 5,
+                        "texts": [],
+                        "shown": {
+                            "default": {
+                                "name": "Necessary",
+                                "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                            },
+                            "store:1": {
+                                "name": "Necessary",
+                                "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                            },
+                            "store:2": {
+                                "name": "Notwendig",
+                                "description": "Für den Betrieb des Shops erforderlich: Warenkorb, Kasse, Anmeldung und Sicherheit. Sie lassen sich nicht abschalten."
+                            }
+                        }
+                    },
+                    {
+                        "code": "marketing",
+                        "essential": false,
+                        "active": true,
+                        "sortOrder": 30,
+                        "trackers": 3,
+                        "texts": [
+                            {
+                                "store": 0,
+                                "name": "Advertising",
+                                "description": ""
+                            }
+                        ],
+                        "shown": {
+                            "default": {
+                                "name": "Marketing",
+                                "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                            },
+                            "store:1": {
+                                "name": "Marketing",
+                                "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                            },
+                            "store:2": {
+                                "name": "Marketing",
+                                "description": "Dienen dazu, Ihnen hier und auf anderen Websites passende Angebote zu zeigen und die Wirkung unserer Werbung zu messen."
+                            }
+                        }
+                    },
+                    {
+                        "code": "loyalty",
+                        "essential": false,
+                        "active": false,
+                        "sortOrder": 40,
+                        "trackers": 0,
+                        "texts": [
+                            {
+                                "store": 0,
+                                "name": "Loyalty",
+                                "description": "Remembers your loyalty level, so the right prices are shown."
+                            },
+                            {
+                                "store": 2,
+                                "name": "Treue",
+                                "description": "Merkt sich Ihre Treuestufe, damit die richtigen Preise erscheinen."
+                            }
+                        ],
+                        "shown": {
+                            "default": {
+                                "name": "",
+                                "description": ""
+                            },
+                            "store:1": {
+                                "name": "",
+                                "description": ""
+                            },
+                            "store:2": {
+                                "name": "",
+                                "description": ""
+                            }
+                        }
+                    }
+                ],
+                "revision": 4
+            },
+            "save": {
+                "body": {
+                    "categories": [
+                        {
+                            "code": "marketing",
+                            "active": false,
+                            "sortOrder": 30,
+                            "new": false,
+                            "texts": [
+                                {
+                                    "store": 2,
+                                    "name": "Werbung",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        {
+                            "code": "loyalty",
+                            "active": true,
+                            "sortOrder": 40,
+                            "new": false,
+                            "texts": [
+                                {
+                                    "store": 2,
+                                    "name": "",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        {
+                            "code": "partners",
+                            "active": true,
+                            "sortOrder": 50,
+                            "new": true,
+                            "texts": [
+                                {
+                                    "store": 0,
+                                    "name": "Partners",
+                                    "description": "Lets partner shops know that you came from them."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "answer": {
+                    "categories": [
+                        {
+                            "code": "necessary",
+                            "essential": true,
+                            "active": true,
+                            "sortOrder": 0,
+                            "trackers": 5,
+                            "texts": [],
+                            "shown": {
+                                "default": {
+                                    "name": "Necessary",
+                                    "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                                },
+                                "store:1": {
+                                    "name": "Necessary",
+                                    "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                                },
+                                "store:2": {
+                                    "name": "Notwendig",
+                                    "description": "Für den Betrieb des Shops erforderlich: Warenkorb, Kasse, Anmeldung und Sicherheit. Sie lassen sich nicht abschalten."
+                                }
+                            }
+                        },
+                        {
+                            "code": "marketing",
+                            "essential": false,
+                            "active": false,
+                            "sortOrder": 30,
+                            "trackers": 3,
+                            "texts": [
+                                {
+                                    "store": 0,
+                                    "name": "Advertising",
+                                    "description": ""
+                                },
+                                {
+                                    "store": 2,
+                                    "name": "Werbung",
+                                    "description": ""
+                                }
+                            ],
+                            "shown": {
+                                "default": {
+                                    "name": "Marketing",
+                                    "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                                },
+                                "store:1": {
+                                    "name": "Marketing",
+                                    "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                                },
+                                "store:2": {
+                                    "name": "Marketing",
+                                    "description": "Dienen dazu, Ihnen hier und auf anderen Websites passende Angebote zu zeigen und die Wirkung unserer Werbung zu messen."
+                                }
+                            }
+                        },
+                        {
+                            "code": "loyalty",
+                            "essential": false,
+                            "active": true,
+                            "sortOrder": 40,
+                            "trackers": 0,
+                            "texts": [
+                                {
+                                    "store": 0,
+                                    "name": "Loyalty",
+                                    "description": "Remembers your loyalty level, so the right prices are shown."
+                                }
+                            ],
+                            "shown": {
+                                "default": {
+                                    "name": "",
+                                    "description": ""
+                                },
+                                "store:1": {
+                                    "name": "",
+                                    "description": ""
+                                },
+                                "store:2": {
+                                    "name": "",
+                                    "description": ""
+                                }
+                            }
+                        },
+                        {
+                            "code": "partners",
+                            "essential": false,
+                            "active": true,
+                            "sortOrder": 50,
+                            "trackers": 0,
+                            "texts": [
+                                {
+                                    "store": 0,
+                                    "name": "Partners",
+                                    "description": "Lets partner shops know that you came from them."
+                                }
+                            ],
+                            "shown": {
+                                "default": {
+                                    "name": "",
+                                    "description": ""
+                                },
+                                "store:1": {
+                                    "name": "",
+                                    "description": ""
+                                },
+                                "store:2": {
+                                    "name": "",
+                                    "description": ""
+                                }
+                            }
+                        }
+                    ],
+                    "revision": 5,
+                    "refused": []
+                }
+            },
+            "refused": {
+                "body": {
+                    "categories": [
+                        {
+                            "code": "partners",
+                            "active": true,
+                            "sortOrder": 50,
+                            "new": true,
+                            "texts": []
+                        }
+                    ]
+                },
+                "answer": {
+                    "categories": [
+                        {
+                            "code": "necessary",
+                            "essential": true,
+                            "active": true,
+                            "sortOrder": 0,
+                            "trackers": 5,
+                            "texts": [],
+                            "shown": {
+                                "default": {
+                                    "name": "Necessary",
+                                    "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                                },
+                                "store:1": {
+                                    "name": "Necessary",
+                                    "description": "Needed for the shop to work: the basket, checkout, sign-in and security. They cannot be switched off."
+                                },
+                                "store:2": {
+                                    "name": "Notwendig",
+                                    "description": "Für den Betrieb des Shops erforderlich: Warenkorb, Kasse, Anmeldung und Sicherheit. Sie lassen sich nicht abschalten."
+                                }
+                            }
+                        },
+                        {
+                            "code": "marketing",
+                            "essential": false,
+                            "active": true,
+                            "sortOrder": 30,
+                            "trackers": 3,
+                            "texts": [
+                                {
+                                    "store": 0,
+                                    "name": "Advertising",
+                                    "description": ""
+                                }
+                            ],
+                            "shown": {
+                                "default": {
+                                    "name": "Marketing",
+                                    "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                                },
+                                "store:1": {
+                                    "name": "Marketing",
+                                    "description": "Used to show you relevant offers here and on other sites, and to measure how well our advertising works."
+                                },
+                                "store:2": {
+                                    "name": "Marketing",
+                                    "description": "Dienen dazu, Ihnen hier und auf anderen Websites passende Angebote zu zeigen und die Wirkung unserer Werbung zu messen."
+                                }
+                            }
+                        },
+                        {
+                            "code": "loyalty",
+                            "essential": false,
+                            "active": false,
+                            "sortOrder": 40,
+                            "trackers": 0,
+                            "texts": [
+                                {
+                                    "store": 0,
+                                    "name": "Loyalty",
+                                    "description": "Remembers your loyalty level, so the right prices are shown."
+                                },
+                                {
+                                    "store": 2,
+                                    "name": "Treue",
+                                    "description": "Merkt sich Ihre Treuestufe, damit die richtigen Preise erscheinen."
+                                }
+                            ],
+                            "shown": {
+                                "default": {
+                                    "name": "",
+                                    "description": ""
+                                },
+                                "store:1": {
+                                    "name": "",
+                                    "description": ""
+                                },
+                                "store:2": {
+                                    "name": "",
+                                    "description": ""
+                                }
+                            }
+                        }
+                    ],
+                    "revision": 4,
+                    "refused": [
+                        {
+                            "code": "partners",
+                            "reason": "name_required",
+                            "message": null
+                        }
+                    ]
+                }
+            },
+            "invalid": {
+                "body": {
+                    "categories": [
+                        {
+                            "code": "loyalty",
+                            "active": true,
+                            "sortOrder": 40,
+                            "texts": [
+                                {
+                                    "store": "website:1",
+                                    "name": "Treue",
+                                    "description": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "status": 400,
+                "answer": {
+                    "error": "text_scope"
+                }
+            }
+        },
+        "revision": {
+            "endpoints": {
+                "save": "hryvinskyi_cookieconsent/wizard_revision/save"
+            },
+            "state": {
+                "current": 4,
+                "since": "2026-09-02T08:15:00Z"
+            },
+            "save": {
+                "body": {
+                    "seen": 4
+                },
+                "answer": {
+                    "current": 5,
+                    "since": "2026-11-14T10:00:00Z",
+                    "raised": true
+                }
+            },
+            "repeat": {
+                "body": {
+                    "seen": 4
+                },
+                "answer": {
+                    "current": 5,
+                    "since": "2026-11-14T10:00:00Z",
+                    "raised": false
+                }
+            },
+            "unknown": {
+                "body": {
+                    "seen": 9
+                },
+                "status": 400,
+                "answer": {
+                    "error": "unknown_revision"
+                }
+            }
+        },
+        "trackers": {
+            "endpoints": {
+                "save": "hryvinskyi_cookieconsent/wizard_trackers/save"
+            },
+            "state": {
+                "declared": [
+                    {
+                        "id": 1,
+                        "name": "form_key",
+                        "kind": "cookie",
+                        "provider": "This shop",
+                        "purpose": "Protects forms against forged requests.",
+                        "keptFor": "1 day",
+                        "category": "necessary",
+                        "origin": "built_in",
+                        "locked": true,
+                        "followsLifetime": false
+                    },
+                    {
+                        "id": 7,
+                        "name": "_track_id",
+                        "kind": "cookie",
+                        "provider": "Sample Analytics",
+                        "purpose": "Tells visitors apart to count visits.",
+                        "keptFor": "2 years",
+                        "category": "statistics",
+                        "origin": "known",
+                        "locked": false,
+                        "followsLifetime": false
+                    },
+                    {
+                        "id": 9,
+                        "name": "loyalty_tier",
+                        "kind": "cookie",
+                        "provider": "",
+                        "purpose": "Remembers the loyalty level, so the right prices are shown.",
+                        "keptFor": "30 days",
+                        "category": "preferences",
+                        "origin": "hand",
+                        "locked": false,
+                        "followsLifetime": false
+                    }
+                ],
+                "known": [
+                    {
+                        "key": "cookie:_track_ses",
+                        "name": "_track_ses",
+                        "kind": "cookie",
+                        "provider": "Sample Analytics",
+                        "purpose": "Keeps the state of a visit.",
+                        "keptFor": "1 day",
+                        "category": "statistics"
+                    },
+                    {
+                        "key": "cookie:_ads_click",
+                        "name": "_ads_click",
+                        "kind": "cookie",
+                        "provider": "Sample Ads",
+                        "purpose": "Links ad clicks to later purchases.",
+                        "keptFor": "3 months",
+                        "category": "marketing"
+                    }
+                ],
+                "waiting": [
+                    {
+                        "id": 31,
+                        "name": "chat_session",
+                        "kind": "cookie",
+                        "seenOn": null,
+                        "initiator": "widget.example.net",
+                        "suggestion": null
+                    },
+                    {
+                        "id": 32,
+                        "name": "ab_bucket",
+                        "kind": "local_storage",
+                        "seenOn": "/checkout/cart",
+                        "initiator": null,
+                        "suggestion": {
+                            "category": "statistics",
+                            "purpose": "Keeps the visitor in the same test group between visits.",
+                            "provider": "Sample Tests",
+                            "keptFor": "Until cleared",
+                            "pattern": "ab_*"
+                        }
+                    }
+                ],
+                "waitingTotal": 57
+            },
+            "save": {
+                "body": {
+                    "declared": [
+                        {
+                            "id": 7,
+                            "category": "marketing"
+                        },
+                        {
+                            "id": 1,
+                            "category": "statistics"
+                        },
+                        {
+                            "id": 9,
+                            "category": "preferences"
+                        }
+                    ],
+                    "known": [
+                        "cookie:_track_ses",
+                        "cookie:_track_id",
+                        "cookie:_gone"
+                    ],
+                    "classify": [
+                        {
+                            "id": 32,
+                            "category": "statistics",
+                            "purpose": "Keeps the visitor in the same test group between visits.",
+                            "provider": "Sample Tests",
+                            "keptFor": "Until cleared"
+                        },
+                        {
+                            "id": 31,
+                            "category": "support",
+                            "purpose": "Keeps a support chat open while the visitor moves between pages.",
+                            "provider": "Sample Chat",
+                            "keptFor": "Session"
+                        },
+                        {
+                            "id": 40,
+                            "category": "statistics",
+                            "purpose": "Counts how often a banner was shown.",
+                            "provider": "",
+                            "keptFor": "1 day"
+                        }
+                    ]
+                },
+                "answer": {
+                    "declared": [
+                        {
+                            "id": 1,
+                            "name": "form_key",
+                            "kind": "cookie",
+                            "provider": "This shop",
+                            "purpose": "Protects forms against forged requests.",
+                            "keptFor": "1 day",
+                            "category": "necessary",
+                            "origin": "built_in",
+                            "locked": true,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 7,
+                            "name": "_track_id",
+                            "kind": "cookie",
+                            "provider": "Sample Analytics",
+                            "purpose": "Tells visitors apart to count visits.",
+                            "keptFor": "2 years",
+                            "category": "marketing",
+                            "origin": "known",
+                            "locked": false,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 9,
+                            "name": "loyalty_tier",
+                            "kind": "cookie",
+                            "provider": "",
+                            "purpose": "Remembers the loyalty level, so the right prices are shown.",
+                            "keptFor": "30 days",
+                            "category": "preferences",
+                            "origin": "hand",
+                            "locked": false,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 100,
+                            "name": "_track_ses",
+                            "kind": "cookie",
+                            "provider": "Sample Analytics",
+                            "purpose": "Keeps the state of a visit.",
+                            "keptFor": "1 day",
+                            "category": "statistics",
+                            "origin": "known",
+                            "locked": false,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 101,
+                            "name": "ab_*",
+                            "kind": "local_storage",
+                            "provider": "Sample Tests",
+                            "purpose": "Keeps the visitor in the same test group between visits.",
+                            "keptFor": "Until cleared",
+                            "category": "statistics",
+                            "origin": "observed",
+                            "locked": false,
+                            "followsLifetime": false
+                        }
+                    ],
+                    "known": [
+                        {
+                            "key": "cookie:_ads_click",
+                            "name": "_ads_click",
+                            "kind": "cookie",
+                            "provider": "Sample Ads",
+                            "purpose": "Links ad clicks to later purchases.",
+                            "keptFor": "3 months",
+                            "category": "marketing"
+                        }
+                    ],
+                    "waiting": [
+                        {
+                            "id": 31,
+                            "name": "chat_session",
+                            "kind": "cookie",
+                            "seenOn": null,
+                            "initiator": "widget.example.net",
+                            "suggestion": null
+                        }
+                    ],
+                    "waitingTotal": 56,
+                    "outcomes": {
+                        "declared": [
+                            {
+                                "id": 7,
+                                "outcome": "saved",
+                                "reason": null
+                            },
+                            {
+                                "id": 1,
+                                "outcome": "refused",
+                                "reason": "required_locked"
+                            },
+                            {
+                                "id": 9,
+                                "outcome": "already",
+                                "reason": null
+                            }
+                        ],
+                        "known": [
+                            {
+                                "key": "cookie:_track_ses",
+                                "outcome": "saved",
+                                "reason": null
+                            },
+                            {
+                                "key": "cookie:_track_id",
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "key": "cookie:_gone",
+                                "outcome": "refused",
+                                "reason": "unknown_entry"
+                            }
+                        ],
+                        "classify": [
+                            {
+                                "id": 32,
+                                "outcome": "saved",
+                                "reason": null
+                            },
+                            {
+                                "id": 31,
+                                "outcome": "refused",
+                                "reason": "category_unknown"
+                            },
+                            {
+                                "id": 40,
+                                "outcome": "already",
+                                "reason": null
+                            }
+                        ]
+                    }
+                }
+            },
+            "repeat": {
+                "body": {
+                    "declared": [
+                        {
+                            "id": 7,
+                            "category": "marketing"
+                        },
+                        {
+                            "id": 1,
+                            "category": "statistics"
+                        },
+                        {
+                            "id": 9,
+                            "category": "preferences"
+                        }
+                    ],
+                    "known": [
+                        "cookie:_track_ses",
+                        "cookie:_track_id",
+                        "cookie:_gone"
+                    ],
+                    "classify": [
+                        {
+                            "id": 32,
+                            "category": "statistics",
+                            "purpose": "Keeps the visitor in the same test group between visits.",
+                            "provider": "Sample Tests",
+                            "keptFor": "Until cleared"
+                        },
+                        {
+                            "id": 31,
+                            "category": "support",
+                            "purpose": "Keeps a support chat open while the visitor moves between pages.",
+                            "provider": "Sample Chat",
+                            "keptFor": "Session"
+                        },
+                        {
+                            "id": 40,
+                            "category": "statistics",
+                            "purpose": "Counts how often a banner was shown.",
+                            "provider": "",
+                            "keptFor": "1 day"
+                        }
+                    ]
+                },
+                "answer": {
+                    "declared": [
+                        {
+                            "id": 1,
+                            "name": "form_key",
+                            "kind": "cookie",
+                            "provider": "This shop",
+                            "purpose": "Protects forms against forged requests.",
+                            "keptFor": "1 day",
+                            "category": "necessary",
+                            "origin": "built_in",
+                            "locked": true,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 7,
+                            "name": "_track_id",
+                            "kind": "cookie",
+                            "provider": "Sample Analytics",
+                            "purpose": "Tells visitors apart to count visits.",
+                            "keptFor": "2 years",
+                            "category": "marketing",
+                            "origin": "known",
+                            "locked": false,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 9,
+                            "name": "loyalty_tier",
+                            "kind": "cookie",
+                            "provider": "",
+                            "purpose": "Remembers the loyalty level, so the right prices are shown.",
+                            "keptFor": "30 days",
+                            "category": "preferences",
+                            "origin": "hand",
+                            "locked": false,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 100,
+                            "name": "_track_ses",
+                            "kind": "cookie",
+                            "provider": "Sample Analytics",
+                            "purpose": "Keeps the state of a visit.",
+                            "keptFor": "1 day",
+                            "category": "statistics",
+                            "origin": "known",
+                            "locked": false,
+                            "followsLifetime": false
+                        },
+                        {
+                            "id": 101,
+                            "name": "ab_*",
+                            "kind": "local_storage",
+                            "provider": "Sample Tests",
+                            "purpose": "Keeps the visitor in the same test group between visits.",
+                            "keptFor": "Until cleared",
+                            "category": "statistics",
+                            "origin": "observed",
+                            "locked": false,
+                            "followsLifetime": false
+                        }
+                    ],
+                    "known": [
+                        {
+                            "key": "cookie:_ads_click",
+                            "name": "_ads_click",
+                            "kind": "cookie",
+                            "provider": "Sample Ads",
+                            "purpose": "Links ad clicks to later purchases.",
+                            "keptFor": "3 months",
+                            "category": "marketing"
+                        }
+                    ],
+                    "waiting": [
+                        {
+                            "id": 31,
+                            "name": "chat_session",
+                            "kind": "cookie",
+                            "seenOn": null,
+                            "initiator": "widget.example.net",
+                            "suggestion": null
+                        }
+                    ],
+                    "waitingTotal": 56,
+                    "outcomes": {
+                        "declared": [
+                            {
+                                "id": 7,
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "id": 1,
+                                "outcome": "refused",
+                                "reason": "required_locked"
+                            },
+                            {
+                                "id": 9,
+                                "outcome": "already",
+                                "reason": null
+                            }
+                        ],
+                        "known": [
+                            {
+                                "key": "cookie:_track_ses",
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "key": "cookie:_track_id",
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "key": "cookie:_gone",
+                                "outcome": "refused",
+                                "reason": "unknown_entry"
+                            }
+                        ],
+                        "classify": [
+                            {
+                                "id": 32,
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "id": 31,
+                                "outcome": "refused",
+                                "reason": "category_unknown"
+                            },
+                            {
+                                "id": 40,
+                                "outcome": "already",
+                                "reason": null
+                            }
+                        ]
+                    }
+                }
+            },
+            "invalid": {
+                "body": {
+                    "declared": [
+                        {
+                            "category": "marketing"
+                        }
+                    ]
+                },
+                "status": 400,
+                "answer": {
+                    "error": "body"
+                }
+            }
+        },
+        "blocking": {
+            "endpoints": {
+                "save": "hryvinskyi_cookieconsent/wizard_blocking/save"
+            },
+            "state": {
+                "own": [
+                    {
+                        "id": 3,
+                        "title": "Sample videos",
+                        "kind": "embed",
+                        "addresses": [
+                            "video.example.net/embed",
+                            "video-nocookie.example.net/embed"
+                        ],
+                        "category": "marketing",
+                        "active": true,
+                        "placeholder": true,
+                        "provider": "Sample Video",
+                        "origin": "hand",
+                        "createdAt": "2026-03-03T09:00:00Z"
+                    },
+                    {
+                        "id": 4,
+                        "title": "Chat widget",
+                        "kind": "script",
+                        "addresses": [
+                            "widget.example.net/loader.js"
+                        ],
+                        "category": "preferences",
+                        "active": false,
+                        "placeholder": true,
+                        "provider": "",
+                        "origin": "observed",
+                        "createdAt": "2026-10-15T10:40:00Z"
+                    }
+                ],
+                "suggested": [
+                    {
+                        "key": "provider:sample analytics",
+                        "title": "Sample Analytics",
+                        "kind": "script",
+                        "category": "statistics",
+                        "provider": "Sample Analytics",
+                        "reason": "known_tracker"
+                    }
+                ]
+            },
+            "save": {
+                "body": {
+                    "rules": [
+                        {
+                            "id": 3,
+                            "title": "Sample videos",
+                            "kind": "embed",
+                            "addresses": [
+                                "video.example.net/embed",
+                                "video-nocookie.example.net/embed"
+                            ],
+                            "category": "marketing",
+                            "active": false,
+                            "placeholder": true
+                        },
+                        {
+                            "id": 4,
+                            "title": "Chat widget",
+                            "kind": "script",
+                            "addresses": [
+                                "widget.example.net/loader.js"
+                            ],
+                            "category": "preferences",
+                            "active": false,
+                            "placeholder": true
+                        },
+                        {
+                            "key": "script:tags.example.com/analytics.js",
+                            "title": "Sample Analytics",
+                            "kind": "script",
+                            "addresses": [
+                                "tags.example.com/analytics.js"
+                            ],
+                            "category": "statistics",
+                            "active": true,
+                            "placeholder": false,
+                            "provider": "Sample Analytics"
+                        },
+                        {
+                            "key": "script:",
+                            "title": "Sample Ads",
+                            "kind": "script",
+                            "addresses": [],
+                            "category": "marketing",
+                            "active": true,
+                            "placeholder": false
+                        }
+                    ]
+                },
+                "answer": {
+                    "own": [
+                        {
+                            "id": 3,
+                            "title": "Sample videos",
+                            "kind": "embed",
+                            "addresses": [
+                                "video.example.net/embed",
+                                "video-nocookie.example.net/embed"
+                            ],
+                            "category": "marketing",
+                            "active": false,
+                            "placeholder": true,
+                            "provider": "Sample Video",
+                            "origin": "hand",
+                            "createdAt": "2026-03-03T09:00:00Z"
+                        },
+                        {
+                            "id": 4,
+                            "title": "Chat widget",
+                            "kind": "script",
+                            "addresses": [
+                                "widget.example.net/loader.js"
+                            ],
+                            "category": "preferences",
+                            "active": false,
+                            "placeholder": true,
+                            "provider": "",
+                            "origin": "observed",
+                            "createdAt": "2026-10-15T10:40:00Z"
+                        },
+                        {
+                            "id": 5,
+                            "title": "Sample Analytics",
+                            "kind": "script",
+                            "addresses": [
+                                "tags.example.com/analytics.js"
+                            ],
+                            "category": "statistics",
+                            "active": true,
+                            "placeholder": false,
+                            "provider": "Sample Analytics",
+                            "origin": "setup",
+                            "createdAt": "2026-11-15T12:00:00Z"
+                        }
+                    ],
+                    "suggested": [],
+                    "outcomes": {
+                        "rules": [
+                            {
+                                "id": 3,
+                                "key": null,
+                                "outcome": "saved",
+                                "reason": null
+                            },
+                            {
+                                "id": 4,
+                                "key": null,
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "id": 5,
+                                "key": "script:tags.example.com/analytics.js",
+                                "outcome": "saved",
+                                "reason": null
+                            },
+                            {
+                                "id": null,
+                                "key": "script:",
+                                "outcome": "refused",
+                                "reason": "patterns_empty"
+                            }
+                        ]
+                    }
+                }
+            },
+            "repeat": {
+                "body": {
+                    "rules": [
+                        {
+                            "id": 3,
+                            "title": "Sample videos",
+                            "kind": "embed",
+                            "addresses": [
+                                "video.example.net/embed",
+                                "video-nocookie.example.net/embed"
+                            ],
+                            "category": "marketing",
+                            "active": false,
+                            "placeholder": true
+                        },
+                        {
+                            "id": 4,
+                            "title": "Chat widget",
+                            "kind": "script",
+                            "addresses": [
+                                "widget.example.net/loader.js"
+                            ],
+                            "category": "preferences",
+                            "active": false,
+                            "placeholder": true
+                        },
+                        {
+                            "key": "script:tags.example.com/analytics.js",
+                            "title": "Sample Analytics",
+                            "kind": "script",
+                            "addresses": [
+                                "tags.example.com/analytics.js"
+                            ],
+                            "category": "statistics",
+                            "active": true,
+                            "placeholder": false,
+                            "provider": "Sample Analytics"
+                        },
+                        {
+                            "key": "script:",
+                            "title": "Sample Ads",
+                            "kind": "script",
+                            "addresses": [],
+                            "category": "marketing",
+                            "active": true,
+                            "placeholder": false
+                        }
+                    ]
+                },
+                "answer": {
+                    "own": [
+                        {
+                            "id": 3,
+                            "title": "Sample videos",
+                            "kind": "embed",
+                            "addresses": [
+                                "video.example.net/embed",
+                                "video-nocookie.example.net/embed"
+                            ],
+                            "category": "marketing",
+                            "active": false,
+                            "placeholder": true,
+                            "provider": "Sample Video",
+                            "origin": "hand",
+                            "createdAt": "2026-03-03T09:00:00Z"
+                        },
+                        {
+                            "id": 4,
+                            "title": "Chat widget",
+                            "kind": "script",
+                            "addresses": [
+                                "widget.example.net/loader.js"
+                            ],
+                            "category": "preferences",
+                            "active": false,
+                            "placeholder": true,
+                            "provider": "",
+                            "origin": "observed",
+                            "createdAt": "2026-10-15T10:40:00Z"
+                        },
+                        {
+                            "id": 5,
+                            "title": "Sample Analytics",
+                            "kind": "script",
+                            "addresses": [
+                                "tags.example.com/analytics.js"
+                            ],
+                            "category": "statistics",
+                            "active": true,
+                            "placeholder": false,
+                            "provider": "Sample Analytics",
+                            "origin": "setup",
+                            "createdAt": "2026-11-15T12:00:00Z"
+                        }
+                    ],
+                    "suggested": [],
+                    "outcomes": {
+                        "rules": [
+                            {
+                                "id": 3,
+                                "key": null,
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "id": 4,
+                                "key": null,
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "id": 5,
+                                "key": "script:tags.example.com/analytics.js",
+                                "outcome": "already",
+                                "reason": null
+                            },
+                            {
+                                "id": null,
+                                "key": "script:",
+                                "outcome": "refused",
+                                "reason": "patterns_empty"
+                            }
+                        ]
+                    }
+                }
+            },
+            "invalid": {
+                "body": {
+                    "rules": [
+                        {
+                            "title": "Sample Ads",
+                            "kind": "script",
+                            "addresses": [
+                                "tags.example.com/ads.js"
+                            ],
+                            "category": "marketing",
+                            "active": true,
+                            "placeholder": false
+                        }
+                    ]
+                },
+                "status": 400,
+                "answer": {
+                    "error": "body"
+                }
+            }
+        }
+    },
+    "translate": {
+        "answered": {
+            "body": {
+                "text": "We use cookies",
+                "kind": "banner_title",
+                "from": 0,
+                "to": 2
+            },
+            "answer": {
+                "outcome": "answered",
+                "text": "Wir verwenden Cookies"
+            }
+        },
+        "paused": {
+            "body": {
+                "text": "Accept all",
+                "kind": "button_label",
+                "from": 0,
+                "to": 2
+            },
+            "answer": {
+                "outcome": "paused",
+                "reason": "Today’s limit is reached."
+            }
+        },
+        "notConfigured": {
+            "body": {
+                "text": "Reject all",
+                "kind": "button_label",
+                "from": 0,
+                "to": 2
+            },
+            "answer": {
+                "outcome": "not_configured"
+            }
+        },
+        "unknownKind": {
+            "body": {
+                "text": "Reject all",
+                "kind": "headline",
+                "from": 0,
+                "to": 2
+            },
+            "status": 400,
+            "answer": {
+                "error": "unknown_kind"
+            }
+        },
+        "unknownStore": {
+            "body": {
+                "text": "Reject all",
+                "kind": "button_label",
+                "from": 0,
+                "to": 7
+            },
+            "status": 400,
+            "answer": {
+                "error": "unknown_store"
+            }
+        }
+    },
+    "phrases": {
+        "cookie_consent.banner_badge.on": "Banner on",
+        "cookie_consent.banner_badge.off": "Banner off",
+        "cookie_consent.locked.notice": "Categories, trackers and blocking rules are the same for every website. Category names are translated per store view in the Texts step.",
+        "cookie_consent.locked.to_default": "Switch to Default",
+        "cookie_consent.scope.title": "Scope",
+        "cookie_consent.scope.heading": "Where does this apply?",
+        "cookie_consent.scope.intro": "Pick the level to configure. Websites and store views inherit from Default until they are given values of their own.",
+        "cookie_consent.scope.label": "Scope to configure",
+        "cookie_consent.scope.single": "Your shop has one website, so Default is selected.",
+        "cookie_consent.scope.continue": "Continue",
+        "cookie_consent.scope.default.name": "Default",
+        "cookie_consent.scope.default.sub": "All websites · %1, %2",
+        "cookie_consent.scope.websites.one": "%1 website",
+        "cookie_consent.scope.websites.other": "%1 websites",
+        "cookie_consent.scope.store_views.one": "%1 store view",
+        "cookie_consent.scope.store_views.other": "%1 store views",
+        "cookie_consent.scope.website.sub": "%1 · %2",
+        "cookie_consent.scope.badge.rules": "Rules",
+        "cookie_consent.scope.badge.banner": "Banner",
+        "cookie_consent.scope.badge.texts": "Texts",
+        "cookie_consent.scope.inherits_everything": "Inherits everything from Default",
+        "cookie_consent.scope.inherits_from": "Inherits from %1",
+        "cookie_consent.months.one": "%1 month",
+        "cookie_consent.months.other": "%1 months",
+        "cookie_consent.rules.title": "Rules",
+        "cookie_consent.rules.heading": "How consent works",
+        "cookie_consent.rules.intro": "What happens around a choice: how long it lasts, what a privacy signal does and what you keep as proof.",
+        "cookie_consent.rules.card.title": "Rules",
+        "cookie_consent.rules.card.subtitle": "Applied to every choice made at this scope.",
+        "cookie_consent.rules.model.label": "How visitors are asked",
+        "cookie_consent.rules.model.opt_in.label": "Ask first",
+        "cookie_consent.rules.model.opt_in.description": "Nothing optional runs until the visitor allows it.",
+        "cookie_consent.rules.model.opt_in.status": "Visitors are asked before anything optional runs.",
+        "cookie_consent.rules.model.opt_out.label": "Allow until refused",
+        "cookie_consent.rules.model.opt_out.description": "Optional trackers run until the visitor refuses them.",
+        "cookie_consent.rules.model.opt_out.status": "Optional trackers run before a choice, and stop once the visitor refuses them.",
+        "cookie_consent.rules.model.notice.label": "Notice only",
+        "cookie_consent.rules.model.notice.description": "The banner informs, and every category is allowed.",
+        "cookie_consent.rules.model.notice.status": "Every category is allowed; the banner only informs.",
+        "cookie_consent.rules.signal.label": "Respect the browser’s privacy signal",
+        "cookie_consent.rules.signal.help": "When a browser sends Global Privacy Control, the shop applies “Reject all” without asking and shows a short notice instead of the banner.",
+        "cookie_consent.rules.signal.yes": "Yes",
+        "cookie_consent.rules.signal.no": "No",
+        "cookie_consent.rules.lifetime.label": "A choice lasts",
+        "cookie_consent.rules.lifetime.help": "After that the banner asks again.",
+        "cookie_consent.rules.withdraw.label": "When a visitor withdraws consent",
+        "cookie_consent.rules.withdraw.next.label": "Stop from the next page",
+        "cookie_consent.rules.withdraw.next.description": "Cookies of the withdrawn categories are removed at once. Scripts that are already running stop when the visitor opens another page.",
+        "cookie_consent.rules.withdraw.reload.label": "Reload the page at once",
+        "cookie_consent.rules.withdraw.reload.description": "The page reloads, so nothing that was allowed keeps running. A form the visitor was filling in is lost.",
+        "cookie_consent.rules.retention.label": "Keep consent records for",
+        "cookie_consent.rules.retention.help": "Each choice is stored with its consent ID, date, revision and store view, so you can show what a visitor agreed to.",
+        "cookie_consent.rules.retention.default_only": "Records are kept alike for every website: change this at Default.",
+        "cookie_consent.rules.revision.current": "Revision %1, since %2. Raise it after you add a tracker or change a purpose, and every visitor is asked again.",
+        "cookie_consent.rules.revision.current_undated": "Revision %1. Raise it after you add a tracker or change a purpose, and every visitor is asked again.",
+        "cookie_consent.rules.revision.raise": "Ask everyone again",
+        "cookie_consent.rules.revision.pending": "Revision %1 after saving. Every visitor sees the banner again on their next visit.",
+        "cookie_consent.rules.revision.undo": "Undo",
+        "cookie_consent.rules.revision.default_only": "The revision is the same for every website: change it at Default.",
+        "cookie_consent.rules.built_in.title": "Built in",
+        "cookie_consent.rules.built_in.before_choice": "Before a choice, only necessary cookies are in use.",
+        "cookie_consent.rules.built_in.same_look": "“Accept all” and “Reject all” look the same.",
+        "cookie_consent.rules.built_in.nothing_preset": "No optional category is switched on in advance.",
+        "cookie_consent.rules.built_in.refuse_anytime": "A visitor can refuse at any time.",
+        "cookie_consent.rules.built_in.runs_before_choice": "Optional trackers run before a choice.",
+        "cookie_consent.rules.built_in.cannot_refuse": "Visitors cannot refuse a category.",
+        "cookie_consent.rules.built_in.note": "These hold whatever else you change. No setting switches them off.",
+        "cookie_consent.rules.summary.respected": "Signal respected, %1",
+        "cookie_consent.rules.summary.ignored": "Signal ignored, %1",
+        "cookie_consent.texts.title": "Texts",
+        "cookie_consent.texts.heading": "What the banner says",
+        "cookie_consent.texts.intro": "One set of texts per language. A store view uses the Default texts until it gets its own.",
+        "cookie_consent.texts.card.title": "Banner texts",
+        "cookie_consent.texts.card.default": "%1 · used by every store view without its own texts",
+        "cookie_consent.texts.card.website": "%1 · every store view of this website",
+        "cookie_consent.texts.card.store": "%1 · %2",
+        "cookie_consent.texts.field.title": "Title",
+        "cookie_consent.texts.field.message": "Message",
+        "cookie_consent.texts.field.buttons": "Buttons",
+        "cookie_consent.texts.field.accept": "“Accept all” button",
+        "cookie_consent.texts.field.reject": "“Reject all” button",
+        "cookie_consent.texts.field.choose": "“Let me choose” button",
+        "cookie_consent.texts.field.buttons_help": "“Accept all” and “Reject all” always look the same on the storefront.",
+        "cookie_consent.texts.field.link": "Privacy policy link",
+        "cookie_consent.texts.field.link_page": "Page the link opens",
+        "cookie_consent.texts.field.link_help": "The link text, and the CMS page it opens.",
+        "cookie_consent.texts.count": "%1 of %2 characters",
+        "cookie_consent.texts.too_long": "At most %1 characters.",
+        "cookie_consent.texts.categories.title": "Category names and descriptions",
+        "cookie_consent.texts.categories.count.one": "%1 text",
+        "cookie_consent.texts.categories.count.other": "%1 texts",
+        "cookie_consent.texts.categories.name": "Name of %1",
+        "cookie_consent.texts.categories.description": "Description of %1",
+        "cookie_consent.texts.categories.per_store_view": "Category names are translated per store view.",
+        "cookie_consent.texts.preview.title": "Preview at real size",
+        "cookie_consent.texts.preview.note": "The corner box is the narrowest layout. A text that fits here fits the bar and the dialog.",
+        "cookie_consent.texts.languages.title": "Languages",
+        "cookie_consent.texts.languages.own": "Own texts",
+        "cookie_consent.texts.languages.same": "Uses the default",
+        "cookie_consent.texts.languages.phrases": "Uses the built-in wording",
+        "cookie_consent.texts.languages.foreign": "Shows %1 texts",
+        "cookie_consent.texts.languages.kept": "%1 kept",
+        "cookie_consent.texts.languages.translate": "Translate",
+        "cookie_consent.texts.languages.keep": "Keep %1",
+        "cookie_consent.texts.help.stop": "Stop",
+        "cookie_consent.texts.help.not_translated": "Not every text was translated: %1",
+        "cookie_consent.texts.summary.one": "%1 language",
+        "cookie_consent.texts.summary.other": "%1 languages",
+        "cookie_consent.category.untitled": "Untitled",
+        "cookie_consent.category.description_count": "%1 of %2 characters",
+        "cookie_consent.category.description_hint": "Long descriptions wrap in the corner box.",
+        "cookie_consent.review.revision": "Revision",
+        "cookie_consent.review.revision.raised": "%1 · every visitor is asked again",
+        "cookie_consent.review.categories": "Categories",
+        "cookie_consent.review.categories.offered": "%1 offered",
+        "cookie_consent.review.categories.not_offered": "%1 not offered",
+        "cookie_consent.review.categories.asked_again": "every visitor is asked again",
+        "cookie_consent.review.category_texts": "Category texts",
+        "cookie_consent.review.category_texts.changed.one": "%1 text changed",
+        "cookie_consent.review.category_texts.changed.other": "%1 texts changed",
+        "cookie_consent.refusal.code_invalid": "The code may hold only lower-case letters, digits and underscores, and starts with a letter.",
+        "cookie_consent.refusal.code_taken": "Another category already has this code.",
+        "cookie_consent.refusal.name_invalid": "The name is too long, or holds a character that cannot be stored.",
+        "cookie_consent.refusal.description_invalid": "The description is too long, or holds a character that cannot be stored.",
+        "cookie_consent.refusal.name_required": "A category needs a name.",
+        "cookie_consent.refusal.description_required": "A category needs a description.",
+        "cookie_consent.refusal.essential_inactive": "The necessary category is always offered.",
+        "cookie_consent.refusal.text_store": "A text names a store view that no longer exists.",
+        "cookie_consent.refusal.sort_order": "The category’s position is out of range.",
+        "cookie_consent.refusal.too_many_active": "At most %1 categories can be offered.",
+        "cookie_consent.refusal.unknown_category": "The category no longer exists. Reload the page.",
+        "cookie_consent.refusal.unknown_revision": "The revision changed while you worked. Reload the page.",
+        "cookie_consent.refusal.other": "The category could not be saved.",
+        "cookie_consent.categories.title": "Categories",
+        "cookie_consent.categories.intro": "The groups a visitor switches on or off. Every tracker belongs to one of them.",
+        "cookie_consent.categories.card.title": "Categories",
+        "cookie_consent.categories.card.subtitle": "Visitors switch each one on or off, except the one that is always on.",
+        "cookie_consent.categories.add": "Add category",
+        "cookie_consent.categories.always_on": "Always on",
+        "cookie_consent.categories.offer": "Offer %1",
+        "cookie_consent.categories.edit": "Edit",
+        "cookie_consent.categories.close": "Close",
+        "cookie_consent.categories.done": "Done",
+        "cookie_consent.categories.remove": "Remove category",
+        "cookie_consent.categories.move_up": "Move %1 up",
+        "cookie_consent.categories.move_down": "Move %1 down",
+        "cookie_consent.categories.field.name": "Name",
+        "cookie_consent.categories.field.description": "Description",
+        "cookie_consent.categories.code": "Code: %1",
+        "cookie_consent.categories.name_missing": "Enter a name. Visitors see it in the cookie settings.",
+        "cookie_consent.categories.trackers.one": "%1 tracker",
+        "cookie_consent.categories.trackers.other": "%1 trackers",
+        "cookie_consent.categories.off_note.one": "Not offered. Its %1 tracker and every script that waits for it stay blocked for all visitors.",
+        "cookie_consent.categories.off_note.other": "Not offered. Its %1 trackers and every script that waits for it stay blocked for all visitors.",
+        "cookie_consent.categories.off_note.none": "Not offered. Every script that waits for it stays blocked for all visitors.",
+        "cookie_consent.categories.asked_again": "The offered categories changed: saving raises the revision, and every visitor is asked again.",
+        "cookie_consent.categories.preview.title": "In the cookie settings",
+        "cookie_consent.categories.preview.heading": "Cookie settings",
+        "cookie_consent.categories.preview.note": "Every switch starts off. On the storefront the dialog takes your theme’s own font.",
+        "cookie_consent.categories.summary": "%1 offered",
+        "cookie_consent.trackers.title": "Trackers",
+        "cookie_consent.trackers.intro": "Every cookie and storage entry with its purpose. Visitors read this list in the cookie settings and in the declaration.",
+        "cookie_consent.trackers.card.title": "Trackers",
+        "cookie_consent.trackers.card.subtitle": "%1 · %2 · %3",
+        "cookie_consent.trackers.count.declared.one": "%1 declared",
+        "cookie_consent.trackers.count.declared.other": "%1 declared",
+        "cookie_consent.trackers.count.known.one": "%1 known",
+        "cookie_consent.trackers.count.known.other": "%1 known",
+        "cookie_consent.trackers.count.waiting.one": "%1 waiting in Observed",
+        "cookie_consent.trackers.count.waiting.other": "%1 waiting in Observed",
+        "cookie_consent.trackers.strip.need.one": "%1 tracker needs a category before it appears in the declaration.",
+        "cookie_consent.trackers.strip.need.other": "%1 trackers need a category before they appear in the declaration.",
+        "cookie_consent.trackers.strip.all_set.one": "The tracker has a category.",
+        "cookie_consent.trackers.strip.all_set.other": "All %1 trackers have a category.",
+        "cookie_consent.trackers.strip.known.one": "%1 known tracker is not declared yet.",
+        "cookie_consent.trackers.strip.known.other": "%1 known trackers are not declared yet.",
+        "cookie_consent.trackers.show_them": "Show them",
+        "cookie_consent.trackers.add_all": "Add all",
+        "cookie_consent.trackers.filter": "Filter by category",
+        "cookie_consent.trackers.filter.all": "All",
+        "cookie_consent.trackers.filter.needs": "Needs a category",
+        "cookie_consent.trackers.table": "Trackers",
+        "cookie_consent.trackers.column.name": "Name",
+        "cookie_consent.trackers.column.provider": "Provider",
+        "cookie_consent.trackers.column.purpose": "Purpose",
+        "cookie_consent.trackers.column.kept_for": "Kept for",
+        "cookie_consent.trackers.column.kind": "Kind",
+        "cookie_consent.trackers.column.category": "Category",
+        "cookie_consent.trackers.source.built_in": "Built in",
+        "cookie_consent.trackers.source.declared": "Declared",
+        "cookie_consent.trackers.source.known": "Known · not declared",
+        "cookie_consent.trackers.source.known_added": "Known · added when you save",
+        "cookie_consent.trackers.source.seen_on": "Seen on %1",
+        "cookie_consent.trackers.source.seen_everywhere": "Seen on every page",
+        "cookie_consent.trackers.kind.cookie": "Cookie",
+        "cookie_consent.trackers.kind.local_storage": "Local storage",
+        "cookie_consent.trackers.kind.session_storage": "Session storage",
+        "cookie_consent.trackers.kind.indexed_db": "IndexedDB",
+        "cookie_consent.trackers.kind.pixel": "Pixel",
+        "cookie_consent.trackers.purpose_of": "Purpose of %1",
+        "cookie_consent.trackers.purpose_placeholder": "What is it for?",
+        "cookie_consent.trackers.category_of": "Category of %1",
+        "cookie_consent.trackers.choose": "Choose…",
+        "cookie_consent.trackers.suggested": "Suggested",
+        "cookie_consent.trackers.use_suggestion": "Use the suggestion",
+        "cookie_consent.trackers.add": "Add",
+        "cookie_consent.trackers.added": "Added",
+        "cookie_consent.trackers.empty": "No trackers in this category.",
+        "cookie_consent.trackers.more_waiting.one": "%1 more name waits in Observed.",
+        "cookie_consent.trackers.more_waiting.other": "%1 more names wait in Observed.",
+        "cookie_consent.trackers.issue.category": "Choose a category for %1.",
+        "cookie_consent.trackers.issue.purpose": "Write what %1 is for.",
+        "cookie_consent.trackers.refused": "%1 was not saved. %2",
+        "cookie_consent.trackers.refusal.unknown_tracker": "The tracker no longer exists. Reload the page.",
+        "cookie_consent.trackers.refusal.unknown_entry": "The built-in list no longer has this tracker.",
+        "cookie_consent.trackers.refusal.required_locked": "A tracker the shop needs stays in its category.",
+        "cookie_consent.trackers.refusal.pattern_taken": "Another tracker already has this name.",
+        "cookie_consent.trackers.refusal.purpose_invalid": "The purpose is too long, or holds a character that cannot be stored.",
+        "cookie_consent.trackers.refusal.retention_invalid": "How long it is kept is too long, or holds a character that cannot be stored.",
+        "cookie_consent.trackers.refusal.provider_invalid": "The provider is too long, or holds a character that cannot be stored.",
+        "cookie_consent.trackers.refusal.other": "The change could not be saved.",
+        "cookie_consent.trackers.summary.need.one": "%1 needs a category",
+        "cookie_consent.trackers.summary.need.other": "%1 need a category",
+        "cookie_consent.trackers.summary.trackers.one": "%1 tracker",
+        "cookie_consent.trackers.summary.trackers.other": "%1 trackers",
+        "cookie_consent.blocking.title": "Blocking",
+        "cookie_consent.blocking.intro": "Scripts and embeds that set optional trackers are held back until their category is allowed.",
+        "cookie_consent.blocking.card.title": "Blocking rules",
+        "cookie_consent.blocking.card.subtitle": "A rule holds a script or an embed back until its category is allowed.",
+        "cookie_consent.blocking.add_rule": "Add a rule",
+        "cookie_consent.blocking.new_rule": "New rule",
+        "cookie_consent.blocking.field.name": "Name",
+        "cookie_consent.blocking.field.kind": "Kind",
+        "cookie_consent.blocking.field.address": "Address contains",
+        "cookie_consent.blocking.field.address_help": "Every script or iframe whose address contains this text is held back.",
+        "cookie_consent.blocking.field.waits_for": "Waits for",
+        "cookie_consent.blocking.add": "Add rule",
+        "cookie_consent.blocking.cancel": "Cancel",
+        "cookie_consent.blocking.address_missing": "Enter part of the address the script or embed is loaded from.",
+        "cookie_consent.blocking.address_taken": "Another rule already holds this address back.",
+        "cookie_consent.blocking.kind.script": "Script",
+        "cookie_consent.blocking.kind.embed": "Embed",
+        "cookie_consent.blocking.kind.inline": "Inline script",
+        "cookie_consent.blocking.placeholder": "Placeholder",
+        "cookie_consent.blocking.new": "New",
+        "cookie_consent.blocking.remove": "Remove",
+        "cookie_consent.blocking.origin.hand": "added by hand",
+        "cookie_consent.blocking.origin.observed": "added from Observed",
+        "cookie_consent.blocking.origin.setup": "added in the setup",
+        "cookie_consent.blocking.origin.new": "added when you save",
+        "cookie_consent.blocking.origin.suggested": "suggested from your trackers, added when you save",
+        "cookie_consent.blocking.suggested": "Suggested",
+        "cookie_consent.blocking.suggested.known_tracker": "Suggested from your trackers, waits for %1. Fill in the address.",
+        "cookie_consent.blocking.waits_for": "%1 waits for",
+        "cookie_consent.blocking.switched_off": "Switched off in Advanced settings",
+        "cookie_consent.blocking.empty.title": "No rules yet",
+        "cookie_consent.blocking.empty.text": "Declare trackers in step 4 to get suggestions, or add a rule by hand. Without rules nothing is held back.",
+        "cookie_consent.blocking.empty.to_trackers": "Go to Trackers",
+        "cookie_consent.blocking.placeholder_panel.title": "Instead of a held-back embed",
+        "cookie_consent.blocking.placeholder_panel.sample_title": "Embedded video",
+        "cookie_consent.blocking.placeholder_panel.sample_text": "To watch it, allow marketing cookies. The video’s provider may then set cookies and receive data about your visit.",
+        "cookie_consent.blocking.placeholder_panel.allow": "Allow marketing cookies",
+        "cookie_consent.blocking.placeholder_panel.settings": "Cookie settings",
+        "cookie_consent.blocking.placeholder_panel.note": "The placeholder takes the exact box of the embed, so nothing moves when it loads.",
+        "cookie_consent.blocking.how.title": "How it works",
+        "cookie_consent.blocking.how.held_back": "A held-back script is written into the page inert and starts as soon as its category is allowed.",
+        "cookie_consent.blocking.how.without_rule": "Anything without a rule runs as before. The Check step finds those.",
+        "cookie_consent.blocking.summary.none": "No rules",
+        "cookie_consent.blocking.summary.on": "%1 on",
+        "cookie_consent.blocking.refused": "%1 was not saved. %2",
+        "cookie_consent.blocking.refusal.unknown_rule": "The rule no longer exists. Reload the page.",
+        "cookie_consent.blocking.refusal.pattern_invalid": "The address holds a character a rule cannot match.",
+        "cookie_consent.blocking.refusal.pattern_taken": "Another rule already holds this address back.",
+        "cookie_consent.blocking.refusal.pattern_duplicate": "The rule names the same address twice.",
+        "cookie_consent.blocking.refusal.label_invalid": "The name is too long, or holds a character that cannot be stored.",
+        "cookie_consent.blocking.refusal.other": "The rule could not be saved.",
+        "cookie_consent.refusal.category_missing": "The category does not exist. Save the categories first.",
+        "cookie_consent.review.trackers": "Trackers",
+        "cookie_consent.review.trackers.declared": "%1 declared",
+        "cookie_consent.review.trackers.moved.one": "%1 moved to another category",
+        "cookie_consent.review.trackers.moved.other": "%1 moved to other categories",
+        "cookie_consent.review.trackers.without_category": "%1 without a category",
+        "cookie_consent.review.blocking": "Blocking rules",
+        "cookie_consent.review.blocking.none": "None",
+        "cookie_consent.review.blocking.on": "%1 on",
+        "cookie_consent.review.blocking.off": "%1 off",
+        "cookie_consent.banner.title": "Banner",
+        "cookie_consent.banner.intro": "Three looks. Ink, the default, is black on white: it sits on any theme and has no colour to keep in sync.",
+        "cookie_consent.banner.summary": "%1, %2",
+        "cookie_consent.banner.summary.bar": "bar",
+        "cookie_consent.banner.summary.box": "corner box",
+        "cookie_consent.banner.summary.dialog": "centred dialog",
+        "cookie_consent.banner.preview.title": "Preview",
+        "cookie_consent.banner.preview.view": "View",
+        "cookie_consent.banner.preview.view.banner": "First visit",
+        "cookie_consent.banner.preview.view.after": "After a choice",
+        "cookie_consent.banner.preview.device": "Device",
+        "cookie_consent.banner.preview.device.desktop": "Desktop",
+        "cookie_consent.banner.preview.device.phone": "Phone",
+        "cookie_consent.banner.preview.page": "Page",
+        "cookie_consent.banner.preview.page.light": "Light page",
+        "cookie_consent.banner.preview.page.dark": "Dark page",
+        "cookie_consent.banner.preview.backdrop": "Backdrop",
+        "cookie_consent.banner.preview.backdrop.skeleton": "Skeleton",
+        "cookie_consent.banner.preview.backdrop.shop": "Sample shop",
+        "cookie_consent.banner.preview.font_note": "On the storefront the banner takes your theme’s own font.",
+        "cookie_consent.banner.preview.theme_note": "Changes a theme makes to the banner’s templates are not shown here.",
+        "cookie_consent.banner.preview.failure": "The preview could not be drawn. The settings work as usual.",
+        "cookie_consent.banner.card.title": "Banner",
+        "cookie_consent.banner.card.subtitle": "Where it sits and how it looks.",
+        "cookie_consent.banner.look.label": "Look",
+        "cookie_consent.banner.look.default": "Default",
+        "cookie_consent.banner.look.ink": "Black on white with hairlines. No colour of its own.",
+        "cookie_consent.banner.look.contrast": "Always the opposite of the page: dark on a light shop, light on a dark one.",
+        "cookie_consent.banner.look.paper": "Soft and warm, tinted with your accent colour.",
+        "cookie_consent.banner.layout.label": "Layout",
+        "cookie_consent.banner.layout.bar": "Runs along an edge. The page stays usable.",
+        "cookie_consent.banner.layout.box": "Floats in a corner. The page stays usable.",
+        "cookie_consent.banner.layout.dialog": "Dims the page until the visitor chooses.",
+        "cookie_consent.banner.layout.dialog_warning": "The page cannot be used until the visitor chooses.",
+        "cookie_consent.banner.position.label": "Bar position",
+        "cookie_consent.banner.corner.label": "Corner",
+        "cookie_consent.banner.corner.help": "For the corner box and the floating “Cookie settings” button. End is the right-hand side in left-to-right languages.",
+        "cookie_consent.banner.scheme.label": "Colour scheme",
+        "cookie_consent.banner.scheme.shops": "With Contrast this is your shop’s scheme; the banner takes the opposite.",
+        "cookie_consent.banner.corners.label": "Corners",
+        "cookie_consent.banner.trigger.label": "“Cookie settings” after a choice",
+        "cookie_consent.banner.trigger.float": "Stays in the corner on every page.",
+        "cookie_consent.banner.trigger.footer": "Place the “Cookie settings” block in your footer.",
+        "cookie_consent.banner.trigger.help": "A visitor can always change the choice, so one of the two is on.",
+        "cookie_consent.banner.buttons.label": "Buttons",
+        "cookie_consent.banner.buttons.ink": "Black on a light banner, white on a dark one.",
+        "cookie_consent.banner.buttons.own": "The text on it turns black or white, whichever reads better.",
+        "cookie_consent.banner.buttons.recommended": "Recommended",
+        "cookie_consent.banner.buttons.colour": "Button colour",
+        "cookie_consent.banner.buttons.locked": "Set by the look",
+        "cookie_consent.banner.buttons.locked_help": "White on a dark banner, black on a light one. Contrast has no colour to choose.",
+        "cookie_consent.banner.accent.label": "Accent colour",
+        "cookie_consent.banner.accent.help": "Your shop’s main colour. The buttons and the cookie mark take a soft tint of it.",
+        "cookie_consent.check.title": "Check",
+        "cookie_consent.check.intro": "A test visit that shows whether anything optional is set before a choice.",
+        "cookie_consent.check.summary.not_run": "Not run",
+        "cookie_consent.check.summary.passed": "%1 of %2 passed",
+        "cookie_consent.check.card.title": "Storefront check",
+        "cookie_consent.check.card.store": "Checks the store view %1.",
+        "cookie_consent.check.card.no_store": "There is no store view to check at this scope.",
+        "cookie_consent.check.card.not_run": "Not run yet",
+        "cookie_consent.check.card.starting": "Opening the test window…",
+        "cookie_consent.check.card.running": "Running · step %1 of %2",
+        "cookie_consent.check.card.finished": "Finished %1 · %2 passed",
+        "cookie_consent.check.card.finished_failed": "Finished %1 · %2 passed, %3 failed",
+        "cookie_consent.check.card.stopped": "Stopped · %1 passed",
+        "cookie_consent.check.card.timed_out": "Stopped answering · %1 passed",
+        "cookie_consent.check.run": "Run the check",
+        "cookie_consent.check.run_again": "Run again",
+        "cookie_consent.check.running": "Running…",
+        "cookie_consent.check.stop": "Stop",
+        "cookie_consent.check.row.banner": "The banner appears on a first visit",
+        "cookie_consent.check.row.before": "Before a choice, only necessary cookies are set",
+        "cookie_consent.check.row.reject": "After “Reject all”, nothing optional is set",
+        "cookie_consent.check.row.accept": "After “Accept all”, held-back scripts start",
+        "cookie_consent.check.row.record": "The choice is recorded",
+        "cookie_consent.check.row.gpc": "The privacy signal is respected",
+        "cookie_consent.check.word.passed": "Passed",
+        "cookie_consent.check.word.failed": "Failed",
+        "cookie_consent.check.word.skipped": "Not checked",
+        "cookie_consent.check.word.checking": "Checking…",
+        "cookie_consent.check.word.not_run": "Not run",
+        "cookie_consent.check.banner.passed": "Shown on %1.",
+        "cookie_consent.check.banner.failed": "Not shown on %1.",
+        "cookie_consent.check.before.passed": "Only the necessary cookies were set.",
+        "cookie_consent.check.before.failed.one": "%2 was set before a choice on %3.",
+        "cookie_consent.check.before.failed.other": "%2 were set before a choice on %3.",
+        "cookie_consent.check.before.hosts": "Nothing holds back %1.",
+        "cookie_consent.check.before.model_grants": "The consent model allows every category before a choice, so nothing is held back.",
+        "cookie_consent.check.undeclared.one": "%2 is not declared.",
+        "cookie_consent.check.undeclared.other": "%2 are not declared.",
+        "cookie_consent.check.reject.passed.one": "Checked on %1 page.",
+        "cookie_consent.check.reject.passed.other": "Checked on %1 pages.",
+        "cookie_consent.check.reject.failed.one": "%2 is still set after “Reject all” on %3.",
+        "cookie_consent.check.reject.failed.other": "%2 are still set after “Reject all” on %3.",
+        "cookie_consent.check.reject.model_notice": "The banner only informs, so there is nothing to reject.",
+        "cookie_consent.check.accept.started": "%1 and %2 started.",
+        "cookie_consent.check.accept.scripts.one": "%1 script",
+        "cookie_consent.check.accept.scripts.other": "%1 scripts",
+        "cookie_consent.check.accept.embeds.one": "%1 embed",
+        "cookie_consent.check.accept.embeds.other": "%1 embeds",
+        "cookie_consent.check.accept.nothing_held": "Nothing is held back, so nothing had to start.",
+        "cookie_consent.check.accept.failed": "Scripts or embeds of %1 stayed held back after “Accept all”.",
+        "cookie_consent.check.record.passed": "A record was written with its consent ID, revision %1 and store view %2. It is marked as a test: statistics skip it and Records shows it only when asked.",
+        "cookie_consent.check.record.missing": "No record was stored under the consent ID %1.",
+        "cookie_consent.check.record.not_test": "The record is not marked as a test, so statistics would count it.",
+        "cookie_consent.check.record.revision": "The record holds revision %1, not the current %2.",
+        "cookie_consent.check.record.store": "The record belongs to the store view %1, not to the one checked.",
+        "cookie_consent.check.record.policy": "The current revision could not be read.",
+        "cookie_consent.check.record.failed": "The record is not as expected.",
+        "cookie_consent.check.gpc.passed": "With Global Privacy Control on, the notice replaced the banner.",
+        "cookie_consent.check.gpc.signal_off": "The privacy signal is switched off in step %1.",
+        "cookie_consent.check.gpc.method": "The page did not decide by the privacy signal.",
+        "cookie_consent.check.gpc.banner": "The banner still showed.",
+        "cookie_consent.check.gpc.notice": "The notice did not show.",
+        "cookie_consent.check.skipped": "This check does not apply to the shop.",
+        "cookie_consent.check.failed": "This check failed.",
+        "cookie_consent.check.fix.blocking": "Open blocking rules",
+        "cookie_consent.check.strip.passed": "The storefront behaves as configured.",
+        "cookie_consent.check.strip.leak": "Optional cookies are set without consent. Fix the failed checks before you switch the banner on.",
+        "cookie_consent.check.strip.failed": "Some checks failed. Fix them before you switch the banner on.",
+        "cookie_consent.check.strip.stale": "Settings changed since this check. Run it again to be sure.",
+        "cookie_consent.check.strip.timed_out": "The test window stopped reporting before the check finished. Keep the window open until the check ends, then run it again.",
+        "cookie_consent.check.strip.not_reached": "The test window never reported back. Make sure the storefront opens in it and nothing blocks its scripts, then run the check again.",
+        "cookie_consent.check.strip.stopped": "The check was stopped before it finished. Run it again to see every result.",
+        "cookie_consent.check.strip.error": "The test window ran into a problem and the check ended early. Run it again.",
+        "cookie_consent.check.strip.other_store": "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.",
+        "cookie_consent.check.blocked": "Your browser blocked the test window. Allow pop-ups for this page and run the check again.",
+        "cookie_consent.check.test_mode_off": "Test mode is off, so the check cannot run. Switch it on in Advanced settings (General › Test Mode), then run the check.",
+        "cookie_consent.check.open_advanced": "Open Advanced settings",
+        "cookie_consent.check.unknown_store": "This store view no longer exists. Reload the page.",
+        "cookie_consent.check.not_allowed": "Your role may not run the storefront check.",
+        "cookie_consent.check.expired": "Your session has ended. Sign in again, then run the check.",
+        "cookie_consent.check.unreachable": "The check could not be started. Try again.",
+        "cookie_consent.check.unsaved.one": "%1 unsaved change is not part of the check: the check visits the storefront as it is stored.",
+        "cookie_consent.check.unsaved.other": "%1 unsaved changes are not part of the check: the check visits the storefront as it is stored.",
+        "cookie_consent.check.unsaved.save": "Save them now",
+        "cookie_consent.check.unsaved.saving": "Saving…",
+        "cookie_consent.check.unsaved.switch_on_first": "Go to Review and save with ‘Keep the banner off’ first.",
+        "cookie_consent.check.unsaved.blocked": "Some steps need a look before the changes can be saved.",
+        "cookie_consent.check.unsaved.to_review": "Go to Review",
+        "cookie_consent.check.unsaved.saved": "Saved. The check now visits the storefront with these settings.",
+        "cookie_consent.check.unsaved.failed": "Some changes could not be saved. Review shows which.",
+        "cookie_consent.check.panel.title": "Test mode",
+        "cookie_consent.check.panel.text": "The check runs in test mode: the banner is shown only to the check and to this browser. Visitors see it after you switch it on in the last step.",
+        "cookie_consent.check.panel.off": "Test mode is off. Switch it on in Advanced settings to run the check.",
+        "cookie_consent.check.panel.address": "Test address",
+        "cookie_consent.check.panel.open": "Open the storefront",
+        "cookie_consent.switch_on.title": "Switch on",
+        "cookie_consent.switch_on.subtitle": "For every website and store view.",
+        "cookie_consent.switch_on.subtitle.scope": "For %1.",
+        "cookie_consent.switch_on.off.label": "Keep the banner off",
+        "cookie_consent.switch_on.off.description": "Settings are stored. Visitors see nothing new; test mode keeps working.",
+        "cookie_consent.switch_on.on.label": "Show the banner to visitors",
+        "cookie_consent.switch_on.on.description": "From the next page view every visitor is asked.",
+        "cookie_consent.switch_on.warning.not_run": "The storefront check in step %1 has not been run.",
+        "cookie_consent.switch_on.warning.leak": "The storefront check found optional cookies set without consent. Switching the banner on does not fix that.",
+        "cookie_consent.switch_on.warning.failed": "The storefront check found problems. Switching the banner on does not fix them.",
+        "cookie_consent.switch_on.to_check": "Go to Check",
+        "cookie_consent.switch_on.own": "%1 keeps its own setting: %2",
+        "cookie_consent.switch_on.own.on": "on",
+        "cookie_consent.switch_on.own.off": "off",
+        "cookie_consent.review.save_switch_on": "Save and switch on",
+        "cookie_consent.review.banner": "Banner",
+        "cookie_consent.review.banner.shown": "Shown to visitors",
+        "cookie_consent.review.banner.off": "Off",
+        "cookie_consent.review.banner.stays_off": "Stays off",
+        "cookie_consent.review.banner.stays_shown": "Stays shown to visitors",
+        "cookie_consent.saved.title.live": "Saved. The banner is live.",
+        "cookie_consent.saved.title.off": "Saved. The banner stays off.",
+        "cookie_consent.saved.text.live": "From the next page view every visitor is asked.",
+        "cookie_consent.saved.text.off": "Visitors see nothing new until you switch the banner on.",
+        "cookie_consent.saved.fact.revision": "Revision",
+        "cookie_consent.saved.fact.banner": "Banner",
+        "cookie_consent.saved.fact.banner_reach": "Applies to",
+        "cookie_consent.saved.next.title": "Next",
+        "cookie_consent.saved.next.subtitle.one": "One place to look once the banner is running.",
+        "cookie_consent.saved.next.subtitle.two": "Two places to look once the banner is running.",
+        "cookie_consent.saved.next.subtitle.three": "Three places to look once the banner is running.",
+        "cookie_consent.saved.next.declaration.title": "Add the cookie declaration to your policy page",
+        "cookie_consent.saved.next.declaration.meta": "A CMS widget lists every category and tracker and lets visitors change their choice.",
+        "cookie_consent.saved.next.declaration.action": "Open Declaration",
+        "cookie_consent.saved.next.observed.title": "Watch what the storefront reports",
+        "cookie_consent.saved.next.observed.meta": "Trackers that visitors’ browsers meet and the declaration does not know appear in Observed.",
+        "cookie_consent.saved.next.observed.action": "Open Observed",
+        "cookie_consent.saved.next.overview.title": "See how visitors choose",
+        "cookie_consent.saved.next.overview.meta": "Overview shows the share of each choice per store view.",
+        "cookie_consent.saved.next.overview.action": "Open Overview",
+        "cookie_consent.trackers.open_observed": "Open Observed",
+        "cookie_consent.badge.on": "Banner on",
+        "cookie_consent.badge.off": "Banner off"
+    }
+}

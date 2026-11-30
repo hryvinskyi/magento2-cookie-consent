@@ -1,0 +1,41 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\SettingsLink;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The "Cookie settings" link widget: a button, or a link when the merchant gave an address for visitors without
+ * script, with the page's own `preferences` action
+ *
+ * The label is the widget's `label` parameter, the phrase "Cookie settings" when it is empty. The same for every
+ * visitor; no style, no script. A theme overrides this file the platform's way, keeping the hook. The view model
+ * arrives as the block's data; without it, nothing is printed.
+ *
+ * @var Template $block
+ */
+$link = $block->getData('link');
+if (!$link instanceof SettingsLink) {
+    return;
+}
+$escaper = $link->escaper();
+$given = $block->getData('label');
+$label = $link->label(is_string($given) ? $given : '');
+$typed = $block->getData('address');
+$address = $link->address(is_string($typed) ? $typed : '');
+?>
+<?php if ($address !== ''): ?>
+    <a class="hcc-settings-link"
+       href="<?= $escaper->escapeUrl($address) ?>"
+       data-consent-action="preferences"><?= $escaper->escapeHtml($label) ?></a>
+<?php else: ?>
+    <button type="button"
+            class="hcc-settings-link"
+            data-consent-action="preferences"><?= $escaper->escapeHtml($label) ?></button>
+<?php endif; ?>

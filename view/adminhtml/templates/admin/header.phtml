@@ -1,0 +1,51 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The header and the module navigation every page of the consent admin prints above its island
+ *
+ * The block carries the navigation view model as `view_model` and the code of the page shown now as `current`. The
+ * header names the module and the page; *View storefront* opens the default store view's home in a new tab. The tabs
+ * the admin may open follow in the kit's module-navigation markup, the current one marked `aria-current="page"`, a
+ * waiting count beside a label. Everything printed is escaped.
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$navigation = $block->getData('view_model');
+if (!$navigation instanceof \Hryvinskyi\CookieConsent\ViewModel\Admin\ModuleNavigation) {
+    throw new \LogicException('The consent admin header needs the module navigation view model as "view_model".');
+}
+$current = $block->getData('current');
+$current = is_string($current) ? $current : '';
+$moduleName = (string) __('Cookie Consent');
+$pageName = $navigation->getPageName($current);
+$storefront = $navigation->getStorefrontUrl();
+?>
+<div class="hui cookie-consent-admin">
+    <header class="cookie-consent-admin__header">
+        <div class="cookie-consent-admin__heading">
+            <p class="cookie-consent-admin__module"><?= $escaper->escapeHtml($moduleName) ?></p>
+            <h1 class="cookie-consent-admin__title"><?= $escaper->escapeHtml($pageName) ?></h1>
+        </div>
+<?php if ($storefront !== ''): ?>
+        <div class="hui-actions">
+            <a class="hui-button hui-button--quiet hui-button--anchor" href="<?= $escaper->escapeUrl($storefront) ?>"
+               target="_blank" rel="noopener noreferrer"><?= $escaper->escapeHtml(__('View storefront')) ?></a>
+        </div>
+<?php endif; ?>
+    </header>
+    <nav class="hui-modnav cookie-consent-admin__nav" aria-label="<?= $escaper->escapeHtmlAttr($moduleName) ?>">
+<?php foreach ($navigation->getLinks($current) as $link): ?>
+        <a class="hui-modnav__link" href="<?= $escaper->escapeUrl($link['url']) ?>"<?=
+            /* @noEscape a fixed attribute or nothing */ $link['current'] ? ' aria-current="page"' : ''
+        ?>><?= $escaper->escapeHtml($link['label']) ?><?php if ($link['count'] > 0): ?><span
+            class="hui-modnav__count"><?= (int) $link['count'] ?></span><?php endif; ?></a>
+<?php endforeach; ?>
+    </nav>
+</div>

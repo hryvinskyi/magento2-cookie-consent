@@ -1,0 +1,173 @@
+# Magento 2 Cookie Consent
+
+Cookie consent for Magento 2 without a third-party service: banner and preferences, consent categories, a public declaration of cookies, script and embed gates, cookie guards and a server-side record of every choice.
+
+## What it does for a store
+
+- **Asks the visitor.** A banner on the first visit (bar, corner box or centred dialog, three looks), a cookie settings dialog with one switch per category, and a way back to it after a choice: a floating button or a footer link. Under the opt-in model *Reject all* always sits beside *Accept all*, and no optional category is pre-selected; no setting removes either.
+- **Holds things back until they are allowed.** Scripts and embeds are held behind a category on the server (the page's HTML is rewritten before it is sent) and in the browser (scripts created at run time). Blocking rules name what to hold back: an address of a script or a frame, or a fragment of an inline script.
+- **Refuses cookies a visitor has not allowed**, when the cookie guard is switched on: on the server for cookies written through the platform's cookie manager, and in the browser for cookies and local and session storage keys a script writes.
+- **Publishes a cookie declaration.** Categories and the trackers in them (cookies, local and session storage keys, IndexedDB, pixels), with who sets each, what it is for and how long it is kept, per store view. A CMS widget prints it on the cookie policy page with the visitor's own choice and a way to change or withdraw it.
+- **Keeps a record of every choice** on the server, as proof: which decision, under which version of the policy, what was allowed, when, in which store view. Records are searched, exported to CSV, printed one at a time as PDF and erased per consent ID from the admin.
+- **Finds what it does not know yet.** Storage names that no declared tracker matches are reported by a sample of visitors' browsers and wait in the *Observed* inbox, with a suggested category, provider and purpose from the built-in catalogue of known trackers (or from another module that contributes an advisor).
+- **Checks the result.** The setup wizard opens the storefront in test mode in the admin's own browser and reports six checks before the banner is switched on.
+
+## Requirements
+
+- Magento Open Source or Adobe Commerce 2.4, PHP 8.1 or higher with `ext-intl`.
+- What it declares in `composer.json` and `etc/module.xml`: the platform's Store, Config, Backend, UI, CMS, Widget, Cookie, PageCache, Theme, Webapi and Cron modules, `laminas/laminas-http`, `psr/log`, `symfony/console`, and `hryvinskyi/magento2-base`, `hryvinskyi/magento2-head-tag-manager`, `hryvinskyi/magento2-theme-assets`, `hryvinskyi/magento2-admin-ui`, `hryvinskyi/magento2-configuration-fields`, `hryvinskyi/magento2-admin-setup-wizard`, `hryvinskyi/magento2-rate-limit` (request limits), `hryvinskyi/magento2-document-export` (CSV, PDF and file downloads), `hryvinskyi/magento2-clock` (the time) and `hryvinskyi/magento2-client-address` (the anonymised address of a record).
+- Cron must run: the policy snapshots, the statistics, the suggestions, the exports and every cleanup are cron jobs (below).
+
+## Installation
+
+```bash
+composer require hryvinskyi/magento2-cookie-consent
+bin/magento setup:upgrade
+bin/magento setup:di:compile
+bin/magento cache:flush
+```
+
+The installation creates the four categories (`necessary`, `preferences`, `statistics`, `marketing`; `necessary` is the essential one), declares the platform's own cookies, stores revision 1 and enables the module's cache type. The banner stays off until it is switched on.
+
+## Getting started
+
+1. Open **Stores › Cookie Consent › Setup**. The wizard walks through Scope, Rules, Categories, Trackers, Blocking, Banner, Texts and Check, then a review of every change before it saves.
+2. The Check step runs the storefront check (it needs **Test Mode**, Stores › Configuration › Hryvinskyi Extensions › Cookie Consent › General). Each check says what it saw and links to the step that fixes it.
+3. Switch the banner on from the wizard's last step, or with *Show the Banner to Visitors* on the configuration page. The switch is set per store view: default, website, store view.
+
+A visit with `?consent_test=1` on a store with test mode on gets its own consent cookie and stores its decisions as test records, which the statistics skip and the Records page hides until asked. `?consent_test=0` ends it.
+
+## Admin pages
+
+Every page is under **Stores › Cookie Consent**, on the admin route `hryvinskyi_cookieconsent` (front name `cookieconsent`).
+
+| Page | Address | Access rule |
+|---|---|---|
+| Overview: how visitors chose over 7, 30 or 90 days, what needs attention, the status | `hryvinskyi_cookieconsent/overview/index` | `Hryvinskyi_CookieConsent::overview` |
+| Setup (the wizard) | `hryvinskyi_setup_wizard/wizard/index/id/cookie_consent` | `Hryvinskyi_CookieConsent::setup`; running the storefront check also needs `::check` |
+| Declaration: categories (order, offered or not, texts per store view) and trackers | `hryvinskyi_cookieconsent/declaration/index` | `Hryvinskyi_CookieConsent::declaration` |
+| Observed: names waiting in the inbox, declared, ignored | `hryvinskyi_cookieconsent/observed/index` | `Hryvinskyi_CookieConsent::observed`; switching collection on needs `::observation_settings` |
+| Blocking rules: the merchant's rules, the rules other modules contribute, hosts that set names without a rule | `hryvinskyi_cookieconsent/rules/index` | `Hryvinskyi_CookieConsent::rules` |
+| Records: lookup by consent ID, filters, a record's detail and history | `hryvinskyi_cookieconsent/records/index` | `Hryvinskyi_CookieConsent::records`; export needs `::records_export`, erasing a consent ID's history `::records_delete` |
+| Advanced settings | `adminhtml/system_config/edit/section/hryvinskyi_cookie_consent` | `Hryvinskyi_CookieConsent::config` |
+
+## Configuration
+
+Stores › Configuration › Hryvinskyi Extensions › Cookie Consent (section `hryvinskyi_cookie_consent`). Scope: **D** default, **W** website, **S** store view.
+
+| Group | Settings (path below the section) | Scope |
+|---|---|---|
+| General | `general/enabled` (show the banner, off by default), `general/test_mode`, `general/revision` (raising it asks everyone again) | DWS, D, D |
+| Consent Rules | `consent/model` (`opt_in` by default, `opt_out`, `notice`), `consent/lifetime_days` (6, 12 or 13 months; 365 days by default), `consent/privacy_signal` (on), `consent/reload_on_withdraw` (on), `consent/cookie_name`, `records/retention_days` (13, 24, 36 or 60 months; 36 by default), `records/ip_mode` (`anonymised` or `nothing`), `records/client_limit_per_minute` (10), `records/store_limit_per_minute` (300), `signals/native_categories` | DWS for the model, the address mode, the limits and the native categories; DW for the lifetime, the signal and the withdrawal; D for the retention and the cookie name |
+| Banner | `banner/look`, `layout`, `position`, `corner`, `scheme`, `corners`, `buttons`, `accent`, `trigger`, `z_index` | DWS |
+| Texts | `texts/title`, `message`, `accept`, `reject`, `choose`, `link`, `privacy_page`, `renewal_title`, `renewal_message`, `signal_notice`, `saved` (empty means the translated default), `texts/keep_default_texts` | DWS; the last S only |
+| Observed | `observations/enabled`, `sample` (1 in 10 visits by default), `keep_days`, `cap` (1 000), the browser report limits, `statistics/count_visits` (off), `suggestions/run_limit` (50), `run_seconds` (50), `auto_declare` (off), `threshold` (0.85), `min_days` (2), `run_cap` (5), `day_cap` (20) | DW for the switch, D for the rest |
+| Blocking | `gate/enabled` (on), `gate/skip_paths`, `gate/script_guard` (on), `guard/mode` (`off`, `declared` by default, `strict`), `guard/unknown_category` | DW, DW, DWS, DWS, DWS |
+| Developer | `developer/console_log`, `runtime/delivery` (`external` by default, `inline`) | D, DW |
+
+A lifetime is read as at most 400 days and a retention as at least 400 days, wherever the value came from, so the purge never deletes a record younger than any consent can be.
+
+## The storefront
+
+- The consent runtime is one script in `<head>`, ahead of every other script: an external file by default (`cookie-consent/runtime/script`, cached) or inline in every page. It is assembled on the server from parts; a vendor module adds its signal as a part.
+- The banner, the dialog, the settings button and an embed's placeholder are templates in `view/base/templates/ui/` drawn by single-file ES modules loaded on demand from `view/base/web/js/ui/`. A theme overrides the templates as any template; the stylesheet's selectors are wrapped in `:where()` so a theme rule wins.
+- The cached page is the same for every visitor: nothing the server prints depends on the visitor's consent, so the full-page cache keeps working. The declaration is served as a cached fragment, `cookie-consent/ui/declaration`, fetched once per page view.
+- The platform's own cookie notice block is removed while the module manages consent on a store.
+
+**Gated markup.** A script held back is `<script type="text/plain" data-consent-category="<code>">`; a non-classic type goes into `data-consent-type`. An embed held back carries its address in `data-consent-src` instead of `src`, with `data-consent-category`. Markup written this way by hand is held back too, whatever the rules say, and opens only for an allowed category.
+
+**Buttons in content.** `data-consent-action` on any element: `accept-all`, `reject-all`, `withdraw`, `preferences`, or `allow` with `data-consent-category="<code>"`. The *Cookie Settings Link* widget prints such a link (with an address for visitors without JavaScript), the *Cookie Declaration* widget the declaration.
+
+**Browser API.** `window.hryvinskyiCookieConsent` (frozen, version `1`): `get()`, `allows(code)`, `categories()`, `onChange(listener)`, `acceptAll()`, `rejectAll()`, `withdraw()`, `choose(codes)`, `allow(code)`, `openPreferences()`. The document events `hryvinskyi-cookie-consent:ready` (once) and `hryvinskyi-cookie-consent:changed` (after every change) carry the consent as a frozen object. The types are in `Test/Js/types/published.d.ts`.
+
+**Every decision and every page load** remove the cookies and storage keys that the trackers of the refused categories declare (first-party, best effort): what a page wrote before the visitor's first choice, or while the cookie guard was off, goes too. It also tells every signal, and reloads the page when a withdrawn category already ran and *When Consent Is Withdrawn* says so.
+
+**The browser's privacy signal** (Global Privacy Control), when the store respects it, is applied as *Reject all* and a short notice is shown instead of the banner.
+
+## Records
+
+`POST /V1/cookie-consent/decisions` (anonymous REST) records a decision at most once per consent ID; the answer re-issues the consent cookie from the server so that it lives its whole lifetime. A record holds the consent ID and the one it replaces, the store view, the policy revision and hash, the decision method, the allowed categories, the times, the anonymised address (or none), the user agent, where on the page the decision was made, and whether it was a test.
+
+- A record names a policy snapshot the server stored itself. Snapshots are written when an admin changes the policy and by the reconciling cron job every 5 minutes; until a store's current policy has one (right after a deployment that changed it, with cron not run yet), the endpoint answers 503 with `Retry-After` and the browser keeps the decision to send it again.
+- Records are kept for the retention setting and purged daily; statistics are counted from them every 15 minutes, test records left out.
+- An export runs in the background: a CSV file in `var/hryvinskyi_cookie_consent/exports/`, offered for 24 hours to the admin who asked; cells that a spreadsheet would read as a formula are neutralised.
+- A record's PDF holds what the visitor was shown and what they allowed, without the address or the user agent.
+- Erasing removes the whole history of a consent ID (every record of the chain) in one transaction, and says how many records go first. Nothing records who erased it.
+
+## Observed names and suggestions
+
+- `POST /V1/cookie-consent/observations` takes storage names from a sample of sessions. Only names leave the browser, with the page's path and, when the cookie guard saw the write, the host of the script that wrote the name; never a value, a query string or a fragment. The inbox holds at most 1 000 waiting names and forgets one after the days set without a sighting.
+- An observed name is never allowed because it was seen. Under the guard's `strict` mode an undeclared name is treated as the category the settings name.
+- The advising run (cron every 15 minutes in its own group `hryvinskyi_cookie_consent_advising`, run as a separate process; or `bin/magento cookie-consent:advise [--limit=N] [--seconds=N]`) asks the advisors about waiting names and stores their suggestions. The built-in advisor is the catalogue of known trackers.
+- **Automatic declaration** is off by default. Switched on, a suggestion becomes a tracker without a person only when its confidence reaches the threshold, it names a known provider, the name was seen on at least the set number of distinct days, and its category is an active one that is not the essential one; at most the set number a run and a day, and never in a storefront or web API request. A pattern with a wildcard is declared this way only when the catalogue supplied it. Such a tracker stays marked *not reviewed* until a person confirms it; undoing it returns the name to the inbox, where it is never declared automatically again.
+
+## What it can and cannot see
+
+- **The server cookie guard** stands in front of the platform's cookie manager in the storefront, REST and GraphQL areas. It does not see cookies written as sensitive (`HttpOnly`) through the cookie manager, cookies a raw `setcookie()` or `header()` call writes, nor any other area. A built-in full-page cache hit writes no cookie and never asks the guard.
+- **The browser cookie guard** stands in front of `document.cookie`, the cookie store's `set`, and `setItem` of local and session storage; a storage key is judged by what is declared for the storage it is written to. It cannot see cookies the server sets (the server guard's part), `HttpOnly` cookies, cookies of other domains (third-party cookies), a storage key written by assigning a property of the storage, or IndexedDB. A refused write is silently not made; a write it cannot read passes untouched. The storefront check's own session keys pass without being declared.
+- **The script guard** sees `script` and `iframe` elements created through `document.createElement` and given an address afterwards. Inline script text created at run time is not judged.
+- **The observer** reads the names of the page's cookies (`document.cookie`) and of local and session storage, once the page is idle and again a few seconds later. It does not see `HttpOnly` cookies, third-party cookies, IndexedDB, or names set and removed between two looks.
+- **The removal on a decision** reaches first-party cookies and storage keys only; it cannot reach `HttpOnly` cookies or other domains.
+- **The storefront check** visits the store's home page in the admin's browser in test mode, and fetches it from the server as a fresh visitor, which is how `HttpOnly` cookies are seen. It reports names and third-party hosts on that page only; a page it does not visit can still set something before a choice.
+- **The policy hash** covers what the module resolves for a store: the policy (model, revision, lifetime, categories and their texts), the declaration and the banner. Wording a theme changes by overriding a template is not part of a record's snapshot.
+
+## Operations
+
+- **Cache type** `hryvinskyi_cookie_consent` (Cookie Consent): each store's policy and declaration. A policy change cleans what it touches. Entries are validated with stamps of their own, so an entry is never served after a clean even when the platform's file cache backend loses ids from its tag index.
+- **Cron jobs**, group `default`: `hryvinskyi_cookie_consent_reconcile_snapshots` (every 5 minutes), `…_aggregate_statistics` (every 15 minutes), `…_purge_records`, `…_prune_observations`, `…_prune_tracker_changes`, `…_prune_check_runs`, `…_prune_rule_hits` (daily). Group `hryvinskyi_cookie_consent_advising`: `…_advise_waiting` (every 15 minutes). Group `hryvinskyi_cookie_consent_export`: `…_export_records` (every minute) and `…_clean_exports` (hourly). Both own groups run in a separate process.
+- **REST endpoints**, anonymous: `POST /V1/cookie-consent/decisions`, `/observations`, `/visits` and `/rule-hits`. Each has a per-visitor and a per-store-view limit a minute of its own. A visit report is counted only while visit counting is on, and no test-mode visit, observation sighting or rule hit is counted.
+- **The module's own browser names** (its consent cookie, the test-mode cookies, the storage keys of its runtime and of the check) are one list, so the declaration lists the ones a visitor's browser may hold and the observer never reports any of them.
+- **Tables**: `hryvinskyi_cookie_consent_*` — categories and texts, revisions, snapshots, trackers, texts and their change log, blocking rules and their addresses, records, observations with their days and pages, suggestions, statistics (decisions, grants, visits, reports, rule hits) and their watermark, check runs, exports, and the addresses a rule held back.
+
+## Extending
+
+A module adds to these pools in its own **global** `etc/di.xml` (an area `di.xml` that names one of these arguments replaces the whole list in that area). Each item's interface is `@api`.
+
+| Pool (class › argument) | Item | What it adds |
+|---|---|---|
+| `Model\Runtime\PartPool` › `parts` | `{part: Api\RuntimePartInterface, sortOrder}` | a browser part of the runtime, such as a vendor's signal |
+| `Model\Catalog\KnownTrackerSources` › `sources` | `Api\KnownTrackerSourceInterface` | known trackers offered for declaration and to the catalogue advisor |
+| `Model\Rule\RuleCollector` › `sources` | `Api\BlockingRuleSourceInterface` (optionally `Api\BlockingRuleSourceDescriptionInterface`) | blocking rules, shown read-only on the Blocking rules page |
+| `Model\Rule\TagManagementSources` › `sources` | `Api\TagManagementSourceInterface` | that a module loads tags itself, so the rows covering their hosts are drawn read-only with its label |
+| `Model\Wizard\ContributedRuleSwitches` › `rows` | `Api\Wizard\ContributedRuleSwitchInterface`, usually a virtual type of `Model\Wizard\ContributedRuleSwitch` | a row of the wizard's Blocking step that edits the module's own settings |
+| `Model\Suggestion\AdvisorPool` › `advisors` | `Api\ObservationAdvisorInterface` | an advisor for observed names |
+| `Model\TextHelp\TextHelp` › `textHelpProviders` | `Api\TextHelpProviderInterface` (with `sortOrder`) | "suggest a purpose" and "translate" in the admin; the first provider is asked, and with none the buttons are not shown |
+| `Model\Status\StatusFacts` › `statusFactProviders` | `Api\StatusFactProviderInterface` | a line of the Overview's status card |
+| `Model\Attention\AttentionItems` › `attentionItemProviders` | `Api\AttentionItemProviderInterface` | an item of the Overview's attention list |
+| `Model\Category\CategoryRules` › `usages` | `Api\CategoryUsageInterface` | something that keeps a category from being deleted |
+| `Model\Text\TextCoverage` › `textCoverageSources` | `Api\TextCoverageSourceInterface` | texts counted in the store-view text coverage |
+| `Model\Snapshot\SectionPool` › `sections` | `Api\SnapshotSectionInterface` | a section of the policy snapshot (changes every store's hash) |
+
+```xml
+<type name="Hryvinskyi\CookieConsent\Model\Runtime\PartPool">
+    <arguments>
+        <argument name="parts" xsi:type="array">
+            <item name="signal-example" xsi:type="array">
+                <item name="part" xsi:type="object">Vendor\Module\Model\Runtime\ExampleSignalPart</item>
+                <item name="sortOrder" xsi:type="number">300</item>
+            </item>
+        </argument>
+    </arguments>
+</type>
+```
+
+A part's file assigns `parts['<code>'] = function (deps) { … }` and nothing else; a signal registers with `deps` and is told the model's default before any vendor tag runs, then the stored consent, then every change. Read ports for other modules include `Api\ConsentActivityInterface`, `Api\ConsentSettingsInterface`, `Api\DeclarationInterface`, `Api\BannerSettingsInterface`, `Api\BannerTextsInterface` and `Api\ConsentStatusInterface`.
+
+## Translations
+
+The storefront and admin wording ships in `en_US` and 25 more locales: the official languages of the European Union, Norwegian Bokmål and Ukrainian. The translations are machine-made; have them read by a native speaker before a store relies on them, and override a phrase in a theme or a language pack.
+
+## Tests
+
+- Unit: `vendor/bin/phpunit -c app/code/Hryvinskyi/CookieConsent/phpunit.xml.dist`.
+- Browser parts: `npm test` and `npm run check` in `Test/Js`; the admin pages and the wizard plug-in in `frontend/admin-pages/` and `frontend/setup-wizard/` (`npm run check`, `npm test`, `npm run build`, `npm run verify-build`).
+- Integration: the platform's harness in `dev/tests/integration`. The suite registers the PHPUnit extension `Hryvinskyi\CookieConsent\Test\Integration\Harness\ReleaseDiscardedSessions` in `dev/tests/integration/phpunit.xml`, which frees the sessions isolated tests start, so the whole suite runs in one process.
+- Browser flows: `Test/E2e/`, run with the `@hryvinskyi/magento2-e2e` package from the shop's `e2e/` directory (`npm test` there). The admin flows need an admin account for the package.
+
+## Out of scope
+
+IAB TCF consent strings (they need a registered consent management platform), an advertising vendor's certification programme for consent platforms, a consent model chosen by the visitor's location (the model is set per store view), consent shared across domains, consent shared across a logged-in customer's devices, and a link from a record to a customer account.
+
+## Renaming the consent cookie
+
+The consent cookie's name is a setting (Consent Rules › Consent Cookie Name). Renaming it makes every stored choice unreadable: visitors are asked again, and the cookie under the old name stays in their browsers until it expires on its own. The module's own declared cookie follows the new name, so the declaration lists the cookie visitors now get.

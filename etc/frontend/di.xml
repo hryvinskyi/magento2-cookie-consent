@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        The HTML gate holds back, in a rendered storefront page, what the store's blocking rules name. The after
+        plugins of renderResult run in ascending sort order across every module, and across ResultInterface and the
+        result classes that implement it: the head tag manager adds the head at 100, the gate reads the page at 105,
+        and the page cache's own plugin stores it at 110. That plugin is re-declared here under its own name, which
+        changes only its order; this module loads after the head tag manager and the page cache module, so its order
+        is the one that holds. Anything that merges, moves or rewrites scripts must run before 105: a rewriter after
+        the gate can turn a held-back script into a running one again.
+    -->
+    <type name="Magento\Framework\Controller\ResultInterface">
+        <plugin name="hryvinskyi_cookie_consent_html_gate" type="Hryvinskyi\CookieConsent\Plugin\HtmlGate" sortOrder="105"/>
+        <plugin name="result-builtin-cache" sortOrder="110"/>
+    </type>
+    <!--
+        The server's cookie guard: a public cookie the storefront writes is not written when the visitor has not
+        allowed its category. An around plugin, because only not proceeding stops a write.
+    -->
+    <type name="Magento\Framework\Stdlib\CookieManagerInterface">
+        <plugin name="hryvinskyi_cookie_consent_cookie_write_guard" type="Hryvinskyi\CookieConsent\Plugin\CookieWriteGuard"/>
+    </type>
+    <!--
+        Test mode. The page cache's flag is set before an action runs, where the platform sets its own customer and
+        store values, so a test request's page is built and stored apart from the ordinary one. The marker cookie is
+        written as the response is sent, where the platform sends its vary cookie: the page cache drops every cookie
+        set while a page it stores was built, and a page it answers runs no action.
+    -->
+    <type name="Magento\Framework\App\ActionInterface">
+        <plugin name="hryvinskyi_cookie_consent_test_mode_context" type="Hryvinskyi\CookieConsent\Plugin\TestModeContext" sortOrder="10"/>
+    </type>
+    <type name="Magento\Framework\App\Response\Http">
+        <plugin name="hryvinskyi_cookie_consent_test_mode_marker" type="Hryvinskyi\CookieConsent\Plugin\TestModeMarker"/>
+    </type>
+    <!-- The storefront check's report endpoint starts no session, so its answer sets no cookie -->
+    <type name="Magento\Framework\Session\SessionStartChecker">
+        <plugin name="hryvinskyi_cookie_consent_check_report_session"
+                type="Hryvinskyi\CookieConsent\Plugin\CheckReportSession"/>
+    </type>
+</config>

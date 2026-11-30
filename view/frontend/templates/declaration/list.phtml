@@ -1,0 +1,94 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\Declaration;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The store's cookie declaration: one section per active category, in display order, with a table of its trackers
+ *
+ * Markup with no id (the fragment may be inserted more than once), no inline style and no script. Every value is
+ * escaped for the context it is printed in; a provider is a link only when its address is an https one. The
+ * `data-consent-category` of each section is the hook a reader picks a category's list by; the `hcc-declaration__*`
+ * classes are the consent stylesheet's, which lays a tracker out as a table row on wide screens and as a stacked
+ * block on narrow ones, where how long it is kept reads as a phrase of its own. The view model arrives as a layout
+ * argument and hands over the escaper; without it, nothing is printed. A block that sets `describe` to true also
+ * gets each category's description under its heading, which the cookie declaration widget prints; the fragment the
+ * preferences dialog loads does not, as the dialog already shows the description.
+ *
+ * @var Template $block
+ */
+$declaration = $block->getData('declaration');
+if (!$declaration instanceof Declaration) {
+    return;
+}
+$escaper = $declaration->escaper();
+$describe = $block->getData('describe') === true;
+?>
+<?php foreach ($declaration->categories() as $category): ?>
+    <section data-consent-category="<?= $escaper->escapeHtmlAttr($category->getCode()) ?>">
+        <h3><?= $escaper->escapeHtml($category->getName()) ?></h3>
+        <?php if ($describe && $category->getDescription() !== ''): ?>
+            <p class="hcc-declaration__description"><?= $escaper->escapeHtml($category->getDescription()) ?></p>
+        <?php endif; ?>
+        <?php $trackers = $category->getTrackers(); ?>
+        <?php if ($trackers === []): ?>
+            <p class="hcc-declaration__empty"><?=
+                $escaper->escapeHtml(__('This category uses no cookies or other trackers.'))
+            ?></p>
+        <?php else: ?>
+            <table class="hcc-declaration__table">
+                <thead>
+                    <tr>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Name')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Provider')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Kept for')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Kind')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($trackers as $tracker): ?>
+                        <?php $link = $declaration->providerLink($tracker); ?>
+                        <?php $retention = $tracker->getRetention(); ?>
+                        <tr>
+                            <td class="hcc-declaration__name"><?= $escaper->escapeHtml($tracker->getPattern()) ?></td>
+                            <td class="hcc-declaration__provider">
+                                <?php if ($link !== ''): ?>
+                                    <a href="<?= $escaper->escapeUrl($link) ?>"
+                                       target="_blank"
+                                       rel="noopener noreferrer"><?=
+                                        $escaper->escapeHtml($declaration->providerText($tracker))
+                                    ?></a>
+                                <?php else: ?>
+                                    <?= $escaper->escapeHtml($declaration->providerText($tracker)) ?>
+                                <?php endif; ?>
+                            </td>
+                            <td class="hcc-declaration__purpose"><?=
+                                $escaper->escapeHtml($tracker->getPurpose())
+                            ?></td>
+                            <td class="hcc-declaration__kept"><?php
+                                // The two forms touch: whitespace between them would show beside the visible one.
+                            ?><span class="hcc-declaration__wide"><?= $escaper->escapeHtml($retention) ?></span><?php
+                            if ($retention !== ''):
+                                ?><span class="hcc-declaration__narrow"><?=
+                                    $escaper->escapeHtml(__('Kept for: %1', $retention))
+                                ?></span><?php
+                            endif;
+                            ?></td>
+                            <td class="hcc-declaration__kind"><?=
+                                $escaper->escapeHtml($declaration->storageLabel($tracker))
+                            ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </section>
+<?php endforeach; ?>

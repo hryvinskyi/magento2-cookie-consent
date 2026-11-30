@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="hryvinskyi_cookie_consent_declaration" class="Hryvinskyi\CookieConsent\Block\Widget\Declaration">
+        <label translate="true">Cookie Declaration</label>
+        <description translate="true">The store's cookies by category, and the visitor's own choice with a way to change or withdraw it. Place it on the cookie policy page.</description>
+    </widget>
+    <widget id="hryvinskyi_cookie_consent_settings_link" class="Hryvinskyi\CookieConsent\Block\Widget\SettingsLink">
+        <label translate="true">Cookie Settings Link</label>
+        <description translate="true">A link that opens the cookie settings from any content.</description>
+        <parameters>
+            <parameter name="label" xsi:type="text" visible="true" sort_order="10">
+                <label translate="true">Label</label>
+                <description translate="true">If empty, "Cookie settings" is used.</description>
+            </parameter>
+            <parameter name="address" xsi:type="text" visible="true" sort_order="20">
+                <label translate="true">Address for visitors without JavaScript</label>
+                <description translate="true">An address of this shop or an https address, such as the privacy policy page. If empty, the widget is a button.</description>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

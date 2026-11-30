@@ -1,0 +1,75 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+use Hryvinskyi\CookieConsent\ViewModel\EmbedPlaceholder;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * The markup of the placeholder a held-back embed shows until its category is allowed, inert until the embed module
+ * copies its layer in front of the embed
+ *
+ * The same for every visitor of the store. The layer holds an icon for each kind of embed (the module marks the
+ * layer with the embed's kind and the stylesheet shows its icon), a slot for the embed's title, a slot for the
+ * sentence with the provider's sentence held in `data-cc-phrase-provider` (the provider goes in `%1`), the allow
+ * button the module labels, and "Cookie settings". Beside the layer, one `data-cc-part="category"` per active
+ * category in the store's order carries the category's code, its button label and the sentence for a video and for
+ * anything else, each worded with the category's name as the store names it. No style, no script, icons drawn
+ * inline. A theme overrides this file the platform's way, keeping the id, the `data-cc-*` hooks and the phrases.
+ * The view model arrives as a layout argument; without it, nothing is printed.
+ *
+ * @var Template $block
+ */
+$placeholder = $block->getData('placeholder');
+if (!$placeholder instanceof EmbedPlaceholder) {
+    return;
+}
+$escaper = $placeholder->escaper();
+?>
+<template id="hryvinskyi-cookie-consent-embed">
+    <div class="hryvinskyi-cc hryvinskyi-cc-embed" data-cc-layer="embed" role="group">
+        <div class="hcc-embed__body">
+            <div class="hcc-embed__content">
+                <span class="hcc-embed__icon" aria-hidden="true">
+                    <svg class="hcc-icon" data-cc-icon="video" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="12" r="8.8"/>
+                        <path d="M10.2 8.6v6.8l5.4-3.4Z"/>
+                    </svg>
+                    <svg class="hcc-icon" data-cc-icon="map" viewBox="0 0 24 24" focusable="false">
+                        <path d="M9 4.6 3.8 6.5v12.9L9 17.5l6 2 5.2-1.9V4.7L15 6.6Z"/>
+                        <path d="M9 4.6v12.9M15 6.6v12.9"/>
+                    </svg>
+                    <svg class="hcc-icon" data-cc-icon="other" viewBox="0 0 24 24" focusable="false">
+                        <rect x="3.6" y="5" width="16.8" height="14" rx="2"/>
+                        <path d="M3.6 9h16.8"/>
+                    </svg>
+                </span>
+                <p class="hcc-embed__name" data-cc-name></p>
+                <p class="hcc-embed__text"
+                   data-cc-text
+                   data-cc-phrase-provider="<?= $escaper->escapeHtmlAttr(
+                       __('%1 may then set cookies and receive data about your visit.')
+                   ) ?>"></p>
+                <div class="hcc-embed__actions">
+                    <button type="button" class="hcc-button" data-cc-allow></button>
+                    <button type="button" class="hcc-button hcc-button--quiet" data-cc-settings><?=
+                        $escaper->escapeHtml((string) __('Cookie settings'))
+                    ?></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php foreach ($placeholder->categories() as $category): ?>
+        <?php $name = $category->getName(); ?>
+        <span data-cc-part="category"
+              data-cc-category="<?= $escaper->escapeHtmlAttr($category->getCode()) ?>"
+              data-cc-phrase-allow="<?= $escaper->escapeHtmlAttr(__('Allow %1 cookies', $name)) ?>"
+              data-cc-phrase-watch="<?= $escaper->escapeHtmlAttr(__('To watch it, allow %1 cookies.', $name)) ?>"
+              data-cc-phrase-see="<?= $escaper->escapeHtmlAttr(__('To see it, allow %1 cookies.', $name)) ?>"></span>
+    <?php endforeach; ?>
+</template>

@@ -1,0 +1,73 @@
+{
+  "policies": {
+    "opt_in": {
+      "model": "opt_in",
+      "revision": 7,
+      "lifetime": 15552000,
+      "categories": [
+        {"code": "necessary", "essential": true},
+        {"code": "preferences", "essential": false},
+        {"code": "statistics", "essential": false},
+        {"code": "marketing", "essential": false}
+      ]
+    },
+    "opt_out": {
+      "model": "opt_out",
+      "revision": 7,
+      "lifetime": 15552000,
+      "categories": [
+        {"code": "necessary", "essential": true},
+        {"code": "preferences", "essential": false},
+        {"code": "statistics", "essential": false},
+        {"code": "marketing", "essential": false}
+      ]
+    },
+    "notice": {
+      "model": "notice",
+      "revision": 7,
+      "lifetime": 15552000,
+      "categories": [
+        {"code": "necessary", "essential": true},
+        {"code": "preferences", "essential": false},
+        {"code": "statistics", "essential": false},
+        {"code": "marketing", "essential": false}
+      ]
+    },
+    "opt_in_trimmed": {
+      "model": "opt_in",
+      "revision": 7,
+      "lifetime": 15552000,
+      "categories": [
+        {"code": "necessary", "essential": true},
+        {"code": "statistics", "essential": false}
+      ]
+    }
+  },
+  "cases": [
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794528000, "privacySignal": false, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1810079999, "privacySignal": false, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1810080000, "privacySignal": false, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 6, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794531600, "privacySignal": false, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 8, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794531600, "privacySignal": false, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794527700, "privacySignal": false, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794527699, "privacySignal": false, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_in_trimmed", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics", "marketing"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in_trimmed", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["marketing"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["statistics"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["marketing", "necessary", "preferences"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary", "preferences", "marketing"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "custom", "codes": ["necessary", "statistics"]}, "now": 1794531600, "privacySignal": true, "decided": true, "allowed": ["necessary", "statistics"]},
+    {"policy": "opt_in", "state": null, "now": 1794531600, "privacySignal": false, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_in", "state": null, "now": 1794531600, "privacySignal": true, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_out", "state": null, "now": 1794531600, "privacySignal": false, "decided": false, "allowed": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "opt_out", "state": null, "now": 1794531600, "privacySignal": true, "decided": false, "allowed": ["necessary"]},
+    {"policy": "notice", "state": null, "now": 1794531600, "privacySignal": false, "decided": false, "allowed": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "notice", "state": null, "now": 1794531600, "privacySignal": true, "decided": false, "allowed": ["necessary"]},
+    {"policy": "opt_out", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "reject_all", "codes": ["necessary"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary"]},
+    {"policy": "opt_out", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "accept_all", "codes": ["necessary", "preferences", "statistics", "marketing"]}, "now": 1794531600, "privacySignal": true, "decided": true, "allowed": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "opt_out", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "reject_all", "codes": ["necessary"]}, "now": 1810080000, "privacySignal": false, "decided": false, "allowed": ["necessary", "preferences", "statistics", "marketing"]},
+    {"policy": "opt_out", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 6, "decidedAt": 1794528000, "method": "reject_all", "codes": ["necessary"]}, "now": 1794531600, "privacySignal": true, "decided": false, "allowed": ["necessary"]},
+    {"policy": "notice", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "withdraw", "codes": ["necessary"]}, "now": 1794531600, "privacySignal": false, "decided": true, "allowed": ["necessary"]},
+    {"policy": "opt_in", "state": {"id": "3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90", "revision": 7, "decidedAt": 1794528000, "method": "gpc", "codes": ["necessary"]}, "now": 1794531600, "privacySignal": true, "decided": true, "allowed": ["necessary"]}
+  ]
+}
