@@ -19,7 +19,6 @@ use Hryvinskyi\CookieConsent\Model\Policy\StorefrontPolicy;
 use Hryvinskyi\CookieConsent\Model\Runtime\ActiveParts;
 use Hryvinskyi\CookieConsent\Model\Runtime\PartPool;
 use Hryvinskyi\CookieConsent\Model\Runtime\PartPoolInterface;
-use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAddressesInterface;
 use Hryvinskyi\CookieConsent\Model\Runtime\SettingsDocument;
 use Hryvinskyi\CookieConsent\Model\Runtime\SettingsDocumentInterface;
 use Hryvinskyi\CookieConsent\Test\Integration\Fixture\CacheTypeSwitch;
@@ -36,7 +35,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * The settings document through the real container: each store's own REST addresses and policy, the platform's
  * static addresses, the banner's options, the console log and trigger settings, whether the request is a test
- * request, and an empty object where no part has a slice
+ * request, the parts the real pool starts, and an empty object where no part has a slice
  */
 #[AppArea('frontend')]
 #[DbIsolation(true)]
@@ -81,13 +80,13 @@ class SettingsDocumentTest extends TestCase
         $this->cacheType->restore();
     }
 
-    public function testTheDefaultStoresDocumentCarriesItsPolicyAndAddresses(): void
+    public function testTheDefaultStoresDocumentCarriesItsPolicyAddressesAndTheStartedParts(): void
     {
         $storeId = $this->storeId('default');
         $document = $this->document($storeId);
         $policy = $this->policyReader()->forStore($storeId);
 
-        self::assertSame(1, $document['v']);
+        self::assertSame(2, $document['v']);
         self::assertSame($policy->getModel()->value, $document['model']);
         self::assertSame($policy->getRevision(), $document['revision']);
         self::assertSame($policy->getLifetime(), $document['lifetime']);
@@ -107,6 +106,13 @@ class SettingsDocumentTest extends TestCase
         );
         self::assertSame('hryvinskyi_cookie_consent', $this->text($document, 'cookie', 'name'));
         self::assertSame('Lax', $this->text($document, 'cookie', 'sameSite'));
+        $active = $this->list($document['active'] ?? null);
+        $sliced = array_keys($this->list($document['parts'] ?? null));
+        self::assertSame(self::REQUIRED, array_slice($active, 0, count(self::REQUIRED)));
+        self::assertNotSame([], $sliced);
+        foreach ($sliced as $code) {
+            self::assertContains($code, $active);
+        }
     }
 
     public function testTheUiAddressesAreTheAssetRepositorysStaticAddresses(): void
@@ -160,7 +166,7 @@ class SettingsDocumentTest extends TestCase
         self::assertSame('float', $this->text($document, 'ui', 'trigger'));
         self::assertSame(
             ['v', 'model', 'revision', 'lifetime', 'policyHash', 'privacySignal', 'reloadOnWithdraw', 'log', 'test',
-                'categories', 'cookie', 'endpoints', 'ui', 'parts'],
+                'categories', 'cookie', 'endpoints', 'ui', 'active', 'parts'],
             array_keys($document)
         );
         self::assertSame(['modules', 'styles', 'trigger', 'options'], array_keys($this->list($document['ui'])));
@@ -196,17 +202,6 @@ class SettingsDocumentTest extends TestCase
         self::assertStringEndsWith(
             '/rest/' . self::SECOND_STORE . '/V1/cookie-consent/observations',
             $this->text($document, 'endpoints', 'observations')
-        );
-    }
-
-    public function testTheExternalScriptsAddressCarriesTheVersionAndTheFingerprint(): void
-    {
-        $addresses = $this->objectManager->get(RuntimeAddressesInterface::class);
-        self::assertInstanceOf(RuntimeAddressesInterface::class, $addresses);
-
-        self::assertMatchesRegularExpression(
-            '#/cookie-consent/runtime/script/v/[^/]+/h/0123456789abcdef$#',
-            $addresses->script($this->storeId('default'), '0123456789abcdef')
         );
     }
 

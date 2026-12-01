@@ -416,6 +416,7 @@ describe('signal-native part in the assembled runtime', function () {
     const canonical = map(load('config')['document'], 'document');
     const EVERYTHING = ALL;
     const REFUSED = ['necessary', 'statistics', 'marketing'];
+    const CODES = REQUIRED_PARTS.concat(['signal-native']);
 
     /**
      * What the store prints and the visitor's browser holds before the page runs: the store's model and slice for
@@ -433,6 +434,7 @@ describe('signal-native part in the assembled runtime', function () {
                     textContent: JSON.stringify({
                         ...canonical,
                         model: options.model ?? 'opt_in',
+                        active: CODES,
                         parts: { 'signal-native': 'slice' in options ? options.slice : SETTINGS }
                     })
                 }
@@ -457,7 +459,7 @@ describe('signal-native part in the assembled runtime', function () {
      */
     function boot(doc) {
         const win = fakeWindow();
-        runAssembled(assemble(REQUIRED_PARTS.concat(['signal-native'])), { window: win, document: doc });
+        runAssembled(assemble(CODES), { window: win, document: doc });
 
         return win;
     }

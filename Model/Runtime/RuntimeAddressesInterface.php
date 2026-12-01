@@ -39,16 +39,15 @@ interface RuntimeAddressesInterface
     public function ui(): array;
 
     /**
-     * The address of the external runtime script
+     * The address of the runtime file under the current design
      *
-     * The static-content version and the script's fingerprint are in it, so that a changed script is a new address.
-     * Built for a test request, it carries the test parameter as well; for a store view that shares its website's
-     * address, the store parameter.
+     * As the asset repository gives it — static-content version when files are signed, theme, locale and the
+     * minified name when the platform minifies — followed by the static content version as `?v=`, so the address
+     * changes with every deployment whether files are signed or not. The same address for every store of a design
+     * and for every request, test requests included.
      *
-     * @param int $storeId
-     * @param string $fingerprint
      * @return string
-     * @throws \LogicException the store cannot be resolved
+     * @throws \Magento\Framework\Exception\LocalizedException the file id cannot be resolved
      */
-    public function script(int $storeId, string $fingerprint): string;
+    public function script(): string;
 }

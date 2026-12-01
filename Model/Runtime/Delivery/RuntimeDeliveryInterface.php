@@ -10,17 +10,19 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Runtime\Delivery;
 
 /**
- * What one delivery mode makes of the runtime element: its own attributes and its content
+ * What one delivery mode makes of a store's runtime element: its own attributes and its content, and whether the
+ * mode has anything to print for the store at all
  */
 interface RuntimeDeliveryInterface
 {
     /**
      * The runtime element of a store for this mode
      *
+     * Null when the mode has nothing to print for the store, which has been logged.
+     *
      * @param int $storeId
-     * @param string $script the store's assembled runtime
-     * @return array{attributes: array<string, string>, content: string|null}
-     * @throws \LogicException the store cannot be resolved
+     * @return array{attributes: array<string, string>, content: string|null}|null
+     * @throws \Magento\Framework\Exception\LocalizedException the address of a file cannot be resolved
      */
-    public function element(int $storeId, string $script): array;
+    public function element(int $storeId): ?array;
 }

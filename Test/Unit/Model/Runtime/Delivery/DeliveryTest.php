@@ -9,21 +9,27 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Delivery;
 
+use Hryvinskyi\CookieConsent\Model\Runtime\ActiveParts;
 use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliveryMode;
 use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliveryModes;
 use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliverySettings;
 use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\ExternalDelivery;
 use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\InlineDelivery;
-use Hryvinskyi\CookieConsent\Model\Runtime\ScriptFingerprint;
+use Hryvinskyi\CookieConsent\Model\Runtime\PartPool;
+use Hryvinskyi\CookieConsent\Model\Runtime\RequiredParts;
+use Hryvinskyi\CookieConsent\Test\Unit\Fake\LoggerFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\ScopeConfigFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeAddressesFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimePartFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeScriptFake;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LogLevel;
 
 /**
- * The delivery setting reads defensively, falling back to external; inline prints the script, external names an
- * address that changes with it
+ * The delivery setting reads defensively, falling back to external; inline prints the store's script, file delivery
+ * names the runtime file when every required part is active for the store
  */
 class DeliveryTest extends TestCase
 {
@@ -62,41 +68,76 @@ class DeliveryTest extends TestCase
         self::assertSame(['inline', 'external'], $values);
     }
 
-    public function testInlineDeliveryPrintsTheScriptWithNoAttributeOfItsOwn(): void
+    public function testInlineDeliveryPrintsTheStoresScriptWithNoAttributeOfItsOwn(): void
     {
+        $script = new RuntimeScriptFake('parts.run();');
+
         self::assertSame(
             ['attributes' => [], 'content' => 'parts.run();'],
-            (new InlineDelivery())->element(1, 'parts.run();')
+            (new InlineDelivery($script))->element(1)
         );
+        self::assertSame([1], $script->asked);
     }
 
-    public function testExternalDeliveryNamesTheAddressOfTheScriptsFingerprintAndPrintsNoContent(): void
+    public function testInlineDeliveryOfAnUnavailableScriptHasNoElement(): void
     {
-        $fingerprint = new ScriptFingerprint();
-        $delivery = new ExternalDelivery(new RuntimeAddressesFake(), $fingerprint);
+        self::assertNull((new InlineDelivery(new RuntimeScriptFake('')))->element(1));
+    }
 
-        $element = $delivery->element(2, 'parts.run();');
+    public function testFileDeliveryNamesTheRuntimeFileAndPrintsNoContent(): void
+    {
+        $logger = new LoggerFake();
 
-        self::assertNull($element['content']);
+        $element = $this->fileDelivery([new RuntimePartFake('config'), new RuntimePartFake('kernel')], $logger)
+            ->element(2);
+
         self::assertSame(
-            [
-                'src' => 'https://shop.example/cookie-consent/runtime/script/store/2/h/'
-                    . $fingerprint->of('parts.run();'),
-            ],
-            $element['attributes']
+            ['attributes' => ['src' => RuntimeAddressesFake::SCRIPT], 'content' => null],
+            $element
         );
-        self::assertNotSame($element, $delivery->element(2, 'parts.other();'));
+        self::assertSame([], $logger->records);
     }
 
-    public function testAFingerprintIsSixteenHexDigitsAndMatchesOnlyItsScript(): void
+    public function testFileDeliveryOfAStoreWhereARequiredPartIsNotActiveHasNoElementAndLogsTheParts(): void
     {
-        $fingerprint = new ScriptFingerprint();
-        $of = $fingerprint->of('a');
+        $logger = new LoggerFake();
+        $config = new RuntimePartFake('config', null, true, new \RuntimeException('no settings'));
 
-        self::assertMatchesRegularExpression('/^[0-9a-f]{16}$/D', $of);
-        self::assertSame(substr(hash('sha256', 'a'), 0, 16), $of);
-        self::assertTrue($fingerprint->matches('a', $of));
-        self::assertFalse($fingerprint->matches('b', $of));
-        self::assertFalse($fingerprint->matches('a', ''));
+        $element = $this->fileDelivery([$config, new RuntimePartFake('kernel')], $logger)->element(2);
+
+        self::assertNull($element);
+        self::assertSame(['isActive', 'config'], $config->questions, 'The part says it is active; its slice fails.');
+        self::assertSame(
+            [[
+                'level' => LogLevel::CRITICAL,
+                'message' => 'The consent runtime is unavailable: the required parts config are not active.',
+                'context' => ['store' => 2],
+            ]],
+            $logger->records
+        );
+    }
+
+    /**
+     * File delivery over the real active parts of a pool of these parts, with `config` and `kernel` required
+     *
+     * The active parts log to a logger of their own, so the delivery's logger holds only the delivery's lines.
+     *
+     * @param list<RuntimePartFake> $parts
+     * @param LoggerFake $logger
+     * @return ExternalDelivery
+     */
+    private function fileDelivery(array $parts, LoggerFake $logger): ExternalDelivery
+    {
+        $items = [];
+        foreach ($parts as $index => $part) {
+            $items[$part->getCode()] = ['part' => $part, 'sortOrder' => $index];
+        }
+
+        return new ExternalDelivery(
+            new ActiveParts(new PartPool($items), new LoggerFake()),
+            new RequiredParts(['config', 'kernel']),
+            new RuntimeAddressesFake(),
+            $logger
+        );
     }
 }

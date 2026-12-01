@@ -63,9 +63,9 @@ class OptionalPartsTest extends TestCase
     /**
      * The required parts and these six assembled, rounded up to the next whole kilobyte
      *
-     * Measured through the platform's script minifier at 46 249 bytes, 13 376 gzipped.
+     * Measured through the platform's script minifier at 44 524 bytes, 13 021 gzipped.
      */
-    private const SCRIPT_BUDGET_BYTES = 46 * 1024;
+    private const SCRIPT_BUDGET_BYTES = 44 * 1024;
 
     /**
      * @var CacheTypeSwitch

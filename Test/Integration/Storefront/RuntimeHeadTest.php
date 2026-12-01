@@ -15,17 +15,16 @@ use Hryvinskyi\CookieConsent\Model\Cache\Type\ConsentCache;
 use Hryvinskyi\CookieConsent\Model\Config\ConsentSettings;
 use Hryvinskyi\CookieConsent\Model\Policy\StorefrontPolicy;
 use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliverySettings;
+use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\StoreRuntimeElement;
 use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAssembler;
 use Hryvinskyi\CookieConsent\Observer\AddActiveHandle;
 use Hryvinskyi\CookieConsent\Test\Integration\Fixture\CacheTypeSwitch;
 use Hryvinskyi\CookieConsent\Test\Integration\Storefront\Fixture\PageCacheSwitch;
+use Hryvinskyi\CookieConsent\Test\Integration\Storefront\Fixture\RuntimeFileElement;
 use Hryvinskyi\HeadTagManager\Api\HeadTagManagerInterface;
 use Laminas\Http\Header\HeaderInterface;
-use Magento\Framework\App\Http as HttpApplication;
 use Magento\Framework\App\PageCache\Kernel;
-use Magento\Framework\App\RequestInterface;
 use Magento\Framework\App\Response\Http as HttpResponse;
-use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
@@ -144,7 +143,7 @@ class RuntimeHeadTest extends AbstractController
     #[Config('web/cookie/cookie_restriction', '1', ScopeInterface::SCOPE_STORE, 'default')]
     public function testWithTheModuleOffThePageIsUntouchedAndNothingBehindTheObserverIsBuilt(): void
     {
-        foreach ([StorefrontPolicy::class, RuntimeAssembler::class, AddActiveHandle::class] as $class) {
+        foreach ([StorefrontPolicy::class, StoreRuntimeElement::class, AddActiveHandle::class] as $class) {
             $this->_objectManager->removeSharedInstance($class);
         }
 
@@ -161,54 +160,28 @@ class RuntimeHeadTest extends AbstractController
         $built = $this->sharedInstances();
         self::assertArrayHasKey(AddActiveHandle::class, $built, 'The observer ran on the page.');
         self::assertArrayNotHasKey(StorefrontPolicy::class, $built, 'The policy reader was not built.');
-        self::assertArrayNotHasKey(RuntimeAssembler::class, $built, 'The runtime was not built.');
+        self::assertArrayNotHasKey(StoreRuntimeElement::class, $built, 'The runtime element was not built.');
     }
 
     #[Config(ConsentSettings::XML_PATH_ENABLED, '1', ScopeInterface::SCOPE_STORE, 'default')]
-    public function testExternalDeliveryIsTheDefaultAndItsAddressAnswersTheSameScript(): void
+    public function testFileDeliveryIsTheDefaultAndTheHeadLoadsTheStaticRuntimeFileAfterTheSettings(): void
     {
         $this->dispatch('/');
 
-        $head = $this->head($this->body());
-        self::assertStringContainsString(self::SETTINGS, $head);
-        self::assertStringNotContainsString($this->runtimeScript(), $head);
-        $address = '#<script[^>]*src="([^"]*/cookie-consent/runtime/script/v/[^"]+/h/[0-9a-f]{16})"#';
-        if (preg_match($address, $head, $found) !== 1) {
-            self::fail('The head names no external runtime script.');
-        }
-        $path = (string) parse_url(html_entity_decode($found[1]), PHP_URL_PATH);
-
-        // The script's answer is never stored by the page cache, and the page cache's objects in this process still
-        // hold the first request, so the second one is served with the page cache off.
-        $this->pageCache->off();
-        $this->nextRequest();
-        $this->dispatch($path);
-
-        self::assertSame($this->runtimeScript(), $this->body());
-        $directives = array_map('trim', explode(',', (string) $this->header('Cache-Control')));
-        sort($directives);
-        self::assertSame(['immutable', 'max-age=31536000', 'public'], $directives);
-        self::assertStringStartsWith('application/javascript', (string) $this->header('Content-Type'));
-    }
-
-    /**
-     * Forget the request and the response of the previous dispatch
-     *
-     * The container keeps shared objects under the class its preference names, so the request and the response are
-     * forgotten through their preferences; the shared application object keeps the request and the response it was
-     * built with, so it goes too.
-     *
-     * @return void
-     */
-    private function nextRequest(): void
-    {
-        $this->resetRequest();
-        $this->_objectManager->removeSharedInstance(RequestInterface::class, true);
-        $this->_objectManager->removeSharedInstance(HttpApplication::class);
-        $this->_objectManager->removeSharedInstance(ResponseInterface::class, true);
-        $response = $this->_objectManager->get(ResponseInterface::class);
-        self::assertInstanceOf(ResponseInterface::class, $response);
-        $this->_response = $response;
+        $body = $this->body();
+        $head = $this->head($body);
+        $sources = RuntimeFileElement::sources($head);
+        self::assertCount(1, $sources, 'The head holds one runtime element that loads an address.');
+        [$address, $query] = array_pad(explode('?', $sources[0], 2), 2, null);
+        $asset = RuntimeFileElement::assetAddress();
+        self::assertStringEndsWith(RuntimeFileElement::DEPLOYED_PATH, $asset);
+        self::assertSame($asset, $address, 'The runtime file of the page\'s design.');
+        self::assertSame('v=' . rawurlencode(RuntimeFileElement::staticVersion()), $query);
+        self::assertStringNotContainsString($this->runtimeScript(), $head, 'Nothing of the runtime is inline.');
+        self::assertStringNotContainsString('cookie-consent/runtime/script', $body);
+        $settings = strpos($head, self::SETTINGS);
+        self::assertIsInt($settings, 'The settings element is in the head.');
+        self::assertLessThan(RuntimeFileElement::position($head), $settings);
     }
 
     /**

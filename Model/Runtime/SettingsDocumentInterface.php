@@ -12,7 +12,7 @@ namespace Hryvinskyi\CookieConsent\Model\Runtime;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
 
 /**
- * The runtime's settings document of a store, version 1, as the storefront runtime's settings parser reads it
+ * The runtime's settings document of a store, version 2, as the storefront runtime's settings parser reads it
  *
  * A function of the store and of whether the request is a test request, which the page cache varies on: nothing
  * about a visitor, a session or a customer, nothing private. A test request's document names the test variant of

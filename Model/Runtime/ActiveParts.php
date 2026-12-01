@@ -12,11 +12,11 @@ namespace Hryvinskyi\CookieConsent\Model\Runtime;
 use Psr\Log\LoggerInterface;
 
 /**
- * Asks every declared part whether the store's page carries it and for its slice, and keeps the parts that answer
+ * Asks every declared part whether the store's page starts it and for its slice, and keeps the parts that answer
  *
- * A part that throws, or hands back a slice that is not plain JSON data, is left out of the page and logged: the
- * slice is printed into a page the page cache shares, so nothing but data may reach it. Whether leaving a part out
- * leaves a usable runtime is the assembler's question, which knows which parts are required.
+ * A part that throws, or hands back a slice that is not plain JSON data, is left out of the active parts and logged:
+ * the slice is printed into a page the page cache shares, so nothing but data may reach it. Whether leaving a part
+ * out leaves a usable runtime is asked of RequiredPartsInterface by whoever needs a store's runtime.
  */
 class ActiveParts implements ActivePartsInterface
 {

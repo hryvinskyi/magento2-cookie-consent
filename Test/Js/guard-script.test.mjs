@@ -714,15 +714,16 @@ describe('guard-script part in the assembled runtime', function () {
      * A first page view under opt-in, with the gates and the guard in the page
      */
     function page() {
+        const codes = REQUIRED_PARTS.concat(['rule', 'gates', 'guard-script']);
         const settings = JSON.stringify({
             ...canonical,
             model: 'opt_in',
             privacySignal: false,
+            active: codes,
             parts: { ...slices, gates: CODES, 'guard-script': SETTINGS }
         });
         const dom = new FakeDom({ now: Date.now(), elements: { [SETTINGS_ID]: { textContent: settings } } });
         const win = Object.assign(fakeWindow(), dom.observerWindow());
-        const codes = REQUIRED_PARTS.concat(['rule', 'gates', 'guard-script']);
         runAssembled(assemble(codes), { window: win, document: dom });
 
         return { dom: dom, win: win };

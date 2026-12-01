@@ -47,8 +47,8 @@ class RuntimeAddressesFake implements RuntimeAddressesInterface
         ];
     }
 
-    public function script(int $storeId, string $fingerprint): string
+    public function script(): string
     {
-        return 'https://shop.example/store-' . $storeId . '/cookie-consent/runtime/script/h/' . $fingerprint;
+        return 'https://shop.example/static/frontend/Hryvinskyi_CookieConsent/js/runtime.js?v=1';
     }
 }

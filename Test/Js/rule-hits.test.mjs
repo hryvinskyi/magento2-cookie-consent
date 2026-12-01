@@ -673,11 +673,13 @@ describe('rule-hits part in the assembled runtime', function () {
      * @param {ReturnType<typeof session>} browser
      */
     function page(document, browser) {
+        const codes = REQUIRED_PARTS.concat(['rule', 'gates', 'guard-script', 'rule-hits']);
         const settings = JSON.stringify({
             ...canonical,
             model: 'opt_in',
             privacySignal: false,
             ...document,
+            active: codes,
             parts: {
                 ...slices,
                 gates: CODES,
@@ -695,7 +697,6 @@ describe('rule-hits part in the assembled runtime', function () {
             sessionStorage: browser.storage,
             crypto: browser.crypto
         });
-        const codes = REQUIRED_PARTS.concat(['rule', 'gates', 'guard-script', 'rule-hits']);
         runAssembled(assemble(codes), { window: win, document: dom });
 
         return {

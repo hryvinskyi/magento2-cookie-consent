@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Check;
 
 use Hryvinskyi\CookieConsent\Model\Check\PageMarkup;
+use Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileAddress;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -17,12 +18,13 @@ use PHPUnit\Framework\TestCase;
  */
 class PageMarkupTest extends TestCase
 {
-    public function testAPageWithTheExternalRuntimeAndGatedElementsIsRead(): void
+    public function testAPageThatLoadsTheRuntimeFileAndGatedElementsIsRead(): void
     {
         $html = '<html><head>'
             . '<script type="application/json" id="hryvinskyi-cookie-consent-config" data-consent-category="necessary">'
             . '{"v":1}</script>'
-            . '<script src="https://shop.example/cookie-consent/runtime/script/v/1/h/abc"'
+            . '<script src="https://shop.example/static/version17/frontend/Vendor/theme/en_US/'
+            . 'Hryvinskyi_CookieConsent/js/runtime.min.js?v=17"'
             . ' data-consent-category="necessary">'
             . '</script>'
             . '<script type="text/plain" data-consent-category="marketing"'
@@ -34,7 +36,7 @@ class PageMarkupTest extends TestCase
 
         self::assertSame(
             ['runtime' => true, 'settings' => true, 'scripts' => 2, 'embeds' => 1],
-            (new PageMarkup())->read($html)
+            $this->pageMarkup()->read($html)
         );
     }
 
@@ -46,7 +48,7 @@ class PageMarkupTest extends TestCase
 
         self::assertSame(
             ['runtime' => true, 'settings' => true, 'scripts' => 0, 'embeds' => 0],
-            (new PageMarkup())->read($html)
+            $this->pageMarkup()->read($html)
         );
     }
 
@@ -54,7 +56,12 @@ class PageMarkupTest extends TestCase
     {
         self::assertSame(
             ['runtime' => false, 'settings' => false, 'scripts' => 0, 'embeds' => 0],
-            (new PageMarkup())->read('<html><body><script src="/app.js"></script></body></html>')
+            $this->pageMarkup()->read('<html><body><script src="/app.js"></script></body></html>')
         );
+    }
+
+    private function pageMarkup(): PageMarkup
+    {
+        return new PageMarkup(new RuntimeFileAddress());
     }
 }

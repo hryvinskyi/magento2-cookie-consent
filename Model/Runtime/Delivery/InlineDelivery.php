@@ -9,16 +9,30 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Runtime\Delivery;
 
+use Hryvinskyi\CookieConsent\Api\RuntimeScriptInterface;
+
 /**
- * The runtime printed inside its element: no request stands between the page and the consent
+ * The store's script printed inside its element: no request stands between the page and the consent
+ *
+ * The script holds the store's active parts only. It is unavailable when it comes back empty; the store's script
+ * has logged why, so nothing is logged here.
  */
 class InlineDelivery implements RuntimeDeliveryInterface
 {
     /**
+     * @param RuntimeScriptInterface $runtime
+     */
+    public function __construct(private readonly RuntimeScriptInterface $runtime)
+    {
+    }
+
+    /**
      * @inheritDoc
      */
-    public function element(int $storeId, string $script): array
+    public function element(int $storeId): ?array
     {
-        return ['attributes' => [], 'content' => $script];
+        $script = $this->runtime->forStore($storeId);
+
+        return $script === '' ? null : ['attributes' => [], 'content' => $script];
     }
 }

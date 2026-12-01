@@ -12,10 +12,12 @@ namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake;
 use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAddressesInterface;
 
 /**
- * Fixed addresses; the script's address names the store and the fingerprint it was asked for
+ * Fixed addresses
  */
 class RuntimeAddressesFake implements RuntimeAddressesInterface
 {
+    public const SCRIPT = 'https://shop.example/static/frontend/Hryvinskyi_CookieConsent/js/runtime.js?v=1';
+
     /**
      * @param array{decisions: string, observations: string, declaration: string} $endpoints
      * @param array{modules: array{banner: string, preferences: string, declaration: string, embed: string,
@@ -50,8 +52,8 @@ class RuntimeAddressesFake implements RuntimeAddressesInterface
         return $this->ui;
     }
 
-    public function script(int $storeId, string $fingerprint): string
+    public function script(): string
     {
-        return 'https://shop.example/cookie-consent/runtime/script/store/' . $storeId . '/h/' . $fingerprint;
+        return self::SCRIPT;
     }
 }

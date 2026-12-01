@@ -529,6 +529,7 @@ describe('receipt part in the assembled runtime', function () {
     const PENDING_KEY = 'hryvinskyi_cookie_consent_pending';
     const canonical = map(load('config')['document'], 'document');
     const ENDPOINTS = map(canonical['endpoints'], 'endpoints');
+    const CODES = REQUIRED_PARTS.concat(['receipt']);
 
     /**
      * A page of a browser that raises the privacy signal or not, under the given model: with the signal booting
@@ -549,9 +550,9 @@ describe('receipt part in the assembled runtime', function () {
         }
         const doc = new FakeDocument({
             now: Date.now(),
-            elements: { [SETTINGS_ID]: { textContent: JSON.stringify({ ...canonical, model: model }) } }
+            elements: { [SETTINGS_ID]: { textContent: JSON.stringify({ ...canonical, model: model, active: CODES }) } }
         });
-        runAssembled(assemble(REQUIRED_PARTS.concat(['receipt'])), { window: win, document: doc });
+        runAssembled(assemble(CODES), { window: win, document: doc });
 
         return { win: win, network: network };
     }

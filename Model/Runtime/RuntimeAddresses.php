@@ -9,8 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Runtime;
 
-use Hryvinskyi\CookieConsent\Api\ConsentActivityInterface;
-use Hryvinskyi\CookieConsent\Model\Request\TestModeRequestInterface;
+use Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileInterface;
 use Hryvinskyi\CookieConsent\Model\Store\StoreViewAddressInterface;
 use Hryvinskyi\ThemeAssets\Api\AssetPathResolverInterface;
 use Magento\Framework\UrlInterface;
@@ -18,23 +17,20 @@ use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 
 /**
- * Builds the runtime's addresses from the store's base address and the asset repository
+ * Builds the runtime's addresses: the endpoints from the store's addresses, the static files from the asset repository
  *
- * Every address starts at the store's own base link address, as the platform gives it for the store; the static
- * files' addresses are the asset repository's for the storefront's current design. The file ids of the UI modules
- * and of the stylesheet are stated here and nowhere else. The runtime script's address, built for a test request,
- * ends in the test parameter as a path segment, which keeps the script's answer to a tester apart from an ordinary
- * visitor's in any cache keyed by the address, and makes the script's own request a test request too. The script's
- * and the declaration fragment's addresses name the store view with the store parameter when it shares its website's
- * address, so they are answered for the store view the page was rendered for, not the one a cookie or the website's
- * default would pick.
+ * The REST endpoints are StoreRestAddressInterface's, under the store's REST prefix. The declaration fragment's
+ * address starts at the store's own base link address, as the platform gives it for the store, and names a store view
+ * that shares its website's address with the store parameter, so it is answered for the store view the page was
+ * rendered for. The static files' addresses are the asset repository's for the storefront's current design; the
+ * file ids of the UI modules and of the stylesheet are stated here and nowhere else. The runtime file's address also
+ * carries the static content version as its query.
  */
 class RuntimeAddresses implements RuntimeAddressesInterface
 {
     public const DECISIONS_PATH = 'V1/cookie-consent/decisions';
     public const OBSERVATIONS_PATH = 'V1/cookie-consent/observations';
     public const DECLARATION_PATH = 'cookie-consent/ui/declaration';
-    public const SCRIPT_PATH = 'cookie-consent/runtime/script';
 
     /**
      * The UI modules the runtime imports on demand, by the name the settings document gives each
@@ -53,21 +49,23 @@ class RuntimeAddresses implements RuntimeAddressesInterface
     /** The stylesheet the runtime links on demand */
     public const STYLES = 'Hryvinskyi_CookieConsent::css/cookie-consent.css';
 
-    private const REST = 'rest/';
+    /** The query parameter of the runtime file's address that carries the static content version */
+    private const VERSION_PARAM = 'v';
+
     private const AREA = ['area' => 'frontend'];
 
     /**
      * @param StoreManagerInterface $storeManager
+     * @param StoreRestAddressInterface $restAddress
      * @param AssetPathResolverInterface $assets
      * @param ViewContextInterface $view
-     * @param ConsentActivityInterface $activity
      * @param StoreViewAddressInterface $storeViews
      */
     public function __construct(
         private readonly StoreManagerInterface $storeManager,
+        private readonly StoreRestAddressInterface $restAddress,
         private readonly AssetPathResolverInterface $assets,
         private readonly ViewContextInterface $view,
-        private readonly ConsentActivityInterface $activity,
         private readonly StoreViewAddressInterface $storeViews
     ) {
     }
@@ -77,14 +75,10 @@ class RuntimeAddresses implements RuntimeAddressesInterface
      */
     public function endpoints(int $storeId): array
     {
-        $store = $this->store($storeId);
-        $base = $this->base($store);
-        $rest = $base . self::REST . rawurlencode((string) $store->getCode()) . '/';
-
         return [
-            'decisions' => $rest . self::DECISIONS_PATH,
-            'observations' => $rest . self::OBSERVATIONS_PATH,
-            'declaration' => $this->storeViews->reach($storeId, $base . self::DECLARATION_PATH),
+            'decisions' => $this->restAddress->forRoute($storeId, self::DECISIONS_PATH),
+            'observations' => $this->restAddress->forRoute($storeId, self::OBSERVATIONS_PATH),
+            'declaration' => $this->storeViews->reach($storeId, $this->base($storeId) . self::DECLARATION_PATH),
         ];
     }
 
@@ -108,18 +102,10 @@ class RuntimeAddresses implements RuntimeAddressesInterface
     /**
      * @inheritDoc
      */
-    public function script(int $storeId, string $fingerprint): string
+    public function script(): string
     {
-        $address = $this->base($this->store($storeId)) . self::SCRIPT_PATH
-            . '/v/' . rawurlencode($this->view->getStaticVersion())
-            . '/h/' . rawurlencode($fingerprint);
-
-        return $this->storeViews->reach(
-            $storeId,
-            $this->activity->isTestRequest()
-                ? $address . '/' . TestModeRequestInterface::PARAM . '/' . TestModeRequestInterface::ENTER
-                : $address
-        );
+        return $this->asset(RuntimeFileInterface::FILE_ID)
+            . '?' . self::VERSION_PARAM . '=' . rawurlencode($this->view->getStaticVersion());
     }
 
     /**
@@ -137,28 +123,17 @@ class RuntimeAddresses implements RuntimeAddressesInterface
     /**
      * The store's base link address, ending in a slash
      *
-     * @param Store $store
-     * @return string
-     */
-    private function base(Store $store): string
-    {
-        return rtrim((string) $store->getBaseUrl(UrlInterface::URL_TYPE_LINK), '/') . '/';
-    }
-
-    /**
-     * The store model
-     *
      * @param int $storeId
-     * @return Store
-     * @throws \LogicException
+     * @return string
+     * @throws \LogicException the store cannot be resolved
      */
-    private function store(int $storeId): Store
+    private function base(int $storeId): string
     {
         $store = $this->storeManager->getStore($storeId);
         if (!$store instanceof Store) {
             throw new \LogicException('The store manager answered no store model for store ' . $storeId . '.');
         }
 
-        return $store;
+        return rtrim((string) $store->getBaseUrl(UrlInterface::URL_TYPE_LINK), '/') . '/';
     }
 }

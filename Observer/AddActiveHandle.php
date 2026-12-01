@@ -11,9 +11,9 @@ namespace Hryvinskyi\CookieConsent\Observer;
 
 use Hryvinskyi\CookieConsent\Api\ConsentActivityInterface;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
-use Hryvinskyi\CookieConsent\Api\RuntimeScriptInterface;
 use Hryvinskyi\CookieConsent\Api\StorefrontPolicyInterface;
 use Hryvinskyi\CookieConsent\Model\Request\CurrentStoreInterface;
+use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\RuntimeElementInterface;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\View\LayoutInterface;
@@ -24,9 +24,11 @@ use Psr\Log\LoggerInterface;
  *
  * Every storefront block of the module lives in that handle, so no block carries a condition of its own. With the
  * module not managing consent for the request, the one activity question is all that runs. With it managing
- * consent — on for the store, or a test request — the handle is added only when the store's policy and runtime
- * script are both available: otherwise nothing of the module is printed, and one critical line says why (the
- * script's own line names the file it could not read).
+ * consent — on for the store, or a test request — the handle is added only when the store's policy and runtime are
+ * both available: otherwise nothing of the module is printed, and one critical line says why (the runtime element's
+ * own line names what it lacks). Whether the runtime is available is the answer of the store's delivery mode, the
+ * same one that builds the runtime element in the head. A runtime element that cannot be built leaves the page
+ * without the module and logs one critical line, so no consent failure ever fails the page itself.
  */
 class AddActiveHandle implements ObserverInterface
 {
@@ -36,14 +38,14 @@ class AddActiveHandle implements ObserverInterface
      * @param CurrentStoreInterface $currentStore
      * @param ConsentActivityInterface $activity
      * @param StorefrontPolicyInterface $policies
-     * @param RuntimeScriptInterface $runtime
+     * @param RuntimeElementInterface $runtimeElement
      * @param LoggerInterface $logger
      */
     public function __construct(
         private readonly CurrentStoreInterface $currentStore,
         private readonly ConsentActivityInterface $activity,
         private readonly StorefrontPolicyInterface $policies,
-        private readonly RuntimeScriptInterface $runtime,
+        private readonly RuntimeElementInterface $runtimeElement,
         private readonly LoggerInterface $logger
     ) {
     }
@@ -74,7 +76,17 @@ class AddActiveHandle implements ObserverInterface
 
             return;
         }
-        if ($this->runtime->forStore($storeId) === '') {
+        try {
+            $element = $this->runtimeElement->forStore($storeId);
+        } catch (\Exception $e) {
+            $this->logger->critical(
+                'Cookie consent is not printed: the runtime element cannot be built.',
+                ['store' => $storeId, 'exception' => $e]
+            );
+
+            return;
+        }
+        if ($element === null) {
             return;
         }
         $layout->getUpdate()->addHandle(self::HANDLE);

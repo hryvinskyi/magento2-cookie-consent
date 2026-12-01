@@ -34,10 +34,10 @@ class ThemePartSource implements PartSourceInterface
     /**
      * @inheritDoc
      */
-    public function read(string $fileId): string
+    public function read(string $fileId, array $design): string
     {
         try {
-            return $this->assets->getContent($fileId, ['area' => 'frontend']);
+            return $this->assets->getContent($fileId, $design);
         } catch (\Exception $e) {
             $this->logger->error(
                 'The consent runtime file "' . $fileId . '" cannot be resolved.',

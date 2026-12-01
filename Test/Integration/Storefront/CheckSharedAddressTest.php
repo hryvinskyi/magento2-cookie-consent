@@ -39,11 +39,11 @@ use Magento\TestFramework\TestCase\AbstractController;
  * website, without an address of its own and with store codes kept out of addresses — through the real container
  *
  * Every address the check hands out for that store view names it with the platform's store parameter: the test
- * window's, the wizard's test address, each page the agent is sent to, the page's report endpoint, and the runtime
- * script's, so the platform serves that store view and not the website's default. The website's default store view
- * is reached by its address alone and gets no parameter. A report taken in another store view than the run's — the
- * platform served the test window another store view — stops the run as `other_store` instead of judging one store
- * view by another; a report taken in the run's own store view goes on as usual.
+ * window's, the wizard's test address, each page the agent is sent to, the page's report endpoint, and the
+ * declaration fragment's, so the platform serves that store view and not the website's default. The website's
+ * default store view is reached by its address alone and gets no parameter. A report taken in another store view
+ * than the run's — the platform served the test window another store view — stops the run as `other_store` instead
+ * of judging one store view by another; a report taken in the run's own store view goes on as usual.
  */
 #[AppArea('frontend')]
 #[AppIsolation(true)]
@@ -70,12 +70,7 @@ class CheckSharedAddressTest extends AbstractController
         self::assertStringNotContainsString(StoreManagerInterface::PARAM_NAME, $start->start($default, 1)['address']);
 
         $runtime = $this->service(RuntimeAddressesInterface::class);
-        self::assertStringEndsWith('?' . self::NAMED, $runtime->script($second, 'fingerprint'));
         self::assertStringEndsWith('?' . self::NAMED, $runtime->endpoints($second)['declaration']);
-        self::assertStringNotContainsString(
-            StoreManagerInterface::PARAM_NAME,
-            $runtime->script($default, 'fingerprint')
-        );
     }
 
     #[AppArea('adminhtml')]

@@ -12,7 +12,7 @@ namespace Hryvinskyi\CookieConsent\Test\Integration\Storefront;
 use Hryvinskyi\CookieConsent\Model\Cache\Type\ConsentCache;
 use Hryvinskyi\CookieConsent\Model\Config\ConsentSettings;
 use Hryvinskyi\CookieConsent\Model\Policy\StorefrontPolicy;
-use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAssembler;
+use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\StoreRuntimeElement;
 use Hryvinskyi\CookieConsent\Observer\AddActiveHandle;
 use Hryvinskyi\CookieConsent\Test\Integration\Fixture\CacheTypeSwitch;
 use Magento\Framework\Event;
@@ -60,14 +60,14 @@ class ActiveHandleTest extends TestCase
         self::assertInstanceOf(TestObjectManager::class, $objectManager);
         $this->objectManager = $objectManager;
         $this->consentCache = new CacheTypeSwitch(ConsentCache::TYPE_IDENTIFIER);
-        foreach ([StorefrontPolicy::class, RuntimeAssembler::class, AddActiveHandle::class] as $class) {
+        foreach ([StorefrontPolicy::class, StoreRuntimeElement::class, AddActiveHandle::class] as $class) {
             $this->objectManager->removeSharedInstance($class);
         }
     }
 
     protected function tearDown(): void
     {
-        foreach ([StorefrontPolicy::class, RuntimeAssembler::class] as $class) {
+        foreach ([StorefrontPolicy::class, StoreRuntimeElement::class] as $class) {
             $this->objectManager->removeSharedInstance($class);
         }
         $this->consentCache->restore();
@@ -82,7 +82,7 @@ class ActiveHandleTest extends TestCase
         $built = $this->sharedInstances();
         self::assertArrayHasKey(AddActiveHandle::class, $built, 'The observer ran.');
         self::assertArrayNotHasKey(StorefrontPolicy::class, $built, 'The policy reader was not built.');
-        self::assertArrayNotHasKey(RuntimeAssembler::class, $built, 'The runtime was not built.');
+        self::assertArrayNotHasKey(StoreRuntimeElement::class, $built, 'The runtime element was not built.');
         $this->generate($layout);
         self::assertNotFalse($layout->getBlock('cookie_notices'), 'The native notice stays.');
         self::assertFalse($layout->getBlock('hryvinskyi.cookie.consent.head.runtime'));

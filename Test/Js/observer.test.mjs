@@ -677,6 +677,7 @@ describe('observer part in the assembled runtime', function () {
                         ...canonical,
                         model: 'opt_in',
                         privacySignal: false,
+                        active: REQUIRED_PARTS.concat(['pattern', 'observer', 'guard-cookie']),
                         parts: {
                             pattern: DECLARED,
                             observer: { sample: 1 },
@@ -725,6 +726,7 @@ describe('observer part in the assembled runtime', function () {
                         ...canonical,
                         model: 'opt_in',
                         privacySignal: true,
+                        active: REQUIRED_PARTS.concat(['pattern', 'observer']),
                         parts: { pattern: DECLARED.concat([[COOKIE, 'cookie', 'necessary']]), observer: { sample: 1 } }
                     })
                 }

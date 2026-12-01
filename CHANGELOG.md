@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-01
+
+### Changed
+- With the script delivered as a file (the default), the page loads a static file of the theme, `Hryvinskyi_CookieConsent/js/runtime.js` (`runtime.min.js` when the store minifies JavaScript), which the web server or a CDN serves: no request for the script boots Magento. The file holds every declared part and is built by static content deployment, on its first request outside production mode. Its address ends in the static content version as a query string, so it changes with every deployment. A part file that cannot be read fails the file's build with a message naming it, which stops `setup:static-content:deploy` run in one process; with `--jobs` above 1 the command still ends successfully, so read its output. After the upgrade run `setup:upgrade`, `setup:di:compile`, `setup:static-content:deploy` and clean the cache, the page cache included. Where `pub/static` is kept (`setup:upgrade --keep-generated`, or a build that deploys into an existing `pub/static`), deploy into an emptied one or delete the published runtime file of each theme (`runtime.js`, or `runtime.min.js` on a store that minifies JavaScript): a deployment keeps a file that is already published.
+- The runtime settings document is version 2 and names the active parts in `active`; the composition root starts those and no others. `RuntimePartInterface::isActive()` decides whether a store starts a part, not whether its code is downloaded. Inline delivery still prints the store's own script with the active parts only. A storefront check that ran before the upgrade shows "Settings changed since this check. Run it again to be sure." until it is run again.
+- Outside production mode an edit to a part file shows after the published copy of the runtime file is deleted, as for any processed static file.
+- A theme's override of a part file reaches that theme's runtime file under every static deployment strategy; under the compact strategy a theme that overrides one gets a runtime file of its own.
+- The runtime file and the module's part files are kept out of the platform's JavaScript bundles by the module's view configuration (`etc/view.xml`), so a page that loads the bundles does not download the part files a second time beside the runtime.
+- The module requires `magento/module-developer` and `magento/module-deploy`.
+
+### Removed
+- The storefront address `cookie-consent/runtime/script`: a page cached before the upgrade that still names it loads no runtime until the page cache is cleaned.
+
 ## [1.1.1] - 2026-12-01
 
 ### Fixed

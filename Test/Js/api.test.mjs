@@ -621,6 +621,7 @@ describe('api part: where a decision was made', function () {
 describe('api part in the assembled runtime', function () {
     const SETTINGS_ID = 'hryvinskyi-cookie-consent-config';
     const canonical = map(load('config')['document'], 'document');
+    const codes = REQUIRED_PARTS.concat(['ui-loader', 'api']);
 
     /**
      * A page with the store's settings and an accept-all button, the runtime with the UI loader and the API
@@ -628,12 +629,12 @@ describe('api part in the assembled runtime', function () {
     function page() {
         const dom = new EventDom({
             now: Date.now(),
-            elements: { [SETTINGS_ID]: { textContent: JSON.stringify(canonical) } }
+            elements: { [SETTINGS_ID]: { textContent: JSON.stringify({ ...canonical, active: codes }) } }
         });
         const label = dom.element('span');
         dom.body.append(dom.element('button', { 'data-consent-action': 'accept-all' }).append(label));
         const win = Object.assign(fakeWindow(), dom.eventWindow());
-        runAssembled(assemble(REQUIRED_PARTS.concat(['ui-loader', 'api'])), { window: win, document: dom });
+        runAssembled(assemble(codes), { window: win, document: dom });
 
         return { dom: dom, win: win, label: label };
     }

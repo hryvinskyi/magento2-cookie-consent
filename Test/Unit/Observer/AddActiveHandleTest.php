@@ -22,7 +22,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Fake\PolicyCategoryFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\PolicyFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\RequestFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\StorefrontPolicyFake;
-use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeScriptFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeElementFake;
 use Magento\Framework\Event;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\View\Layout\ProcessorInterface;
@@ -53,7 +53,7 @@ class AddActiveHandleTest extends TestCase
 
     public function testWithTheModuleOnAndEverythingAvailableTheHandleIsAdded(): void
     {
-        $runtime = new RuntimeScriptFake('parts.run();');
+        $runtime = new RuntimeElementFake();
 
         $this->observer(new ConsentSettingsFake(true), $this->policies(), $runtime)->execute($this->event());
 
@@ -66,7 +66,7 @@ class AddActiveHandleTest extends TestCase
     {
         $settings = new ConsentSettingsFake(false);
         $policies = $this->policies();
-        $runtime = new RuntimeScriptFake();
+        $runtime = new RuntimeElementFake();
 
         $this->observer($settings, $policies, $runtime)->execute($this->event());
 
@@ -78,7 +78,7 @@ class AddActiveHandleTest extends TestCase
 
     public function testWithTheModuleOffATestRequestGetsTheHandle(): void
     {
-        $runtime = new RuntimeScriptFake('parts.run();');
+        $runtime = new RuntimeElementFake();
         $activity = new ConsentActivityFake(new ConsentSettingsFake(false), true, true);
 
         (new AddActiveHandle(new RequestFake(5), $activity, $this->policies(), $runtime, $this->logger))
@@ -96,7 +96,7 @@ class AddActiveHandleTest extends TestCase
                 throw new PolicyUnavailableException(PolicyUnavailableReason::InvalidPolicy, $storeId);
             }
         };
-        $runtime = new RuntimeScriptFake();
+        $runtime = new RuntimeElementFake();
 
         $this->observer(new ConsentSettingsFake(true), $policies, $runtime)->execute($this->event());
 
@@ -106,17 +106,38 @@ class AddActiveHandleTest extends TestCase
         self::assertSame(LogLevel::CRITICAL, $this->logger->records[0]['level']);
     }
 
-    public function testAnUnavailableRuntimeAddsNoHandle(): void
+    public function testAStoreWithNoRuntimeElementAddsNoHandleAndLogsNothingItself(): void
     {
-        $this->observer(new ConsentSettingsFake(true), $this->policies(), new RuntimeScriptFake(''))
+        $runtime = new RuntimeElementFake(null);
+
+        $this->observer(new ConsentSettingsFake(true), $this->policies(), $runtime)->execute($this->event());
+
+        self::assertSame([], $this->handles);
+        self::assertSame([5], $runtime->asked);
+        self::assertSame([], $this->logger->records);
+    }
+
+    public function testARuntimeElementThatCannotBeBuiltAddsNoHandleAndLogsOneCriticalLine(): void
+    {
+        $failure = new \LogicException('No runtime delivery is declared for the mode "deferred".');
+
+        $this->observer(new ConsentSettingsFake(true), $this->policies(), new RuntimeElementFake($failure))
             ->execute($this->event());
 
         self::assertSame([], $this->handles);
+        self::assertSame(
+            [[
+                'level' => LogLevel::CRITICAL,
+                'message' => 'Cookie consent is not printed: the runtime element cannot be built.',
+                'context' => ['store' => 5, 'exception' => $failure],
+            ]],
+            $this->logger->records
+        );
     }
 
     public function testAnEventWithoutALayoutIsLeftAlone(): void
     {
-        $runtime = new RuntimeScriptFake();
+        $runtime = new RuntimeElementFake();
 
         $this->observer(new ConsentSettingsFake(true), $this->policies(), $runtime)
             ->execute(new Observer(['event' => new Event([])]));
@@ -127,7 +148,7 @@ class AddActiveHandleTest extends TestCase
     private function observer(
         ConsentSettingsFake $settings,
         StorefrontPolicyInterface $policies,
-        RuntimeScriptFake $runtime
+        RuntimeElementFake $runtime
     ): AddActiveHandle {
         return new AddActiveHandle(
             new RequestFake(5),

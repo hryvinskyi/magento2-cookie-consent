@@ -18,8 +18,10 @@ namespace Hryvinskyi\CookieConsent\Api;
  * own implementing this interface.
  *
  * The file is a classic-script fragment that only assigns `parts['<code>'] = function (deps) { … }` and does
- * nothing else when the script is parsed: the runtime joins every active part's file into one closure and the
- * composition root calls each factory with its ports and its slice.
+ * nothing else when the script is parsed. Two scripts join part files into one closure: the store's script joins
+ * the store's active parts, and the runtime file every declared part, whether or not a store uses it. So a part
+ * file must do nothing when parsed even on a store that does not start the part; the composition root calls the
+ * factory of each part the settings start, with its ports and its slice.
  *
  * Everything a part answers is printed into a page the page cache shares between visitors: it may depend on the
  * store alone, never on a visitor, a session, a customer or a request, and it holds nothing private.
@@ -45,7 +47,7 @@ interface RuntimePartInterface
     public function getFileId(): string;
 
     /**
-     * Whether the store's page carries the part
+     * Whether the store's page starts the part
      *
      * @param int $storeId
      * @return bool

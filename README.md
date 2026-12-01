@@ -15,19 +15,32 @@ Cookie consent for Magento 2 without a third-party service: banner and preferenc
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4, PHP 8.1 or higher with `ext-intl`.
-- What it declares in `composer.json` and `etc/module.xml`: the platform's Store, Config, Backend, UI, CMS, Widget, Cookie, PageCache, Theme, Webapi and Cron modules, `laminas/laminas-http`, `psr/log`, `symfony/console`, and `hryvinskyi/magento2-base`, `hryvinskyi/magento2-head-tag-manager`, `hryvinskyi/magento2-theme-assets`, `hryvinskyi/magento2-admin-ui`, `hryvinskyi/magento2-configuration-fields`, `hryvinskyi/magento2-admin-setup-wizard`, `hryvinskyi/magento2-rate-limit` (request limits), `hryvinskyi/magento2-document-export` (CSV, PDF and file downloads), `hryvinskyi/magento2-clock` (the time) and `hryvinskyi/magento2-client-address` (the anonymised address of a record).
+- What it declares in `composer.json` and `etc/module.xml`: the platform's Store, Config, Backend, UI, CMS, Widget, Cookie, PageCache, Theme, Webapi, Cron, Developer and Deploy modules, `laminas/laminas-http`, `psr/log`, `symfony/console`, and `hryvinskyi/magento2-base`, `hryvinskyi/magento2-head-tag-manager`, `hryvinskyi/magento2-theme-assets`, `hryvinskyi/magento2-admin-ui`, `hryvinskyi/magento2-configuration-fields`, `hryvinskyi/magento2-admin-setup-wizard`, `hryvinskyi/magento2-rate-limit` (request limits), `hryvinskyi/magento2-document-export` (CSV, PDF and file downloads), `hryvinskyi/magento2-clock` (the time) and `hryvinskyi/magento2-client-address` (the anonymised address of a record).
 - Cron must run: the policy snapshots, the statistics, the suggestions, the exports and every cleanup are cron jobs (below).
 
 ## Installation
 
+Run these from the Magento root:
+
 ```bash
 composer require hryvinskyi/magento2-cookie-consent
 bin/magento setup:upgrade
-bin/magento setup:di:compile
+bin/magento setup:di:compile  # production mode only
+bin/magento setup:static-content:deploy  # production mode only
 bin/magento cache:flush
 ```
 
 The installation creates the four categories (`necessary`, `preferences`, `statistics`, `marketing`; `necessary` is the essential one), declares the platform's own cookies, stores revision 1 and enables the module's cache type. The banner stays off until it is switched on.
+
+### Upgrading to 1.2
+
+Version 1.2 delivers the script as a static file of the theme, built by static content deployment (see *The runtime file*). The address `cookie-consent/runtime/script/…` is gone. Run the sequence above, in that order. The cache clean at its end also removes the pages that still name the old address; flush any cache in front of the store (a reverse proxy, a CDN) as well, because a page cached before the upgrade waits for a "not found" answer in its head and runs without consent management until it is gone.
+
+**Static content deployment keeps a file that is already published.** The platform builds a static file only when its path does not exist in `pub/static`, and reports no error when it does. This holds for every script and stylesheet of the platform. The sequence above leaves no stale copy: `setup:upgrade` empties `pub/static` and `var/view_preprocessed` before the deployment. A copy survives where `pub/static` is kept — `setup:upgrade --keep-generated`, or a build that deploys into an existing `pub/static` — and a deployment there keeps a theme's published runtime file (`Hryvinskyi_CookieConsent/js/runtime.js`, or `runtime.min.js` on a store that minifies JavaScript): the parts of the release that built it, against the settings of the release you installed. Then deploy into an emptied `pub/static`, or delete the published copies first (*The runtime file*, below, has the commands).
+
+The release that first holds the file is not affected: there is no earlier copy. Every later release is, where `pub/static` is kept.
+
+A storefront check that finished before the upgrade shows "Settings changed since this check. Run it again to be sure." in the Check step of the setup wizard (**Stores › Cookie Consent › Setup**) until the check is run again: the check ties its result to a hash of the store's settings document, and version 2 of the document hashes differently.
 
 ## Getting started
 
@@ -64,7 +77,7 @@ Stores › Configuration › Hryvinskyi Extensions › Cookie Consent (section `
 | Texts | `texts/title`, `message`, `accept`, `reject`, `choose`, `link`, `privacy_page`, `renewal_title`, `renewal_message`, `signal_notice`, `saved` (empty means the translated default), `texts/keep_default_texts` | DWS; the last S only |
 | Observed | `observations/enabled`, `sample` (1 in 10 visits by default), `keep_days`, `cap` (1 000), the browser report limits, `statistics/count_visits` (off), `suggestions/run_limit` (50), `run_seconds` (50), `auto_declare` (off), `threshold` (0.85), `min_days` (2), `run_cap` (5), `day_cap` (20) | DW for the switch, D for the rest |
 | Blocking | `gate/enabled` (on), `gate/skip_paths`, `gate/script_guard` (on), `guard/mode` (`off`, `declared` by default, `strict`), `guard/unknown_category` | DW, DW, DWS, DWS, DWS |
-| Developer | `developer/console_log`, `runtime/delivery` (`external` by default, `inline`) | D, DW |
+| Developer | `developer/console_log`, `runtime/delivery` (*Script delivery*: `external` by default, `inline`; see *The runtime file*) | D, DW |
 
 A lifetime is read as at most 400 days and a retention as at least 400 days, wherever the value came from, so the purge never deletes a record younger than any consent can be.
 
@@ -84,7 +97,7 @@ Upgrading from 1.0 renames the trackers and catalogue suggestions the built-in c
 
 ## The storefront
 
-- The consent runtime is one script in `<head>`, ahead of every other script: an external file by default (`cookie-consent/runtime/script`, cached) or inline in every page. It is assembled on the server from parts; a vendor module adds its signal as a part.
+- The consent runtime is one script in `<head>`, ahead of every other script, made of parts; a vendor module adds its signal as a part. *Script delivery* chooses how a page gets it: as a static file (default) or inline (see *The runtime file*).
 - The banner, the dialog, the settings button and an embed's placeholder are templates in `view/base/templates/ui/` drawn by single-file ES modules loaded on demand from `view/base/web/js/ui/`. A theme overrides the templates as any template; the stylesheet's selectors are wrapped in `:where()` so a theme rule wins.
 - The cached page is the same for every visitor: nothing the server prints depends on the visitor's consent, so the full-page cache keeps working. The declaration is served as a cached fragment, `cookie-consent/ui/declaration`, fetched once per page view.
 - The platform's own cookie notice block is removed while the module manages consent on a store.
@@ -98,6 +111,46 @@ Upgrading from 1.0 renames the trackers and catalogue suggestions the built-in c
 **Every decision and every page load** remove the cookies and storage keys that the trackers of the refused categories declare (first-party, best effort): what a page wrote before the visitor's first choice, or while the cookie guard was off, goes too. It also tells every signal, and reloads the page when a withdrawn category already ran and *When Consent Is Withdrawn* says so.
 
 **The browser's privacy signal** (Global Privacy Control), when the store respects it, is applied as *Reject all* and a short notice is shown instead of the banner.
+
+## The runtime file
+
+With *Script delivery* set to the external file, the page's head holds the settings element, then one script element whose address is the static file `Hryvinskyi_CookieConsent/js/runtime.js` of the store's theme, or `runtime.min.js` when the store minifies JavaScript (**Stores › Configuration › Advanced › Developer › JavaScript Settings › Minify JavaScript Files**). The web server or a CDN serves it like any other static file; no request for it reaches PHP.
+
+- **The address carries the static content version** as a query string, `…/runtime.min.js?v=<version>`, so it changes with every deployment whether or not static file signing (**Stores › Configuration › Advanced › Developer › Static Files Settings › Sign Static Files**) is on. The addresses of the UI modules and of the stylesheet are plain static addresses: with signing off they do not change on a deployment, so leave signing on, as for every script and stylesheet of the store.
+- **The file holds every declared part**, the composition root last, in one closure, minified whatever the store's minification setting is — unless the minifier fails on it: then the file is published unminified, and an error line naming the file goes to `var/log/exception.log` (a minifier that throws) or `var/log/system.log` (one that returns nothing). It is the same for every store. Which parts a store starts is the settings document's business, not the file's: its `active` list names them, and the composition root makes only those. For the core module's parts the file is about 74 KiB (about 21 KiB gzipped).
+- **A published copy is never replaced.** The platform builds a static file only when its path is missing from `pub/static`, so after a part file or the composition root changes the copies of the old content stay until they are deleted. That happens on an upgrade that keeps `pub/static` (`setup:upgrade --keep-generated`, or a build that deploys into an existing `pub/static`; a plain `setup:upgrade` empties it), and after an edit in developer mode. From the Magento root, then clean the page cache:
+
+  ```bash
+  rm -f pub/static/frontend/*/*/*/Hryvinskyi_CookieConsent/js/runtime*.js
+  rm -f var/view_preprocessed/pub/static/frontend/*/*/*/Hryvinskyi_CookieConsent/js/runtime*.js
+  ```
+- **It is built by static content deployment**, by an asset preprocessor on the platform's own pipeline, from the part files the pool declares. Outside production mode it is built on its first request and served from `pub/static` after that. A theme's own copy of `js/runtime.js` overrides nothing: the content is always built, and the copy is ignored. To override a part, override the part's file (below). The module's view configuration (`etc/view.xml`) keeps the runtime file and the module's part files out of the platform's JavaScript bundles, which `setup:static-content:deploy` writes for every theme unless it runs with `--no-js-bundle` or `--no-javascript`.
+- **A part file that cannot be read fails the build of the runtime file**, as a stylesheet that does not compile does. `setup:static-content:deploy` prints the source path of the placeholder file, a line break and the cause, and deploys none of that theme and locale's files after it, nor its map:
+
+  ```text
+  Compilation from source: <path to view/frontend/web/js/runtime.js>
+  The consent runtime file cannot be built: the file "Hryvinskyi_CookieConsent::js/runtime/clock.js" is missing or empty.
+  ```
+
+  The cause is `the file "<file id>" is missing or empty.` for an empty or unreadable part file or composition root, and `the required parts <codes> are not declared.` when the pool lacks a part the composition root cannot start without (`config`, `consent`, `logger`, `clock`, `id`, `cookie-jar`, `page`, `signals`, `pending-receipts`, `kernel`).
+
+  Run in one process (the default), the deployment stops at the first theme and locale that meets the error and the command ends with an error. With `--jobs` above 1 (and PHP's `pcntl` extension), each theme and locale is deployed by a process of its own: the process that meets the error ends, the others go on, and the command still ends successfully. Either way, read the deployment's output, or the log that kept it, for `Compilation from source` lines, and check that the runtime file was published: `pub/static/frontend/<Vendor>/<theme>/<locale>/Hryvinskyi_CookieConsent/js/runtime.js`, or `runtime.min.js` on a store that minifies JavaScript. Under the compact strategy a theme that overrides no part has no copy of its own: its pages load the one under `pub/static/frontend/Magento/base/default/`.
+- **A part file that does not parse stops the runtime on every store that uses the file**, whether or not the store starts that part: the deployment does not notice, because the minifier does not parse. Run `node --check` on the file a deployment wrote, for example `node --check pub/static/frontend/<Vendor>/<theme>/<locale>/Hryvinskyi_CookieConsent/js/runtime.min.js`.
+- **With *Script delivery* set to inline**, every page prints the store's own script instead: the parts active for the store only, minified always. The core module's parts make about 44 KiB, which every page carries; the file is one request the browser caches.
+- **A store whose active parts lack one the composition root requires** gets neither the settings element nor the runtime element, whichever delivery is set, and one critical line in the log names the parts.
+- **A project that runs script optimizers** which merge or move local static scripts gives the runtime element their opt-out attributes through the `criticalScriptAttributes` argument of `Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar`, in a global `etc/di.xml`; each item is an attribute name and its text value, and the module adds none:
+
+  ```xml
+  <type name="Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar">
+      <arguments>
+          <argument name="criticalScriptAttributes" xsi:type="array">
+              <item name="data-example" xsi:type="string">true</item>
+          </argument>
+      </arguments>
+  </type>
+  ```
+
+  `data-example` stands for whichever attribute the optimizer reads.
 
 ## Records
 
@@ -167,7 +220,24 @@ A module adds to these pools in its own **global** `etc/di.xml` (an area `di.xml
 </type>
 ```
 
-A part's file assigns `parts['<code>'] = function (deps) { … }` and nothing else; a signal registers with `deps` and is told the model's default before any vendor tag runs, then the stored consent, then every change. Read ports for other modules include `Api\ConsentActivityInterface`, `Api\ConsentSettingsInterface`, `Api\DeclarationInterface`, `Api\BannerSettingsInterface`, `Api\BannerTextsInterface` and `Api\ConsentStatusInterface`.
+A part's file assigns `parts['<code>'] = function (deps) { … }` and nothing else, so it does nothing when it is parsed, on stores that do not start the part as well: the runtime file holds every declared part. `Api\RuntimePartInterface::isActive()` decides whether a store's page starts the part, not whether its code is downloaded; the store's script (`Api\RuntimeScriptInterface`, which inline delivery prints) holds the active parts only. A signal registers with `deps` and is told the model's default before any vendor tag runs, then the stored consent, then every change. Read ports for other modules include `Api\ConsentActivityInterface`, `Api\ConsentSettingsInterface`, `Api\DeclarationInterface`, `Api\BannerSettingsInterface`, `Api\BannerTextsInterface` and `Api\ConsentStatusInterface`.
+
+**Keeping a part's file out of the bundles.** The platform's JavaScript bundles take in the scripts of a theme that no view configuration excludes. This module excludes its own part files; a module that adds a part excludes that part's file in its own `etc/view.xml`, or a store that loads the bundles downloads the part a second time beside the runtime file:
+
+```xml
+<view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
+    <exclude>
+        <item type="file">Vendor_Module::js/runtime/signal-example.js</item>
+    </exclude>
+</view>
+```
+
+**The settings document** is the JSON in `<script type="application/json" id="hryvinskyi-cookie-consent-config">`, printed ahead of the runtime. It is version 2 (`v`). `active` lists the codes of the store's active parts in pool order, parts with no settings of their own included; `parts` holds the settings of the active parts that have any, by code. The composition root makes the parts `active` names and no other. The browser refuses a document that is another version, has no `active` list, or holds a value in it that is not a part code: nothing starts, gated scripts stay gated and the page works. It does not start either when `active` lacks a part the composition root requires; its error line, `The consent runtime did not start`, names the required parts that are not active. An active part the script does not carry (a page cached against a file from another release) is skipped with one warning that names it, and the rest starts; a known optional part gets its stand-in.
+
+**Overriding a part in a theme.** A theme overrides a part's file as it overrides any view file (for a core part, `<theme>/Hryvinskyi_CookieConsent/web/js/runtime/<part>.js`); the override is in that theme's runtime file after deployment, whichever static deployment strategy runs. The quick and standard strategies build a runtime file for every theme. The compact strategy deploys a module's file once for all themes, so the module adds a step to the deployment (`Model\Runtime\File\Deploy\OverriddenPartsProcessor`, on `Magento\Deploy\Package\Package`): a theme that overrides a part file or the composition root, itself or through a theme it inherits from, gets a runtime file of its own, and every other theme keeps sharing the module's.
+
+**Developing a part.** In developer mode the runtime file is built on the first request and then served from `pub/static`, so an edit to a part file or to the composition root shows only after the published copy is deleted (the commands are in *The runtime file*).
 
 ## Translations
 

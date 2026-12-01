@@ -44,18 +44,30 @@ use PHPUnit\Framework\TestCase;
  * as objects, leaves empty and refused slices out, and cannot end the element it is printed into; it says whether
  * the console log is on, whether the request is a test request, and how the store's trigger is drawn
  *
+ * The vector's document names the required parts, which have no slice, and the parts with one; the pool is declared
+ * in that order, so the vector proves that every active part is listed in pool order, an empty slice included, and
+ * that only the slices that are not empty are printed.
+ *
  * The vector's options are built by the real options builder from the vector's look and the module's built-in
  * phrases as a store in the source language reads them, so the vector proves the keys, their order and the English
  * wording the storefront receives.
  */
 class SettingsDocumentTest extends TestCase
 {
+    /** The parts the composition root requires, in pool order; none of them has a slice */
+    private const REQUIRED = [
+        'config', 'consent', 'logger', 'clock', 'id', 'cookie-jar', 'page', 'signals', 'pending-receipts', 'kernel',
+    ];
+
     public function testTheDocumentBuiltFromTheVectorsValuesIsTheVectorsDocument(): void
     {
         $expected = Vectors::map(Vectors::load('config')['document'] ?? null, 'document');
         $parts = Vectors::map($expected['parts'] ?? null, 'document.parts');
-        $items = ['config' => ['part' => new RuntimePartFake('config'), 'sortOrder' => 1]];
-        $order = 10;
+        $items = [];
+        $order = 1;
+        foreach (self::REQUIRED as $code) {
+            $items[$code] = ['part' => new RuntimePartFake($code), 'sortOrder' => $order++];
+        }
         foreach ($parts as $code => $slice) {
             $items[(string) $code] = [
                 'part' => new RuntimePartFake((string) $code, null, true, Vectors::map($slice, (string) $code)),
@@ -162,6 +174,15 @@ class SettingsDocumentTest extends TestCase
         ])->forStore(1);
 
         self::assertStringEndsWith('"parts":{}}', $json);
+    }
+
+    public function testWithNoActivePartTheActiveListIsAnEmptyList(): void
+    {
+        $json = $this->document($this->vectorDocument(), [
+            'gates' => ['part' => new RuntimePartFake('gates', null, false, ['necessary']), 'sortOrder' => 1],
+        ])->forStore(1);
+
+        self::assertStringEndsWith('"active":[],"parts":{}}', $json);
     }
 
     public function testASliceThatIsNotJsonDataIsRefused(): void

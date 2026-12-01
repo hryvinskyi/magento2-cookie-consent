@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Check;
 
-use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAddresses;
+use Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileAddressInterface;
 use Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar;
 
 /**
@@ -17,8 +17,8 @@ use Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar;
  * on it, and how many scripts and embeds wait for consent
  *
  * Only start tags are read, and a script's text is dropped first, so markup written inside a script never counts.
- * The settings element is the script with the settings element's id. The runtime is a script that loads the
- * runtime's address, or an inline script marked with the necessary category besides the settings element. A gated
+ * The settings element is the script with the settings element's id. The runtime is a script whose address loads the
+ * runtime file, or an inline script marked with the necessary category besides the settings element. A gated
  * script is a `text/plain` script with a consent category; a gated embed is any other element with a consent source
  * and a consent category and no `src`.
  *
@@ -31,6 +31,13 @@ class PageMarkup
     private const ATTRIBUTE = '/([^\s=\/>"\']+)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+)))?/';
     private const CATEGORY = 'data-consent-category';
     private const SOURCE = 'data-consent-src';
+
+    /**
+     * @param RuntimeFileAddressInterface $runtimeFile
+     */
+    public function __construct(private readonly RuntimeFileAddressInterface $runtimeFile)
+    {
+    }
 
     /**
      * What the page holds
@@ -70,11 +77,11 @@ class PageMarkup
      */
     private function isRuntime(array $attributes, bool $settings): bool
     {
-        if (str_contains($attributes['src'] ?? '', RuntimeAddresses::SCRIPT_PATH)) {
-            return true;
+        if (isset($attributes['src'])) {
+            return $this->runtimeFile->isAddress($attributes['src']);
         }
 
-        return !$settings && !isset($attributes['src'])
+        return !$settings
             && ($attributes[RuntimeRegistrar::OPT_OUT_ATTRIBUTE] ?? '') === RuntimeRegistrar::OPT_OUT_VALUE;
     }
 

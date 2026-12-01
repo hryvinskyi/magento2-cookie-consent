@@ -7,14 +7,17 @@
 
 /*
  * The composition root: the last file of the runtime closure and the only one that runs when it is parsed. It
- * reads the page's settings, calls every part's factory once with that part's ports and settings slice, and boots
- * the kernel.
+ * reads the page's settings, calls the factory of every part the settings start once with that part's ports and
+ * settings slice, and boots the kernel. The script may hold parts the store does not start: the settings' `active`
+ * list decides, and a part it does not name is treated as a part the script does not hold.
  *
- * Fail closed for gates, open for the page: without settings that parse, or without a required part, it logs one
- * line and does nothing more, so gated scripts stay gated and the page works. A known optional part that is
- * absent is replaced by a port that does nothing; one that throws is logged and replaced the same way; any other
- * part is an extension, logged and skipped when it throws. `pattern` and `rule` are libraries the page carries
- * only for the parts that need them: a part whose library is missing is not made, and the page still boots.
+ * Fail closed for gates, open for the page: without settings that parse, or without a required part in the script
+ * and in the list, it logs one line and does nothing more, so gated scripts stay gated and the page works. A known
+ * optional part that is absent is replaced by a port that does nothing; one that throws is logged and replaced the
+ * same way; any other part is an extension, made in the order of the list, logged and skipped when it throws, and
+ * skipped with one warning when the list names it and the script does not hold it. `pattern` and `rule` are
+ * libraries the settings start only for the parts that need them, and the script may hold them either way: a part
+ * whose library is missing is not made, and the page still boots.
  *
  * The console log stays silent until the settings parsed and turned it on. Every part that reports to the store is
  * told whether the page view is a test request through what it is handed, never through a global.
@@ -44,7 +47,39 @@
     let logger = Object.freeze({ info: nothing, warn: nothing, error: nothing });
 
     /**
-     * Makes an optional part; an absent one, or one whose factory throws, is replaced by what stands in for it
+     * The codes of the parts the settings start; none until they are read
+     *
+     * @type {readonly string[]}
+     */
+    let active = [];
+
+    /**
+     * Throws unless every required part passes the check
+     *
+     * @param {(code: string) => boolean} has
+     * @param {string} lack what a required part that fails the check is
+     * @returns {void}
+     */
+    function demand(has, lack) {
+        const lacking = REQUIRED.filter(function (code) {
+            return !has(code);
+        });
+        if (lacking.length > 0) {
+            throw new Error('Required parts are ' + lack + ': ' + lacking.join(', '));
+        }
+    }
+
+    /**
+     * @param {string} code
+     * @returns {boolean}
+     */
+    function started(code) {
+        return active.indexOf(code) >= 0;
+    }
+
+    /**
+     * Makes an optional part; one the settings do not start, an absent one, or one whose factory throws, is replaced
+     * by what stands in for it
      *
      * @template F, T
      * @param {string} code
@@ -54,7 +89,7 @@
      * @returns {T}
      */
     function optional(code, factory, create, absent) {
-        if (factory === undefined) {
+        if (factory === undefined || !started(code)) {
             return absent;
         }
         try {
@@ -79,18 +114,14 @@
      * @returns {T}
      */
     function needing(code, factory, name, library, create, absent) {
-        if (factory === undefined) {
-            return absent;
-        }
-        if (library === null) {
-            logger.warn('Part ' + code + ' needs part ' + name + ', which is not in the page');
-
-            return absent;
-        }
-        const given = library;
-
         return optional(code, factory, function (make) {
-            return create(make, given);
+            if (library === null) {
+                logger.warn('Part ' + code + ' needs part ' + name + ', which is not in the page');
+
+                return absent;
+            }
+
+            return create(make, library);
         }, absent);
     }
 
@@ -165,12 +196,9 @@
      */
     function wire() {
         logger = parts.logger({ console: win.console, log: false });
-        const missing = REQUIRED.filter(function (code) {
-            return typeof parts[code] !== 'function';
-        });
-        if (missing.length > 0) {
-            throw new Error('Required parts are missing: ' + missing.join(', '));
-        }
+        demand(function (code) {
+            return typeof parts[code] === 'function';
+        }, 'missing');
 
         const element = doc.getElementById(SETTINGS_ID);
         if (element === null) {
@@ -185,6 +213,8 @@
         }
 
         const config = parsed.config;
+        active = config.active;
+        demand(started, 'not active');
         logger = parts.logger({ console: win.console, log: config.log });
         const slices = config.parts;
         const clock = parts.clock({ date: Date });
@@ -343,22 +373,28 @@
         }, undefined);
         const registry = Object.freeze({ register: signals.register });
         const reader = Object.freeze({ current: kernel.current, allows: kernel.allows, subscribe: kernel.subscribe });
-        Object.keys(parts).forEach(function (code) {
+        active.forEach(function (code) {
             const factory = parts[code];
-            if (KNOWN.indexOf(code) === -1 && isFactory(factory)) {
-                optional(code, factory, function (create) {
-                    create({
-                        settings: slices[code],
-                        signals: registry,
-                        consent: reader,
-                        policy: config,
-                        logger: logger,
-                        win: win,
-                        doc: doc,
-                        test: config.test
-                    });
-                }, undefined);
+            if (KNOWN.indexOf(code) >= 0) {
+                return;
             }
+            if (!isFactory(factory)) {
+                logger.warn('Part ' + code + ' is active but the script does not carry it');
+
+                return;
+            }
+            optional(code, factory, function (create) {
+                create({
+                    settings: slices[code],
+                    signals: registry,
+                    consent: reader,
+                    policy: config,
+                    logger: logger,
+                    win: win,
+                    doc: doc,
+                    test: config.test
+                });
+            }, undefined);
         });
 
         return kernel;

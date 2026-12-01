@@ -12,15 +12,9 @@ namespace Hryvinskyi\CookieConsent\Test\Unit\ViewModel\Head;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableReason;
 use Hryvinskyi\CookieConsent\Api\Head\HeadSortOrderInterface;
-use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliveryMode;
-use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\ExternalDelivery;
-use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\InlineDelivery;
-use Hryvinskyi\CookieConsent\Model\Runtime\ScriptFingerprint;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\LoggerFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\RequestFake;
-use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\DeliverySettingsFake;
-use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeAddressesFake;
-use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeScriptFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeElementFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\SettingsDocumentFake;
 use Hryvinskyi\CookieConsent\Test\Unit\ViewModel\Head\Fake\HeadTagManagerFake;
 use Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar;
@@ -41,21 +35,16 @@ class RuntimeRegistrarTest extends TestCase
      * @var LoggerFake
      */
     private LoggerFake $logger;
-    /**
-     * @var DeliverySettingsFake
-     */
-    private DeliverySettingsFake $delivery;
 
     protected function setUp(): void
     {
         $this->head = new HeadTagManagerFake();
         $this->logger = new LoggerFake();
-        $this->delivery = new DeliverySettingsFake(DeliveryMode::Inline);
     }
 
     public function testTheSettingsAndTheInlineRuntimeAreRegisteredInTheirOrders(): void
     {
-        $this->registrar(new RuntimeScriptFake('parts.run();'), new SettingsDocumentFake('{"v":1}'))->register();
+        $this->registrar(new RuntimeElementFake(), new SettingsDocumentFake('{"v":1}'))->register();
 
         self::assertSame(
             [RuntimeRegistrar::SETTINGS_KEY, RuntimeRegistrar::RUNTIME_KEY],
@@ -86,7 +75,7 @@ class RuntimeRegistrarTest extends TestCase
     public function testTheCriticalAttributesGoOnTheRuntimeElementOnly(): void
     {
         $this->registrar(
-            new RuntimeScriptFake(),
+            new RuntimeElementFake(),
             new SettingsDocumentFake(),
             ['data-run-early' => '1', 'data-consent-category' => 'marketing']
         )->register();
@@ -102,37 +91,38 @@ class RuntimeRegistrarTest extends TestCase
         );
     }
 
-    public function testWithExternalDeliveryTheRuntimeNamesItsAddressAndHasNoContent(): void
+    public function testAnElementThatNamesAnAddressIsRegisteredWithItsAttributesAndNoContent(): void
     {
-        $this->delivery->mode = DeliveryMode::External;
+        $address = 'https://shop.example/static/frontend/Hryvinskyi_CookieConsent/js/runtime.js?v=1';
+        $element = new RuntimeElementFake(['attributes' => ['src' => $address], 'content' => null]);
 
-        $this->registrar(new RuntimeScriptFake('parts.run();'), new SettingsDocumentFake('{"v":1}'))->register();
+        $this->registrar($element, new SettingsDocumentFake('{"v":1}'), ['src' => 'https://other.example/a.js'])
+            ->register();
 
         $runtime = $this->head->elements[RuntimeRegistrar::RUNTIME_KEY];
         self::assertNull($runtime->content);
         self::assertSame(
-            [
-                'src' => 'https://shop.example/cookie-consent/runtime/script/store/1/h/'
-                    . (new ScriptFingerprint())->of('parts.run();'),
-                'data-consent-category' => 'necessary',
-            ],
-            $runtime->getAttributes()
+            ['src' => $address, 'data-consent-category' => 'necessary'],
+            $runtime->getAttributes(),
+            'The element\'s own attributes win over the critical ones.'
         );
         self::assertSame('{"v":1}', $this->head->elements[RuntimeRegistrar::SETTINGS_KEY]->content);
+        self::assertSame([1], $element->asked);
     }
 
-    public function testAnUnavailableRuntimeRegistersNothing(): void
+    public function testAStoreWithNoRuntimeElementRegistersNeitherElementAndLogsNothingItself(): void
     {
-        $this->registrar(new RuntimeScriptFake(''), new SettingsDocumentFake())->register();
+        $this->registrar(new RuntimeElementFake(null), new SettingsDocumentFake())->register();
 
         self::assertSame([], $this->head->elements);
+        self::assertSame([], $this->logger->records);
     }
 
     public function testSettingsThatCannotBeBuiltRegisterNothingAndLogOneCriticalLine(): void
     {
         $failure = new PolicyUnavailableException(PolicyUnavailableReason::InvalidPolicy, 1);
 
-        $this->registrar(new RuntimeScriptFake(), new SettingsDocumentFake('', $failure))->register();
+        $this->registrar(new RuntimeElementFake(), new SettingsDocumentFake('', $failure))->register();
 
         self::assertSame([], $this->head->elements);
         self::assertCount(1, $this->logger->records);
@@ -143,29 +133,23 @@ class RuntimeRegistrarTest extends TestCase
     {
         $this->head->failingCall = 2;
 
-        $this->registrar(new RuntimeScriptFake(), new SettingsDocumentFake())->register();
+        $this->registrar(new RuntimeElementFake(), new SettingsDocumentFake())->register();
 
         self::assertSame([], $this->head->elements);
         self::assertCount(1, $this->logger->records);
         self::assertSame(LogLevel::CRITICAL, $this->logger->records[0]['level']);
     }
 
-    public function testAModeWithNoDeclaredDeliveryRegistersNothing(): void
+    public function testAnElementThatCannotBeBuiltRegistersNothingAndLogsOneCriticalLine(): void
     {
-        $registrar = new RuntimeRegistrar(
-            new RequestFake(),
-            new RuntimeScriptFake(),
-            new SettingsDocumentFake(),
-            $this->delivery,
-            $this->head,
-            $this->logger,
-            []
-        );
+        $failure = new \LogicException('No runtime delivery is declared for the mode "deferred".');
 
-        $registrar->register();
+        $this->registrar(new RuntimeElementFake($failure), new SettingsDocumentFake())->register();
 
         self::assertSame([], $this->head->elements);
+        self::assertCount(1, $this->logger->records);
         self::assertSame(LogLevel::CRITICAL, $this->logger->records[0]['level']);
+        self::assertSame($failure, $this->logger->records[0]['context']['exception'] ?? null);
     }
 
     /**
@@ -176,7 +160,7 @@ class RuntimeRegistrarTest extends TestCase
     {
         $this->expectException(\LogicException::class);
 
-        $this->registrar(new RuntimeScriptFake(), new SettingsDocumentFake(), $attributes);
+        $this->registrar(new RuntimeElementFake(), new SettingsDocumentFake(), $attributes);
     }
 
     /**
@@ -193,27 +177,22 @@ class RuntimeRegistrarTest extends TestCase
     }
 
     /**
-     * @param RuntimeScriptFake $runtime
+     * @param RuntimeElementFake $element
      * @param SettingsDocumentFake $settings
      * @param array<array-key, mixed> $critical
      * @return RuntimeRegistrar
      */
     private function registrar(
-        RuntimeScriptFake $runtime,
+        RuntimeElementFake $element,
         SettingsDocumentFake $settings,
         array $critical = []
     ): RuntimeRegistrar {
         return new RuntimeRegistrar(
             new RequestFake(1),
-            $runtime,
+            $element,
             $settings,
-            $this->delivery,
             $this->head,
             $this->logger,
-            [
-                'inline' => new InlineDelivery(),
-                'external' => new ExternalDelivery(new RuntimeAddressesFake(), new ScriptFingerprint()),
-            ],
             $critical
         );
     }

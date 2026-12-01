@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
+    <!--
+        Keeps the runtime file and this module's part files out of every theme's JavaScript bundles. They are classic
+        scripts joined on the server, which no RequireJS module asks for; the page loads the runtime file by a script
+        element of its own, so a bundle that held them would only add their bytes to every page. Every theme's view
+        configuration takes these items in beside its own. A module that declares a part of its own excludes that
+        part's file in its own view configuration.
+    -->
+    <exclude>
+        <item type="file">Hryvinskyi_CookieConsent::js/runtime.js</item>
+        <item type="directory">Hryvinskyi_CookieConsent::js/runtime</item>
+    </exclude>
+</view>

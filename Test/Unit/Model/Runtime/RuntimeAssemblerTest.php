@@ -11,7 +11,9 @@ namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime;
 
 use Hryvinskyi\CookieConsent\Model\Cache\PolicyCacheTag;
 use Hryvinskyi\CookieConsent\Model\Runtime\ActiveParts;
+use Hryvinskyi\CookieConsent\Model\Runtime\ClosureAssembler;
 use Hryvinskyi\CookieConsent\Model\Runtime\PartPool;
+use Hryvinskyi\CookieConsent\Model\Runtime\RequiredParts;
 use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAssembler;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\ConsentCacheFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\LoggerFake;
@@ -20,6 +22,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\PartSourceFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimePartFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\ViewContextFake;
 use Magento\Framework\Code\Minifier\AdapterInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LogLevel;
 
@@ -59,7 +62,7 @@ class RuntimeAssemblerTest extends TestCase
         $this->source = new PartSourceFake([
             self::CONFIG => self::CONFIG_SOURCE,
             self::CONSENT => self::CONSENT_SOURCE,
-            RuntimeAssembler::MAIN_FILE_ID => self::MAIN_SOURCE,
+            ClosureAssembler::MAIN_FILE_ID => self::MAIN_SOURCE,
         ]);
         $this->view = new ViewContextFake();
     }
@@ -74,7 +77,7 @@ class RuntimeAssemblerTest extends TestCase
             . "\n})();\n",
             $script
         );
-        self::assertSame([self::CONFIG, self::CONSENT, RuntimeAssembler::MAIN_FILE_ID], $this->source->reads);
+        self::assertSame([self::CONFIG, self::CONSENT, ClosureAssembler::MAIN_FILE_ID], $this->source->reads);
     }
 
     public function testThePartsAreJoinedInPoolOrderWithTheCompositionRootLast(): void
@@ -99,12 +102,38 @@ class RuntimeAssemblerTest extends TestCase
         self::assertStringStartsWith('(function () {var parts = {};parts[\'config\']', $script);
     }
 
-    public function testAFailingMinifierLeavesTheScriptUnminifiedAndIsLogged(): void
-    {
-        $script = $this->assembler(new MinifierFake(new \RuntimeException('unterminated regex')))->forStore(1);
+    #[DataProvider('failingMinifiers')]
+    public function testAFailingMinifierLeavesTheScriptUnminifiedAndIsLoggedWithTheStore(
+        AdapterInterface $minifier
+    ): void {
+        $script = $this->assembler($minifier)->forStore(3);
 
         self::assertStringStartsWith("(function () {\n    var parts = {};\n", $script);
+        self::assertCount(1, $this->logger->records);
         self::assertSame(LogLevel::ERROR, $this->logger->records[0]['level']);
+        self::assertSame(3, $this->logger->records[0]['context']['store'] ?? null);
+    }
+
+    /**
+     * A minifier that throws, and one that returns nothing: the two ways the closure stays unminified
+     *
+     * @return array<string, array{AdapterInterface}>
+     */
+    public static function failingMinifiers(): array
+    {
+        return [
+            'it throws' => [new MinifierFake(new \RuntimeException('unterminated regex'))],
+            'it returns nothing' => [new class implements AdapterInterface {
+                /**
+                 * @param string $content
+                 * @return string
+                 */
+                public function minify($content)
+                {
+                    return " \n";
+                }
+            }],
+        ];
     }
 
     public function testAnEmptyPartFileMakesTheScriptUnavailableNamingTheFile(): void
@@ -125,10 +154,10 @@ class RuntimeAssemblerTest extends TestCase
 
     public function testAnEmptyCompositionRootMakesTheScriptUnavailable(): void
     {
-        $this->source->files[RuntimeAssembler::MAIN_FILE_ID] = '';
+        $this->source->files[ClosureAssembler::MAIN_FILE_ID] = '';
 
         self::assertSame('', $this->assembler(new MinifierFake())->forStore(1));
-        $this->assertOneCriticalLineNaming(RuntimeAssembler::MAIN_FILE_ID);
+        $this->assertOneCriticalLineNaming(ClosureAssembler::MAIN_FILE_ID);
     }
 
     public function testAMissingRequiredPartMakesTheScriptUnavailable(): void
@@ -256,13 +285,12 @@ class RuntimeAssemblerTest extends TestCase
 
         return new RuntimeAssembler(
             new ActiveParts(new PartPool($items), $this->logger),
-            $this->source,
-            $minifier,
+            new RequiredParts(['config', 'consent']),
+            new ClosureAssembler($this->source, $minifier, $this->logger),
             $this->cache,
             new PolicyCacheTag(),
             $this->view,
-            $this->logger,
-            ['config', 'consent']
+            $this->logger
         );
     }
 

@@ -13,9 +13,16 @@ use Hryvinskyi\CookieConsent\Api\RuntimePartInterface;
 
 /**
  * A part with a fixed code, file, activity and slice; either answer may be a failure it throws instead
+ *
+ * It records every question about a store it was asked: `isActive` and `config`, in order.
  */
 class RuntimePartFake implements RuntimePartInterface
 {
+    /**
+     * @var list<string>
+     */
+    public array $questions = [];
+
     /**
      * @param string $code
      * @param string|null $fileId the code's file in this module when null
@@ -42,6 +49,7 @@ class RuntimePartFake implements RuntimePartInterface
 
     public function isActive(int $storeId): bool
     {
+        $this->questions[] = 'isActive';
         if ($this->active instanceof \Throwable) {
             throw $this->active;
         }
@@ -51,6 +59,7 @@ class RuntimePartFake implements RuntimePartInterface
 
     public function config(int $storeId): array
     {
+        $this->questions[] = 'config';
         if ($this->slice instanceof \Throwable) {
             throw $this->slice;
         }

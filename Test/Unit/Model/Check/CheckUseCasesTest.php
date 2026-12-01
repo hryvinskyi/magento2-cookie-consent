@@ -22,6 +22,7 @@ use Hryvinskyi\CookieConsent\Model\Check\StartCheck;
 use Hryvinskyi\CookieConsent\Model\Check\StopCheck;
 use Hryvinskyi\CookieConsent\Model\Check\StorefrontFetcherInterface;
 use Hryvinskyi\CookieConsent\Model\Config\TestModeSettingsInterface;
+use Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileAddress;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\ConsentSettingsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Check\Fake\CheckRunFactoryFake;
 use PHPUnit\Framework\TestCase;
@@ -125,7 +126,7 @@ class CheckUseCasesTest extends TestCase
             $this->kit->runs,
             $this->kit->storefront,
             $fetcher,
-            new PageMarkup(),
+            new PageMarkup(new RuntimeFileAddress()),
             $this->kit->verdicts
         ))->inspect((int) $run->getId());
 

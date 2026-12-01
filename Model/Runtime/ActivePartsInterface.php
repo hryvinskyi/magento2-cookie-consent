@@ -12,9 +12,11 @@ namespace Hryvinskyi\CookieConsent\Model\Runtime;
 use Hryvinskyi\CookieConsent\Api\RuntimePartInterface;
 
 /**
- * The parts a store's page carries, each with its settings slice
+ * The parts a store's page starts, each with its settings slice
  *
- * The script and the settings document both read this one answer, so a part is either in both or in neither.
+ * This is the one answer to which parts are active for a store: the store's script, the settings document's `active`
+ * list and its slices all read it, and every other reader of a store's active parts asks it too, so no two readers
+ * can disagree about a part.
  */
 interface ActivePartsInterface
 {

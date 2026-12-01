@@ -85,13 +85,14 @@ function view(allowed) {
 }
 
 /**
- * The settings document of the vectors with the given part slices, as the page prints it
+ * The settings document of the vectors with the given part slices, starting the library, the sweep and the API, as
+ * the page prints it
  *
  * @param {Record<string, unknown>} parts
  * @returns {string}
  */
 function settingsWith(parts) {
-    return JSON.stringify({ ...canonical, parts: parts });
+    return JSON.stringify({ ...canonical, active: REQUIRED_PARTS.concat(['pattern', 'sweep', 'api']), parts: parts });
 }
 
 /**
@@ -197,6 +198,7 @@ describe('the guard-script and rule slices of the shared fixture', function () {
             ...canonical,
             model: 'opt_in',
             privacySignal: false,
+            active: REQUIRED_PARTS.concat(['rule', 'gates', 'guard-script']),
             parts: { gates: codes, 'guard-script': map(guard['slice'], 'guard-script.slice') }
         });
         const dom = new FakeDom({ now: Date.now(), elements: { [SETTINGS_ID]: { textContent: settings } } });

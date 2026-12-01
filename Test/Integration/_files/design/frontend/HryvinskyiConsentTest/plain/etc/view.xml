@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!--
+    The size of the theme's JavaScript bundles. The platform's bundler reads it from the theme's view configuration
+    and has no default of its own: with no size set, it reads an empty value as a size of zero and writes every file
+    into a bundle of its own.
+-->
+<view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
+    <vars module="Js_Bundle">
+        <var name="bundle_size">1MB</var>
+    </vars>
+</view>

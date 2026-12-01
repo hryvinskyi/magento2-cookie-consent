@@ -115,9 +115,9 @@ interface UiSettings {
     readonly options: UiOptions;
 }
 
-/** The runtime config document, version 1; a policy as well, through its first four fields */
+/** The runtime config document, version 2; a policy as well, through its first four fields */
 interface RuntimeConfig extends Policy {
-    readonly v: 1;
+    readonly v: 2;
     readonly policyHash: string;
     readonly privacySignal: boolean;
     readonly reloadOnWithdraw: boolean;
@@ -128,12 +128,20 @@ interface RuntimeConfig extends Policy {
     readonly cookie: CookieSettings;
     readonly endpoints: Endpoints;
     readonly ui: UiSettings;
+    /** The codes of the parts the page starts, in the store's pool order */
+    readonly active: readonly string[];
     /** One slice per part code, left for that part to parse */
     readonly parts: Readonly<Record<string, unknown>>;
 }
 
 /** The reason of a refused document is the path of the first field that broke, such as `$.cookie.name` */
 type ConfigResult = Result<'config', RuntimeConfig, string>;
+
+/** Reads one field of the settings document, or refuses it at the field's path */
+type FieldReader<V> = (value: unknown, path: string) => V;
+
+/** Asks the record the settings parser is reading for one of its own fields and reads it with the field's reader */
+type FieldOf = <V>(key: string, read: FieldReader<V>) => V;
 
 interface ConfigOptions {
     /** The origins an address may belong to, such as `https://shop.example`; the page's own at least */

@@ -3,7 +3,7 @@
     "https://shop.example"
   ],
   "document": {
-    "v": 1,
+    "v": 2,
     "model": "opt_in",
     "revision": 7,
     "lifetime": 31536000,
@@ -76,6 +76,20 @@
         "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
       }
     },
+    "active": [
+      "config",
+      "consent",
+      "logger",
+      "clock",
+      "id",
+      "cookie-jar",
+      "page",
+      "signals",
+      "pending-receipts",
+      "kernel",
+      "signal-native",
+      "guard-cookie"
+    ],
     "parts": {
       "signal-native": {
         "name": "user_allowed_save_cookie",
@@ -101,7 +115,7 @@
     {
       "change": "an empty policy hash",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -152,6 +166,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -177,7 +205,7 @@
     {
       "change": "a cookie domain with a leading dot",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -228,6 +256,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -253,7 +295,7 @@
     {
       "change": "a cookie domain without a leading dot",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -304,6 +346,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -329,7 +385,7 @@
     {
       "change": "sameSite None on a secure cookie",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -380,6 +436,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -405,7 +475,7 @@
     {
       "change": "sameSite Strict on a cookie that is not secure",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -456,6 +526,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -481,7 +565,7 @@
     {
       "change": "static addresses on another https host",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -532,6 +616,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -557,7 +655,7 @@
     {
       "change": "a non-empty flat ui.options",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -612,6 +710,20 @@
             "sample_flag": false
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -637,7 +749,7 @@
     {
       "change": "one category, the essential one",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -676,6 +788,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -701,7 +827,7 @@
     {
       "change": "the essential category last, model opt_out, no privacy signal",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_out",
         "revision": 7,
         "lifetime": 31536000,
@@ -744,6 +870,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -769,7 +909,7 @@
     {
       "change": "model notice, the highest revision the cookie can spell",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "notice",
         "revision": 999999999,
         "lifetime": 31536000,
@@ -820,6 +960,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -845,7 +999,7 @@
     {
       "change": "no part slices",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -896,13 +1050,27 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {}
       }
     },
     {
       "change": "a cookie path below the root",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -953,6 +1121,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -978,7 +1160,7 @@
     {
       "change": "a test request with the console log on and the trigger in the footer",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -1051,6 +1233,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1079,7 +1275,7 @@
       "change": "a document that is a list",
       "document": [
         {
-          "v": 1,
+          "v": 2,
           "model": "opt_in",
           "revision": 7,
           "lifetime": 31536000,
@@ -1126,6 +1322,20 @@
             "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
             "options": {}
           },
+          "active": [
+            "config",
+            "consent",
+            "logger",
+            "clock",
+            "id",
+            "cookie-jar",
+            "page",
+            "signals",
+            "pending-receipts",
+            "kernel",
+            "signal-native",
+            "guard-cookie"
+          ],
           "parts": {
             "signal-native": {
               "websiteId": 1,
@@ -1156,9 +1366,9 @@
       "reason": "$"
     },
     {
-      "change": "v is 2",
+      "change": "v is 1",
       "document": {
-        "v": 2,
+        "v": 1,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -1209,6 +1419,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1286,6 +1510,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1312,7 +1550,7 @@
     {
       "change": "model outside the three",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt-in",
         "revision": 7,
         "lifetime": 31536000,
@@ -1363,6 +1601,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1389,7 +1641,7 @@
     {
       "change": "revision 0",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 0,
         "lifetime": 31536000,
@@ -1440,6 +1692,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1466,7 +1732,7 @@
     {
       "change": "revision not an integer",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7.5,
         "lifetime": 31536000,
@@ -1517,6 +1783,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1543,7 +1823,7 @@
     {
       "change": "revision longer than the cookie can spell",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 1000000000,
         "lifetime": 31536000,
@@ -1594,6 +1874,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1620,7 +1914,7 @@
     {
       "change": "lifetime 0",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 0,
@@ -1671,6 +1965,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1697,7 +2005,7 @@
     {
       "change": "lifetime a string",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": "31536000",
@@ -1748,6 +2056,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1774,7 +2096,7 @@
     {
       "change": "policy hash in upper case",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -1825,6 +2147,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1851,7 +2187,7 @@
     {
       "change": "policy hash of 63 characters",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -1902,6 +2238,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -1928,7 +2278,7 @@
     {
       "change": "privacySignal a string",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -1979,6 +2329,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2005,7 +2369,7 @@
     {
       "change": "reloadOnWithdraw missing",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2055,6 +2419,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2081,7 +2459,7 @@
     {
       "change": "log missing",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2153,6 +2531,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2179,7 +2571,7 @@
     {
       "change": "log a string",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2252,6 +2644,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2278,7 +2684,7 @@
     {
       "change": "test missing",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2350,6 +2756,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2376,7 +2796,7 @@
     {
       "change": "test a number",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2449,6 +2869,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2475,7 +2909,7 @@
     {
       "change": "no category",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2509,6 +2943,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2535,7 +2983,7 @@
     {
       "change": "no essential category",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2586,6 +3034,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2612,7 +3074,7 @@
     {
       "change": "two essential categories",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2663,6 +3125,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2689,7 +3165,7 @@
     {
       "change": "an essential flag that is not a boolean",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2740,6 +3216,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2766,7 +3256,7 @@
     {
       "change": "a code outside the grammar",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2817,6 +3307,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2843,7 +3347,7 @@
     {
       "change": "a repeated code",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -2894,6 +3398,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -2920,7 +3438,7 @@
     {
       "change": "33 categories",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3087,6 +3605,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3113,7 +3645,7 @@
     {
       "change": "a category with a field of no meaning here",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3165,6 +3697,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3191,7 +3737,7 @@
     {
       "change": "a cookie name that is not a token",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3242,6 +3788,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3268,7 +3828,7 @@
     {
       "change": "a cookie path not starting with a slash",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3319,6 +3879,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3345,7 +3919,7 @@
     {
       "change": "a cookie path that would end the attribute",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3396,6 +3970,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3422,7 +4010,7 @@
     {
       "change": "a cookie domain with a path",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3473,6 +4061,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3499,7 +4101,7 @@
     {
       "change": "secure not a boolean",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3550,6 +4152,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3576,7 +4192,7 @@
     {
       "change": "sameSite in lower case",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3627,6 +4243,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3653,7 +4283,7 @@
     {
       "change": "sameSite None on a cookie that is not secure",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3704,6 +4334,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3730,7 +4374,7 @@
     {
       "change": "a cookie field of no meaning here",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3782,6 +4426,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3808,7 +4466,7 @@
     {
       "change": "a decisions endpoint on another host",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3859,6 +4517,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3885,7 +4557,7 @@
     {
       "change": "a decisions endpoint whose host only starts like the origin",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -3936,6 +4608,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -3962,7 +4648,7 @@
     {
       "change": "a decisions endpoint with user information before another host",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4013,6 +4699,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4039,7 +4739,7 @@
     {
       "change": "an observations endpoint over http on an https origin",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4090,6 +4790,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4116,7 +4830,7 @@
     {
       "change": "a relative declaration address",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4167,6 +4881,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4193,7 +4921,7 @@
     {
       "change": "a declaration address with a space",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4244,6 +4972,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4270,7 +5012,7 @@
     {
       "change": "a banner module over http on another host",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4321,6 +5063,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4347,7 +5103,7 @@
     {
       "change": "an embed module that is a script address",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4398,6 +5154,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4424,7 +5194,7 @@
     {
       "change": "a missing preferences module",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4474,6 +5244,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4500,7 +5284,7 @@
     {
       "change": "a missing trigger module",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4572,6 +5356,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4598,7 +5396,7 @@
     {
       "change": "a trigger module over http on another host",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4671,6 +5469,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4697,7 +5509,7 @@
     {
       "change": "a stylesheet address that is scheme-relative",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4748,6 +5560,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4774,7 +5600,7 @@
     {
       "change": "the trigger style missing",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4846,6 +5672,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4872,7 +5712,7 @@
     {
       "change": "a trigger style no store has",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -4945,6 +5785,20 @@
             "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -4971,7 +5825,7 @@
     {
       "change": "an option holding an object",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -5026,6 +5880,20 @@
             }
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -5052,7 +5920,7 @@
     {
       "change": "an option holding null",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -5105,6 +5973,20 @@
             "sample_empty": null
           }
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -5131,7 +6013,7 @@
     {
       "change": "options as a list",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -5182,6 +6064,20 @@
           "trigger": "float",
           "options": []
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -5206,9 +6102,447 @@
       "reason": "$.ui.options"
     },
     {
+      "change": "active missing",
+      "reason": "$.active",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      }
+    },
+    {
+      "change": "active a map of codes",
+      "reason": "$.active",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": {
+          "config": true,
+          "consent": true,
+          "logger": true,
+          "clock": true,
+          "id": true,
+          "cookie-jar": true,
+          "page": true,
+          "signals": true,
+          "pending-receipts": true,
+          "kernel": true,
+          "signal-native": true,
+          "guard-cookie": true
+        },
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      }
+    },
+    {
+      "change": "an active entry that is not a string",
+      "reason": "$.active[3]",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          1,
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      }
+    },
+    {
+      "change": "an active entry outside the part-code grammar",
+      "reason": "$.active[10]",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "Signal Native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      }
+    },
+    {
       "change": "parts as a list",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -5259,6 +6593,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": []
       },
       "reason": "$.parts"
@@ -5266,7 +6614,7 @@
     {
       "change": "a part code outside its grammar",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -5317,6 +6665,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "Guard Cookie": {}
         }
@@ -5326,7 +6688,7 @@
     {
       "change": "a field of no meaning at the top",
       "document": {
-        "v": 1,
+        "v": 2,
         "model": "opt_in",
         "revision": 7,
         "lifetime": 31536000,
@@ -5377,6 +6739,20 @@
           "trigger": "float",
           "options": {}
         },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
         "parts": {
           "signal-native": {
             "name": "user_allowed_save_cookie",
@@ -5400,6 +6776,669 @@
         "extra": true
       },
       "reason": "$.extra"
+    },
+    {
+      "change": "a field of no meaning at the top written first, and parts as a list: the known field is reported",
+      "document": {
+        "extra": true,
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": []
+      },
+      "reason": "$.parts"
+    },
+    {
+      "change": "model outside the three and log a string, written in reverse order: model is checked first",
+      "document": {
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "test": false,
+        "log": "yes",
+        "reloadOnWithdraw": true,
+        "privacySignal": true,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "lifetime": 31536000,
+        "revision": 7,
+        "model": "consent",
+        "v": 2
+      },
+      "reason": "$.model"
+    },
+    {
+      "change": "a category with a field of no meaning written first and an essential flag that is not a boolean: the flag is reported",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "active": true,
+            "code": "preferences",
+            "essential": "no"
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      },
+      "reason": "$.categories[1].essential"
+    },
+    {
+      "change": "sameSite None on a cookie that is not secure, and a cookie field of no meaning written first: sameSite is reported",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "httpOnly": true,
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": false,
+          "sameSite": "None"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      },
+      "reason": "$.cookie.sameSite"
+    },
+    {
+      "change": "a cookie name that is not a token and a decisions endpoint on another host, the endpoints written first: the cookie is checked first",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "endpoints": {
+          "decisions": "https://elsewhere.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "cookie": {
+          "name": "cookie consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "ui": {
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
+          },
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      },
+      "reason": "$.cookie.name"
+    },
+    {
+      "change": "a UI module of no meaning here and a stylesheet address that is scheme-relative, the stylesheet written first: the modules are read first",
+      "document": {
+        "v": 2,
+        "model": "opt_in",
+        "revision": 7,
+        "lifetime": 31536000,
+        "policyHash": "9f2c4b7e1a3d5f6081b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+        "privacySignal": true,
+        "reloadOnWithdraw": true,
+        "log": false,
+        "test": false,
+        "categories": [
+          {
+            "code": "necessary",
+            "essential": true
+          },
+          {
+            "code": "preferences",
+            "essential": false
+          },
+          {
+            "code": "statistics",
+            "essential": false
+          },
+          {
+            "code": "marketing",
+            "essential": false
+          }
+        ],
+        "cookie": {
+          "name": "hryvinskyi_cookie_consent",
+          "path": "/",
+          "domain": "",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        "endpoints": {
+          "decisions": "https://shop.example/rest/default/V1/cookie-consent/decisions",
+          "observations": "https://shop.example/rest/default/V1/cookie-consent/observations",
+          "declaration": "https://shop.example/cookie-consent/ui/declaration"
+        },
+        "ui": {
+          "styles": "//cdn.example/cookie-consent.css",
+          "modules": {
+            "banner": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js",
+            "preferences": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/preferences.js",
+            "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
+            "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
+            "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js",
+            "extra": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/banner.js"
+          },
+          "trigger": "float",
+          "options": {
+            "look": "ink",
+            "layout": "box",
+            "barPosition": "bottom",
+            "corner": "end",
+            "scheme": "auto",
+            "corners": "soft",
+            "buttons": "ink",
+            "accent": "#8c4a2b",
+            "trigger": "float",
+            "zIndex": 900,
+            "privacyUrl": "",
+            "textTitle": "We use cookies",
+            "textMessage": "Necessary cookies make the shop work. With your permission we also use cookies to remember your preferences, to see how the shop is used and to show you relevant offers. You can change your choice at any time under “Cookie settings”.",
+            "textAccept": "Accept all",
+            "textReject": "Reject all",
+            "textChoose": "Let me choose",
+            "textLink": "Privacy policy",
+            "textRenewalTitle": "We have updated our cookies",
+            "textRenewalMessage": "Since your last visit our use of cookies has changed. Please review your choice. Until you do, only necessary cookies are in use.",
+            "textSignalNotice": "Your browser asked us not to track you, so only necessary cookies are in use.",
+            "textSaved": "Your choice is saved. You can change it at any time under “Cookie settings”."
+          }
+        },
+        "active": [
+          "config",
+          "consent",
+          "logger",
+          "clock",
+          "id",
+          "cookie-jar",
+          "page",
+          "signals",
+          "pending-receipts",
+          "kernel",
+          "signal-native",
+          "guard-cookie"
+        ],
+        "parts": {
+          "signal-native": {
+            "name": "user_allowed_save_cookie",
+            "websiteId": 1,
+            "lifetime": 31536000,
+            "path": "/",
+            "domain": "",
+            "secure": true,
+            "sameSite": "Lax",
+            "required": [
+              "preferences",
+              "statistics",
+              "marketing"
+            ]
+          },
+          "guard-cookie": {
+            "mode": "declared",
+            "unknown": "marketing"
+          }
+        }
+      },
+      "reason": "$.ui.modules.extra"
     }
   ]
 }

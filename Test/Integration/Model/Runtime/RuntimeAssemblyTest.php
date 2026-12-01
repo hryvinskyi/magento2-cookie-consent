@@ -31,9 +31,9 @@ class RuntimeAssemblyTest extends TestCase
     /**
      * The emitted core runtime (default settings, no optional part), rounded up to the next whole kilobyte
      *
-     * Measured through the platform's script minifier at 31 270 bytes, 9 123 gzipped.
+     * Measured through the platform's script minifier at 29 983 bytes, 8 871 gzipped.
      */
-    private const BUDGET_BYTES = 31 * 1024;
+    private const BUDGET_BYTES = 30 * 1024;
 
     /** The parts the composition root requires, in the order the pool joins them */
     private const CORE = [

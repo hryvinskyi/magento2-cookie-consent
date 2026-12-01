@@ -599,7 +599,8 @@ describe('gates part in the assembled runtime', function () {
      * @param {string | null} cookie
      */
     function page(cookie) {
-        const settings = JSON.stringify({ ...canonical, parts: { ...slices, gates: CODES } });
+        const codes = REQUIRED_PARTS.concat(['gates']);
+        const settings = JSON.stringify({ ...canonical, active: codes, parts: { ...slices, gates: CODES } });
         const dom = new FakeDom({ now: Date.now(), elements: { [SETTINGS_ID]: { textContent: settings } } });
         dom.body.append(
             gatedScript(dom, 'stats', 'statistics', {}, 'stats()'),
@@ -609,7 +610,7 @@ describe('gates part in the assembled runtime', function () {
             dom.put('hryvinskyi_cookie_consent', cookie);
         }
         const win = Object.assign(fakeWindow(), dom.observerWindow());
-        runAssembled(assemble(REQUIRED_PARTS.concat(['gates'])), { window: win, document: dom });
+        runAssembled(assemble(codes), { window: win, document: dom });
 
         return { dom: dom, win: win };
     }

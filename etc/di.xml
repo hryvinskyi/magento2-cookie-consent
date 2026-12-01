@@ -307,16 +307,20 @@
                 type="Hryvinskyi\CookieConsent\Model\Runtime\ActiveParts"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Runtime\PartSourceInterface"
                 type="Hryvinskyi\CookieConsent\Model\Runtime\ThemePartSource"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Runtime\RequiredPartsInterface"
+                type="Hryvinskyi\CookieConsent\Model\Runtime\RequiredParts"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Runtime\ClosureAssemblerInterface"
+                type="Hryvinskyi\CookieConsent\Model\Runtime\ClosureAssembler"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Runtime\ViewContextInterface"
                 type="Hryvinskyi\CookieConsent\Model\Runtime\ViewContext"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAddressesInterface"
                 type="Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAddresses"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Runtime\SettingsDocumentInterface"
                 type="Hryvinskyi\CookieConsent\Model\Runtime\SettingsDocument"/>
-    <preference for="Hryvinskyi\CookieConsent\Model\Runtime\ScriptFingerprintInterface"
-                type="Hryvinskyi\CookieConsent\Model\Runtime\ScriptFingerprint"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliverySettingsInterface"
                 type="Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliverySettings"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Runtime\Delivery\RuntimeElementInterface"
+                type="Hryvinskyi\CookieConsent\Model\Runtime\Delivery\StoreRuntimeElement"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Cookie\CookieAttributesInterface"
                 type="Hryvinskyi\CookieConsent\Model\Cookie\StoreCookieAttributes"/>
     <!--
@@ -613,13 +617,71 @@
         </arguments>
     </type>
     <!--
-        The assembled runtime: minified always, through the platform's script minifier. The required codes are the
-        parts the composition root cannot start without; without any of them the script is unavailable.
+        The runtime's closure: minified always, through the platform's script minifier, for the store's script and the
+        runtime file alike.
     -->
-    <type name="Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAssembler">
+    <type name="Hryvinskyi\CookieConsent\Model\Runtime\ClosureAssembler">
         <arguments>
             <argument name="minifier" xsi:type="object">Magento\Framework\Code\Minifier\Adapter\Js\JShrink</argument>
-            <argument name="requiredCodes" xsi:type="array">
+        </arguments>
+    </type>
+    <!--
+        The runtime file: the static view file holding every declared part, built by the asset pipeline. Its
+        preprocessor runs for every JavaScript file the pipeline processes, and the pipeline builds it with all the
+        others the first time any script is processed, so it reaches the pool, the required parts and the closure
+        assembler through lazy proxies: nothing that can fail is built until the runtime file itself is.
+    -->
+    <preference for="Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileInterface"
+                type="Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFile"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileAddressInterface"
+                type="Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFileAddress"/>
+    <type name="Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFilePreProcessor">
+        <arguments>
+            <argument name="pool" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\PartPoolInterface\Proxy</argument>
+            <argument name="requiredParts" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\RequiredPartsInterface\Proxy</argument>
+            <argument name="closureAssembler" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\ClosureAssemblerInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <!--
+        The runtime file joins the platform's JavaScript preprocessors with no ordering directive: the items run in
+        the order the modules declare them, so the platform's own minifier has already run over the placeholder when
+        this one replaces it, and never runs over the finished closure, which is minified already.
+    -->
+    <virtualType name="AssetPreProcessorPool">
+        <arguments>
+            <argument name="preprocessors" xsi:type="array">
+                <item name="js" xsi:type="array">
+                    <item name="hryvinskyi_cookie_consent_runtime_file" xsi:type="array">
+                        <item name="class" xsi:type="string">Hryvinskyi\CookieConsent\Model\Runtime\File\RuntimeFilePreProcessor</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <!--
+        A static deployment gives a theme that overrides a file the runtime file is built from its own runtime file,
+        so a strategy that shares one module file between themes still serves the theme's part. Every package of
+        every deployment is built with this processor, so it reaches the pool through a lazy proxy.
+    -->
+    <type name="Hryvinskyi\CookieConsent\Model\Runtime\File\Deploy\OverriddenPartsProcessor">
+        <arguments>
+            <argument name="pool" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\PartPoolInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Deploy\Package\Package">
+        <arguments>
+            <argument name="preProcessors" xsi:type="array">
+                <item name="hryvinskyi_cookie_consent_runtime_file" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\File\Deploy\OverriddenPartsProcessor</item>
+            </argument>
+        </arguments>
+    </type>
+    <!--
+        The parts the composition root cannot start without: a store whose active parts lack one has no script, and a
+        pool that lacks one builds no runtime file.
+    -->
+    <type name="Hryvinskyi\CookieConsent\Model\Runtime\RequiredParts">
+        <arguments>
+            <argument name="codes" xsi:type="array">
                 <item name="config" xsi:type="string">config</item>
                 <item name="consent" xsi:type="string">consent</item>
                 <item name="logger" xsi:type="string">logger</item>
@@ -695,28 +757,33 @@
             <argument name="storefrontUrls" xsi:type="object">HryvinskyiCookieConsentStorefrontUrlFactory</argument>
         </arguments>
     </type>
-    <!--
-        One delivery per mode of the delivery setting, keyed by the mode's value. criticalScriptAttributes is the one
-        place a project adds attributes to the runtime element — whatever its script optimisers read as "run early,
-        leave untouched" — as items of attribute name to text value. This module adds none.
-    -->
-    <type name="Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar">
+    <!-- One delivery per mode of the delivery setting, keyed by the mode's value -->
+    <type name="Hryvinskyi\CookieConsent\Model\Runtime\Delivery\StoreRuntimeElement">
         <arguments>
             <argument name="deliveries" xsi:type="array">
                 <item name="inline" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\Delivery\InlineDelivery</item>
                 <item name="external" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\Delivery\ExternalDelivery</item>
             </argument>
+        </arguments>
+    </type>
+    <!--
+        criticalScriptAttributes is the one place a project adds attributes to the runtime element — whatever its
+        script optimisers read as "run early, leave untouched" — as items of attribute name to text value. This module
+        adds none.
+    -->
+    <type name="Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar">
+        <arguments>
             <argument name="criticalScriptAttributes" xsi:type="array"/>
         </arguments>
     </type>
     <!--
         The observer runs on every storefront page: with the module off it reads one setting, so the policy and the
-        runtime reach it through proxies and are not built until they are asked.
+        runtime element reach it through proxies and are not built until they are asked.
     -->
     <type name="Hryvinskyi\CookieConsent\Observer\AddActiveHandle">
         <arguments>
             <argument name="policies" xsi:type="object">Hryvinskyi\CookieConsent\Api\StorefrontPolicyInterface\Proxy</argument>
-            <argument name="runtime" xsi:type="object">Hryvinskyi\CookieConsent\Api\RuntimeScriptInterface\Proxy</argument>
+            <argument name="runtimeElement" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\Delivery\RuntimeElementInterface\Proxy</argument>
         </arguments>
     </type>
     <!-- Blocking rules: the merchant's stored rules, the rule source pool and each store's rule set -->

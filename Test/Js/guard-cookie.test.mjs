@@ -552,6 +552,7 @@ describe('guard-cookie part in the assembled runtime', function () {
      */
     function page(slice) {
         const win = Object.assign(fakeWindow(), guardWindow());
+        const codes = REQUIRED_PARTS.concat(['pattern', 'guard-cookie']);
         const doc = new FakeDocument({
             now: NOW,
             elements: {
@@ -560,12 +561,13 @@ describe('guard-cookie part in the assembled runtime', function () {
                         ...canonical,
                         model: 'opt_in',
                         privacySignal: false,
+                        active: codes,
                         parts: { pattern: DECLARED, 'guard-cookie': slice }
                     })
                 }
             }
         });
-        runAssembled(assemble(REQUIRED_PARTS.concat(['pattern', 'guard-cookie'])), { window: win, document: doc });
+        runAssembled(assemble(codes), { window: win, document: doc });
 
         return { win: win, doc: doc };
     }

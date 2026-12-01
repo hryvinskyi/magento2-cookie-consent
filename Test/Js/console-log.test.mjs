@@ -24,6 +24,9 @@ const STALE_ID = '3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90';
 const IDS = ['0a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d', '1b2c3d4e-5f6a-4b7c-9d8e-9f0a1b2c3d4e'];
 const canonical = map(load('config')['document'], 'document');
 
+/** Every part that writes to the console, besides the required ones */
+const CODES = REQUIRED_PARTS.concat(['gates', 'api', 'ui-loader', 'receipt']);
+
 /**
  * Lets every pending promise settle
  *
@@ -67,6 +70,7 @@ function session(log) {
                 textContent: JSON.stringify({
                     ...canonical,
                     log: log,
+                    active: CODES,
                     parts: { ...map(canonical['parts'], 'parts'), gates: ['necessary', 'statistics', 'marketing'] }
                 })
             }
@@ -92,7 +96,7 @@ function session(log) {
         }
     });
     runAssembled(
-        assemble(REQUIRED_PARTS.concat(['gates', 'api', 'ui-loader', 'receipt'])),
+        assemble(CODES),
         { window: win, document: dom }
     );
 

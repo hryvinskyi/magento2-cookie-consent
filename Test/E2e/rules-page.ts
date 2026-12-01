@@ -55,13 +55,20 @@ export class RulesPage {
         await expect(this.rule(rule.name)).toBeVisible();
     }
 
-    /** Switches a rule on or off with its switch and waits until the switch says so. */
+    /**
+     * Switches a rule on or off with its switch and waits until its save is answered. The row shows the change at
+     * once and stays disabled while the save is on its way, so the switch's state alone does not say it was stored:
+     * leaving the page then would drop the save.
+     */
     async toggle(name: string): Promise<boolean> {
         const control = this.rule(name).getByRole('switch', { name, exact: true });
         const wasOn = (await control.getAttribute('aria-checked')) === 'true';
+        const shown = wasOn ? 'false' : 'true';
 
         await control.click();
-        await expect(control).toHaveAttribute('aria-checked', wasOn ? 'false' : 'true');
+        await expect(control).toHaveAttribute('aria-checked', shown);
+        await expect(control, 'the save is answered').toBeEnabled();
+        await expect(control, 'the answer keeps the change').toHaveAttribute('aria-checked', shown);
 
         return !wasOn;
     }

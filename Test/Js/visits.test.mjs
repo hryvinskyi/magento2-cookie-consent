@@ -408,6 +408,7 @@ describe('visits part', function () {
 describe('visits part in the assembled runtime', function () {
     const SETTINGS_ID = 'hryvinskyi-cookie-consent-config';
     const canonical = map(load('config')['document'], 'document');
+    const codes = REQUIRED_PARTS.concat(['ui-loader', 'api', 'visits']);
 
     /**
      * A page with the store's settings, the runtime with the UI loader, the API and the visit reporter
@@ -418,14 +419,14 @@ describe('visits part in the assembled runtime', function () {
     function page(document, browser) {
         const dom = new EventDom({
             now: Date.now(),
-            elements: { [SETTINGS_ID]: { textContent: JSON.stringify({ ...canonical, ...document }) } }
+            elements: { [SETTINGS_ID]: { textContent: JSON.stringify({ ...canonical, active: codes, ...document }) } }
         });
         const network = fakeNetwork();
         const win = Object.assign(fakeWindow(), dom.eventWindow(), network.win, {
             sessionStorage: browser.storage,
             crypto: browser.crypto
         });
-        runAssembled(assemble(REQUIRED_PARTS.concat(['ui-loader', 'api', 'visits'])), { window: win, document: dom });
+        runAssembled(assemble(codes), { window: win, document: dom });
 
         return { network: network, win: win };
     }

@@ -10,10 +10,8 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\ViewModel\Head;
 
 use Hryvinskyi\CookieConsent\Api\Head\HeadSortOrderInterface;
-use Hryvinskyi\CookieConsent\Api\RuntimeScriptInterface;
 use Hryvinskyi\CookieConsent\Model\Request\CurrentStoreInterface;
-use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\DeliverySettingsInterface;
-use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\RuntimeDeliveryInterface;
+use Hryvinskyi\CookieConsent\Model\Runtime\Delivery\RuntimeElementInterface;
 use Hryvinskyi\CookieConsent\Model\Runtime\SettingsDocumentInterface;
 use Hryvinskyi\HeadTagManager\Api\HeadTagManagerInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -26,10 +24,11 @@ use Psr\Log\LoggerInterface;
  * Both carry `data-consent-category="necessary"`, which a gate that rewrites scripts leaves alone. The runtime
  * element also carries the attributes of the `criticalScriptAttributes` argument, which is where a project
  * spells whatever its script optimisers read as "run early, untouched"; this module spells none. The delivery
- * setting decides whether the runtime is printed inline or named by its external address.
+ * setting decides between the store's script printed inline and the address of the static runtime file.
  *
  * Both elements depend on the store and on whether the request is a test request, a flag the page cache varies on;
- * nothing about the visitor. When the runtime or the settings are unavailable, or the head tag
+ * nothing about the visitor. When the store's runtime is unavailable, neither element is registered; the runtime
+ * element's own answer has logged why. When the settings or the runtime element cannot be built, or the head tag
  * manager cannot build either element, neither element is registered and one critical line is logged: a settings
  * document without its runtime, or the reverse, does nothing but cost bytes, and the page itself still renders.
  */
@@ -53,23 +52,19 @@ class RuntimeRegistrar implements ArgumentInterface
 
     /**
      * @param CurrentStoreInterface $currentStore
-     * @param RuntimeScriptInterface $runtime
+     * @param RuntimeElementInterface $runtimeElement
      * @param SettingsDocumentInterface $settings
-     * @param DeliverySettingsInterface $deliverySettings
      * @param HeadTagManagerInterface $headTagManager
      * @param LoggerInterface $logger
-     * @param array<array-key,RuntimeDeliveryInterface> $deliveries one item per delivery mode, keyed by its value
      * @param array<array-key,mixed> $criticalScriptAttributes attribute name to text value
      * @throws \LogicException an argument is not what di.xml must declare
      */
     public function __construct(
         private readonly CurrentStoreInterface $currentStore,
-        private readonly RuntimeScriptInterface $runtime,
+        private readonly RuntimeElementInterface $runtimeElement,
         private readonly SettingsDocumentInterface $settings,
-        private readonly DeliverySettingsInterface $deliverySettings,
         private readonly HeadTagManagerInterface $headTagManager,
         private readonly LoggerInterface $logger,
-        private readonly array $deliveries = [],
         array $criticalScriptAttributes = []
     ) {
         $attributes = [];
@@ -92,16 +87,15 @@ class RuntimeRegistrar implements ArgumentInterface
     public function register(): void
     {
         $storeId = $this->currentStore->id();
-        $script = $this->runtime->forStore($storeId);
-        if ($script === '') {
-            return;
-        }
         try {
+            $runtime = $this->runtimeElement->forStore($storeId);
+            if ($runtime === null) {
+                return;
+            }
             $settings = $this->settings->forStore($storeId);
-            $runtime = $this->delivery($storeId)->element($storeId, $script);
         } catch (\Exception $e) {
             $this->logger->critical(
-                'The consent runtime is not printed: its settings cannot be built.',
+                'The consent runtime is not printed: its element or its settings cannot be built.',
                 ['store' => $storeId, 'exception' => $e]
             );
 
@@ -135,23 +129,5 @@ class RuntimeRegistrar implements ArgumentInterface
                 ['store' => $storeId, 'exception' => $e]
             );
         }
-    }
-
-    /**
-     * The delivery of the store's mode
-     *
-     * @param int $storeId
-     * @return RuntimeDeliveryInterface
-     * @throws \LogicException no delivery is declared for the mode
-     */
-    private function delivery(int $storeId): RuntimeDeliveryInterface
-    {
-        $mode = $this->deliverySettings->forStore($storeId);
-        $delivery = $this->deliveries[$mode->value] ?? null;
-        if (!$delivery instanceof RuntimeDeliveryInterface) {
-            throw new \LogicException('No runtime delivery is declared for the mode "' . $mode->value . '".');
-        }
-
-        return $delivery;
     }
 }

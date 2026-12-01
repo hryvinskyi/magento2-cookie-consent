@@ -19,6 +19,7 @@ use Hryvinskyi\CookieConsent\Model\Request\TestModeRequestInterface;
 use Hryvinskyi\CookieConsent\Plugin\TestModeContext;
 use Hryvinskyi\CookieConsent\Test\Integration\Fixture\CacheTypeSwitch;
 use Hryvinskyi\CookieConsent\Test\Integration\Storefront\Fixture\PageCacheSwitch;
+use Hryvinskyi\CookieConsent\Test\Integration\Storefront\Fixture\RuntimeFileElement;
 use Hryvinskyi\CookieConsent\ViewModel\Head\RuntimeRegistrar;
 use Hryvinskyi\HeadTagManager\Api\HeadTagManagerInterface;
 use Laminas\Http\Header\HeaderInterface;
@@ -38,11 +39,11 @@ use Magento\TestFramework\TestCase\AbstractController;
 /**
  * Test mode through real storefront dispatch and the built-in page cache, on a store where the banner is off
  *
- * An ordinary request prints nothing of the module. The page with `?consent_test=1` prints the runtime, named by an
- * address that carries the test parameter, and a settings document whose consent cookie is the test variant; as the
- * response is sent, the marker cookie and the test request's vary cookie are set. A request that carries both is
- * built and stored as the test page, and a request without them is still served the ordinary page the cache stored
- * first. With test mode off the parameter changes nothing and sets no cookie.
+ * An ordinary request prints nothing of the module. The page with `?consent_test=1` prints the runtime element, which
+ * loads the same static runtime file a live store's page loads, and a settings document whose consent cookie is the
+ * test variant; as the response is sent, the marker cookie and the test request's vary cookie are set. A request that
+ * carries both is built and stored as the test page, and a request without them is still served the ordinary page the
+ * cache stored first. With test mode off the parameter changes nothing and sets no cookie.
  *
  * A layout keeps what it rendered for as long as it lives, and a controller test keeps one layout across the
  * dispatches of a test, so no test dispatches the same page twice with the same layout handles: the entering
@@ -133,6 +134,7 @@ class TestModePageTest extends AbstractController
         $this->open('/');
         self::assertSame('MISS', $this->header('X-Magento-Cache-Debug'));
         self::assertStringNotContainsString(RuntimeRegistrar::SETTINGS_ELEMENT_ID, $this->body());
+        self::assertSame([], RuntimeFileElement::sources($this->body()), 'An ordinary page holds no runtime element.');
 
         $this->nextRequest();
         $_COOKIE[self::MARKER] = TestModeRequestInterface::MARKER_VALUE;
@@ -195,8 +197,9 @@ class TestModePageTest extends AbstractController
     }
 
     /**
-     * The page holds the runtime under an address with the test parameter, and a settings document that says it is
-     * a test request and whose consent cookie is the test variant
+     * The page holds the runtime element addressed to the static runtime file a live store's page loads, with no
+     * test marker in the address, and a settings document that says it is a test request and whose consent cookie
+     * is the test variant
      *
      * @param string $body
      * @return void
@@ -208,12 +211,12 @@ class TestModePageTest extends AbstractController
         $cookie = $settings['cookie'] ?? null;
         self::assertIsArray($cookie);
         self::assertSame(self::TEST_COOKIE, $cookie['name'] ?? null, 'The test request\'s own consent cookie.');
-        self::assertMatchesRegularExpression(
-            '#<script[^>]* src="[^"]*/cookie-consent/runtime/script/[^"]*/'
-            . TestModeRequestInterface::PARAM . '/' . TestModeRequestInterface::ENTER . '"#',
-            $body,
-            'The runtime\'s address carries the test parameter.'
+        self::assertSame(
+            [RuntimeFileElement::assetAddress() . '?v=' . rawurlencode(RuntimeFileElement::staticVersion())],
+            RuntimeFileElement::sources($body),
+            'The runtime element loads the live store\'s static file.'
         );
+        self::assertStringNotContainsString(TestModeRequestInterface::PARAM, RuntimeFileElement::sources($body)[0]);
     }
 
     /**

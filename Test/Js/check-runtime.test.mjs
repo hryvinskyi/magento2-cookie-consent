@@ -211,7 +211,8 @@ describe('the assembled runtime and the check agent', function () {
         + '                return Promise.resolve({ default: function () {} }); } });\n'
         + '    };\n'
         + '})();';
-    const RUNTIME = assemble(REQUIRED_PARTS.concat(['ui-loader']), [RECORDING_LOADER]);
+    const CODES = REQUIRED_PARTS.concat(['ui-loader']);
+    const RUNTIME = assemble(CODES, [RECORDING_LOADER]);
 
     /**
      * Runs the runtime on a page with these settings
@@ -235,7 +236,7 @@ describe('the assembled runtime and the check agent', function () {
         }
         const doc = Object.assign(new FakeDocument({
             now: Date.now(),
-            elements: { [SETTINGS_ID]: { textContent: JSON.stringify(document) } }
+            elements: { [SETTINGS_ID]: { textContent: JSON.stringify({ ...document, active: CODES }) } }
         }), {
             head: {
                 append: function () {}

@@ -14,13 +14,16 @@ import { describe, it } from 'node:test';
 import { assemble, REQUIRED_PARTS, runAssembled } from './assemble.mjs';
 import { FakeDocument } from './fakes/document.mjs';
 import { fakeWindow } from './fakes/window.mjs';
-import { load, map, plain } from './vectors.mjs';
+import { load, map, plain, strings } from './vectors.mjs';
 
 const SETTINGS_ID = 'hryvinskyi-cookie-consent-config';
 const COOKIE = 'hryvinskyi_cookie_consent';
 const canonical = map(load('config')['document'], 'document');
 const ENDPOINTS = map(canonical['endpoints'], 'endpoints');
 const SLICES = map(canonical['parts'], 'parts');
+
+/** The parts the canonical document starts: the required ones, then those with a slice */
+const ACTIVE = strings(canonical, 'active');
 
 /**
  * An extension part, such as a vendor's signal: it writes what it was given and what it is told into the window
@@ -66,6 +69,8 @@ const OPTIONAL_PARTS = [
 ];
 
 const LIBRARIES = ['pattern', 'rule'];
+const OPTIONAL_CODES = ['gates', 'ui-loader', 'receipt', 'observer', 'api', 'guard-cookie', 'guard-script'];
+const RECEIPT_PART = OPTIONAL_PARTS[2] ?? '';
 const API_PART = OPTIONAL_PARTS[4] ?? '';
 const GUARD_SCRIPT_PART = OPTIONAL_PARTS[6] ?? '';
 
@@ -92,6 +97,9 @@ const MATCHER_USERS = [
         + '    window.events.push([\'' + pair[0] + '\', deps.declared, deps.declared.match(\'_ga\', \'cookie\')]);\n'
         + '    return ' + pair[1] + '; };';
 });
+
+/** The library and the three parts that ask it */
+const MATCHING = ['pattern', 'sweep', 'observer', 'guard-cookie'];
 
 /**
  * A page with the given settings text, or none when it is null
@@ -126,6 +134,17 @@ function run(script, page) {
  */
 function settingsText(changes = {}) {
     return JSON.stringify({ ...canonical, ...changes });
+}
+
+/**
+ * The settings document that starts the required parts and the given ones, with some fields changed
+ *
+ * @param {readonly string[]} codes
+ * @param {Record<string, unknown>} [changes]
+ * @returns {string}
+ */
+function settingsStarting(codes, changes = {}) {
+    return settingsText({ active: REQUIRED_PARTS.concat(codes), ...changes });
 }
 
 const CORE = assemble(REQUIRED_PARTS, [signalPart('signal-native')]);
@@ -175,7 +194,7 @@ describe('main.js in the assembled runtime', function () {
 
     [false, true].forEach(function (test) {
         it('tells an extension part whether the page view is a test request: ' + test, function () {
-            const page = pageWith(settingsText({ test: test }));
+            const page = pageWith(settingsStarting(['visits'], { test: test }));
             run(assemble(REQUIRED_PARTS, [
                 'parts[\'visits\'] = function (deps) { deps.win.events.push([\'test\', deps.test]); };'
             ]), page);
@@ -207,7 +226,7 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('stands in for an absent UI loader with requests that do nothing', function () {
-        const page = pageWith(settingsText());
+        const page = pageWith(settingsStarting(['api']));
         const decidedAt = Math.floor(Date.now() / 1000) - 60;
         page.doc.put(COOKIE, '1.3f2b8a5e-9c1d-4e7a-b1f0-2d6c8e4a7b90.7.' + decidedAt + '.custom.necessary-statistics');
         run(assemble(REQUIRED_PARTS, [API_PART]), page);
@@ -224,7 +243,7 @@ describe('main.js in the assembled runtime', function () {
     [
         ['no settings element', null],
         ['settings that are not JSON', '{"v": 1,'],
-        ['settings the parser refuses', settingsText({ v: 2 })]
+        ['settings the parser refuses', settingsText({ v: 1 })]
     ].forEach(function (pair) {
         it('runs nothing and logs one line with ' + pair[0], function () {
             const page = pageWith(pair[1] ?? null);
@@ -238,7 +257,7 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('names the field the parser refused, and no value', function () {
-        const page = pageWith(settingsText({ v: 2 }));
+        const page = pageWith(settingsText({ v: 1 }));
         run(CORE, page);
 
         assert.match(String(page.win.console.lines[0]?.[3]), /refused at \$\.v$/);
@@ -266,7 +285,7 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('logs an extension whose factory throws and runs the others', function () {
-        const page = pageWith(settingsText());
+        const page = pageWith(settingsText({ active: ACTIVE.concat(['broken']) }));
         run(assemble(REQUIRED_PARTS, [BROKEN_PART, signalPart('signal-native')]), page);
 
         assert.deepEqual(plain(page.win.events.map(function (event) {
@@ -277,7 +296,9 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('wires the known optional parts in order, before the extensions and the boot', function () {
-        const page = pageWith(settingsText({ parts: { ...SLICES, pattern: [] } }));
+        const page = pageWith(settingsStarting(LIBRARIES.concat(OPTIONAL_CODES, ['signal-native']), {
+            parts: { ...SLICES, pattern: [] }
+        }));
         run(assemble(REQUIRED_PARTS.concat(LIBRARIES), OPTIONAL_PARTS.concat([signalPart('signal-native')])), page);
 
         assert.deepEqual(plain(page.win.events.map(function (event) {
@@ -301,7 +322,7 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('does not make a part whose library is missing, warns once, and still boots', function () {
-        const page = pageWith(settingsText());
+        const page = pageWith(settingsStarting(['sweep', 'api', 'guard-script']));
         run(assemble(REQUIRED_PARTS.concat(['sweep']), [API_PART, GUARD_SCRIPT_PART]), page);
 
         assert.deepEqual(plain(page.win.events), [['made api'], ['ready', false]]);
@@ -314,7 +335,7 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('builds one matcher from the declared trackers and hands that one to every part that asks', function () {
-        const page = pageWith(settingsText({ parts: { pattern: DECLARED } }));
+        const page = pageWith(settingsStarting(MATCHING, { parts: { pattern: DECLARED } }));
         run(assemble(REQUIRED_PARTS.concat(['pattern']), [COUNTING_PATTERN].concat(MATCHER_USERS)), page);
         const events = page.win.events.filter(Array.isArray);
 
@@ -338,7 +359,9 @@ describe('main.js in the assembled runtime', function () {
         ['no slice', undefined]
     ].forEach(function (pair) {
         it('gives the parts a matcher that matches nothing for ' + pair[0] + ', warned once', function () {
-            const page = pageWith(settingsText({ parts: pair[1] === undefined ? {} : { pattern: pair[1] } }));
+            const page = pageWith(settingsStarting(MATCHING, {
+                parts: pair[1] === undefined ? {} : { pattern: pair[1] }
+            }));
             run(assemble(REQUIRED_PARTS.concat(['pattern']), MATCHER_USERS), page);
 
             assert.deepEqual(plain(page.win.events.filter(Array.isArray).map(function (event) {
@@ -350,7 +373,7 @@ describe('main.js in the assembled runtime', function () {
     });
 
     it('stands in for absent optional parts and sweeps what a withdrawal took away', function () {
-        const page = pageWith(settingsText({
+        const page = pageWith(settingsStarting(['pattern', 'sweep', 'api'], {
             parts: {
                 pattern: [
                     ['hryvinskyi_cookie_consent', 'cookie', 'necessary'],
@@ -383,5 +406,65 @@ describe('main.js in the assembled runtime', function () {
         assert.equal(page.doc.cookie.includes('form_key=2'), true);
         assert.match(page.doc.cookie, /hryvinskyi_cookie_consent=1\.[0-9a-f-]{36}\.7\.\d{10}\.reject_all\.necessary/);
         assert.deepEqual(page.win.console.lines, []);
+    });
+
+    it('stands in for a known part the script carries and the settings do not start, without making it', function () {
+        const page = pageWith(settingsStarting(['api']));
+        run(assemble(REQUIRED_PARTS, [RECEIPT_PART, API_PART]), page);
+        /** @type {unknown} */
+        const kernel = Reflect.get(page.win, 'kernel');
+        Reflect.apply(Reflect.get(Object(kernel), 'submit'), undefined, [
+            { method: 'accept_all', chosen: [], source: 'api' }
+        ]);
+
+        assert.deepEqual(plain(page.win.events), [['made api'], ['ready', false], ['changed', 'accept_all']]);
+        assert.deepEqual(page.win.console.lines, []);
+    });
+
+    it('never calls an extension the settings do not start, and calls the one they start once with its slice', function () {
+        const page = pageWith(settingsText());
+        run(assemble(REQUIRED_PARTS, [signalPart('visits'), signalPart('signal-native')]), page);
+
+        assert.deepEqual(plain(page.win.events), [
+            ['signal-native got', ['consent', 'doc', 'logger', 'policy', 'settings', 'signals', 'test', 'win'],
+                SLICES['signal-native'],
+                ['allows', 'current', 'subscribe'], ['register']],
+            ['signal-native default', ['necessary']]
+        ]);
+    });
+
+    it('runs nothing and logs one line naming the required parts the settings do not start', function () {
+        const page = pageWith(settingsText({
+            active: ACTIVE.filter(function (code) {
+                return code !== 'clock' && code !== 'signals';
+            })
+        }));
+        run(CORE, page);
+
+        assert.deepEqual(page.win.events, []);
+        assert.deepEqual(page.doc.writes, []);
+        assert.equal(page.win.console.lines.length, 1);
+        assert.match(String(page.win.console.lines[0]?.[3]), /not active: clock, signals$/);
+    });
+
+    it('warns once for a started extension the script does not carry, stands in for a known one, and boots', function () {
+        const page = pageWith(settingsText({ active: ACTIVE.concat(['receipt', 'visits']) }));
+        run(CORE, page);
+
+        assert.deepEqual(plain(page.win.events.map(function (event) {
+            return Array.isArray(event) ? event[0] : null;
+        })), ['signal-native got', 'signal-native default']);
+        assert.deepEqual(page.win.console.lines.map(function (line) {
+            return line.slice(0, 3);
+        }), [['warn', '[hryvinskyi-cookie-consent]', 'Part visits is active but the script does not carry it']]);
+    });
+
+    it('makes the extensions in the order the settings start them, not in the order of the script', function () {
+        const page = pageWith(settingsStarting(['visits', 'signal-native']));
+        run(assemble(REQUIRED_PARTS, [signalPart('signal-native'), signalPart('visits')]), page);
+
+        assert.deepEqual(plain(page.win.events.map(function (event) {
+            return Array.isArray(event) ? event[0] : null;
+        })), ['visits got', 'signal-native got', 'visits default', 'signal-native default']);
     });
 });

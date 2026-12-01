@@ -12,6 +12,7 @@ namespace Hryvinskyi\CookieConsent\Model\Runtime;
 use Hryvinskyi\CookieConsent\Api\BannerSettingsInterface;
 use Hryvinskyi\CookieConsent\Api\ConsentActivityInterface;
 use Hryvinskyi\CookieConsent\Api\ConsentSettingsInterface;
+use Hryvinskyi\CookieConsent\Api\RuntimePartInterface;
 use Hryvinskyi\CookieConsent\Api\StorefrontPolicyInterface;
 use Hryvinskyi\CookieConsent\Model\Banner\BannerOptionsInterface;
 use Hryvinskyi\CookieConsent\Model\Config\DeveloperSettingsInterface;
@@ -26,9 +27,12 @@ use Magento\Framework\Serialize\SerializerInterface;
  * page cache varies on, so a test page view never shares its document with an ordinary one. `ui.trigger` is how
  * the store's visitors reopen their choice. The keys are those the browser's parser reads, in its order.
  * `ui.options` holds the banner's options, and is an empty object when there are none; so is `parts` when no
- * active part has a slice: an empty PHP array would be printed as a list, which the parser refuses. A part whose
- * slice is empty is left out of `parts`. The serializer passed in is the tag-safe JSON one, so the document cannot
- * end the element it is printed into.
+ * active part has a slice: an empty PHP array would be printed as a list, which the parser refuses.
+ *
+ * `active` lists the codes of the store's active parts in pool order: the parts the page starts, whatever else the
+ * script holds. A part whose slice is empty is in `active` and left out of `parts`, so the list cannot be derived
+ * from the slices. Both come from one answer of the active parts, so every key of `parts` is in `active`. The
+ * serializer passed in is the tag-safe JSON one, so the document cannot end the element it is printed into.
  *
  * A test request's document also carries what the test addition adds, after the keys of each section it adds to:
  * `endpoints`, `ui.modules` and `ui`. The addition is never asked while the document is built for an ordinary
@@ -36,7 +40,7 @@ use Magento\Framework\Serialize\SerializerInterface;
  */
 class SettingsDocument implements SettingsDocumentInterface
 {
-    public const VERSION = 1;
+    public const VERSION = 2;
 
     /**
      * @param StorefrontPolicyInterface $policies
@@ -80,6 +84,7 @@ class SettingsDocument implements SettingsDocumentInterface
         $ui = $this->addresses->ui();
         $test = $this->activity->isTestRequest();
         $addition = $test ? $this->testAddition : null;
+        $active = $this->activeParts->forStore($storeId);
         $document = $this->serializer->serialize([
             'v' => self::VERSION,
             'model' => $policy->getModel()->value,
@@ -106,7 +111,8 @@ class SettingsDocument implements SettingsDocumentInterface
                 'options' => $this->objectWhenEmpty($this->bannerOptions->forStore($storeId)),
                 ...($addition?->ui($storeId) ?? []),
             ],
-            'parts' => $this->slices($storeId),
+            'active' => array_keys($active),
+            'parts' => $this->slices($active),
         ]);
         if (!is_string($document)) {
             throw new \InvalidArgumentException('The runtime settings of store ' . $storeId . ' cannot be serialised.');
@@ -118,13 +124,13 @@ class SettingsDocument implements SettingsDocumentInterface
     /**
      * Each active part's non-empty slice by code; an empty object when there is none
      *
-     * @param int $storeId
+     * @param array<string,array{part:RuntimePartInterface,slice:array<array-key,mixed>}> $active the active parts
      * @return array<string, array<array-key, mixed>>|object
      */
-    private function slices(int $storeId): array|object
+    private function slices(array $active): array|object
     {
         $slices = [];
-        foreach ($this->activeParts->forStore($storeId) as $code => $entry) {
+        foreach ($active as $code => $entry) {
             if ($entry['slice'] !== []) {
                 $slices[$code] = $entry['slice'];
             }
