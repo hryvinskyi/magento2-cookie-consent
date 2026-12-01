@@ -10,11 +10,14 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Catalog;
 
 use Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Api\KnownTrackerFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\KnownTrackerSourceInterface;
 
 /**
  * What this module itself stores in a visitor's browser, declared like anyone's
+ *
+ * The store sets them through this module, so the store is their provider, as for the platform's own trackers.
  *
  * The declaration is honest about it, and the browser's sweep removes whatever a withdrawn category's patterns match
  * unless a more specific declared tracker claims the name: these exact patterns keep the consent cookie, the
@@ -28,7 +31,7 @@ class OwnTrackers implements KnownTrackerSourceInterface
 {
     private const CODE = 'consent';
     private const LABEL = 'Cookie Consent';
-    public const PROVIDER = 'Cookie Consent';
+    public const PROVIDER = TrackerInterface::PROVIDER_STORE;
     private const NECESSARY = KnownTrackerInterface::ESSENTIAL_CATEGORY_CODE;
 
     /**

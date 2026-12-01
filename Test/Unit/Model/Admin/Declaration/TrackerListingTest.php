@@ -20,6 +20,7 @@ use Hryvinskyi\CookieConsent\Model\Tracker\TrackerEditorRow;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\ConsentSettingsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\PhraseTranslatorFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Attention\Fake\ChangesFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -92,7 +93,7 @@ class TrackerListingTest extends TestCase
 
         return new TrackerListing(
             $list,
-            new TrackerRowsPresenter(),
+            new TrackerRowsPresenter(new StoreProviderFake()),
             new ChangesFake(4, $changes ?? [
                 [TrackerChangeKind::Added, self::FIRST],
                 [TrackerChangeKind::Edited, self::FIRST + 10],

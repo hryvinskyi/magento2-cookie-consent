@@ -15,6 +15,7 @@ use Hryvinskyi\CookieConsent\Api\Data\DecisionMethod;
 use Hryvinskyi\CookieConsent\Api\Data\RecordCategoryStateInterface;
 use Hryvinskyi\CookieConsent\Api\Data\RecordDetailInterface;
 use Hryvinskyi\CookieConsent\Api\Data\ShownBannerInterface;
+use Hryvinskyi\CookieConsent\Model\Store\StoreFactsInterface;
 use Psr\Clock\ClockInterface;
 
 /**

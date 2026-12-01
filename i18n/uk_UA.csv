@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Тестове вікно показало інше представлення магазину, тому це представлення магазину не вдалося перевірити. Запустіть перевірку ще раз; якщо це повториться, призначте цьому представленню магазину окрему адресу."
 "Applies to","Застосовується до"
 "For %1.","Область дії: %1."
+"Cookie List","Список файлів cookie"
+"Provider of the Store's Own Cookies","Постачальник власних файлів cookie магазину"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Назва, яку список файлів cookie вказує як постачальника файлів cookie, що їх магазин встановлює сам, наприклад сесії, кошика й cookie згоди. Залиште порожнім, щоб використати назву магазину з «Загальні › Інформація про магазин», або назву магазину з «Магазини › Усі магазини», якщо й вона порожня."

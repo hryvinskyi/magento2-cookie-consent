@@ -90,6 +90,7 @@ class StoreDeclarationTest extends TestCase
         }
     }
 
+    #[Config('general/store_information/name', 'Northwind Lights', ScopeInterface::SCOPE_STORE, 'default')]
     public function testTheSeededPlatformTrackersAreDeclaredUnderTheirCategoriesWithTheirWording(): void
     {
         $declaration = $this->fresh()->forStore($this->defaultStoreId());
@@ -102,7 +103,7 @@ class StoreDeclarationTest extends TestCase
             )
         );
         $formKey = $this->tracker($declaration, 'necessary', 'form_key', StorageKind::Cookie);
-        self::assertSame('Magento', $formKey->getProvider());
+        self::assertSame('Northwind Lights', $formKey->getProvider(), 'The store sets it, by the store\'s name.');
         self::assertSame('Protects forms against forged requests.', $formKey->getPurpose());
         self::assertSame('1 day', $formKey->getRetention());
         $recent = $this->tracker($declaration, 'preferences', 'recently_viewed_product', StorageKind::LocalStorage);

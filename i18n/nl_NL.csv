@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Het testvenster toonde een andere winkelweergave, dus deze winkelweergave kon niet worden gecontroleerd. Voer de controle opnieuw uit; gebeurt dit weer, geef de winkelweergave dan een eigen adres."
 "Applies to","Geldt voor"
 "For %1.","Voor %1."
+"Cookie List","Cookielijst"
+"Provider of the Store's Own Cookies","Aanbieder van de eigen cookies van de winkel"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","De naam die de cookielijst noemt als aanbieder van de cookies die uw winkel zelf plaatst, zoals de sessie, de winkelwagen en de toestemmingscookie. Laat leeg om de winkelnaam uit Algemeen › Winkelinformatie te gebruiken, of de naam van de winkel uit Winkels › Alle winkels als ook die leeg is."

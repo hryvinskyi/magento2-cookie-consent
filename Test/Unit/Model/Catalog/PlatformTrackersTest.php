@@ -11,6 +11,7 @@ namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Catalog;
 
 use Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Data\StorageKind;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Model\Catalog\PlatformTrackers;
 use Hryvinskyi\CookieConsent\Model\Consent\CategoryCodeGrammar;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Catalog\Fake\KnownTrackerFactoryFake;
@@ -79,7 +80,7 @@ class PlatformTrackersTest extends TestCase
         foreach ($this->entries as $entry) {
             self::assertNotSame('', $entry->getPurposePhrase(), $entry->getPattern());
             self::assertNotSame('', $entry->getRetentionPhrase(), $entry->getPattern());
-            self::assertSame('Magento', $entry->getProvider(), $entry->getPattern());
+            self::assertSame(TrackerInterface::PROVIDER_STORE, $entry->getProvider(), $entry->getPattern());
             self::assertSame('', $entry->getProviderUrl(), $entry->getPattern());
         }
     }

@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Testovacie okno zobrazilo iné zobrazenie obchodu, preto toto zobrazenie obchodu nebolo možné skontrolovať. Spustite kontrolu znova; ak sa to zopakuje, dajte zobrazeniu obchodu vlastnú adresu."
 "Applies to","Platí pre"
 "For %1.","Pre %1."
+"Cookie List","Zoznam cookies"
+"Provider of the Store's Own Cookies","Poskytovateľ vlastných cookies obchodu"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Názov, ktorý zoznam cookies uvádza ako poskytovateľa cookies, ktoré obchod nastavuje sám, napríklad relácie, košík a cookie súhlasu. Nechajte prázdne, ak chcete použiť názov obchodu zo Všeobecné › Informácie o obchode, alebo názov obchodu z Obchody › Všetky obchody, ak je aj ten prázdny."

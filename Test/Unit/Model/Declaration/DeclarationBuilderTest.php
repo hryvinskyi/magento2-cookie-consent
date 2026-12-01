@@ -13,6 +13,7 @@ use Hryvinskyi\CookieConsent\Api\Data\DeclarationCategoryInterface;
 use Hryvinskyi\CookieConsent\Api\Data\DeclarationDataInterface;
 use Hryvinskyi\CookieConsent\Api\Data\DeclarationTrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Data\StorageKind;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Exception\InvalidPolicyException;
 use Hryvinskyi\CookieConsent\Api\Exception\InvalidPolicyReason;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
@@ -28,6 +29,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\DeclarationCategor
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\DeclarationDataFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\DeclarationRowsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\DeclarationTrackerFactoryFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -121,6 +123,26 @@ class DeclarationBuilderTest extends TestCase
         self::assertSame(
             ['alpha_a', 'alpha_z', 'a_first', 'b_second', '10', '9', 'zeta'],
             $this->patterns($this->build(), 'statistics')
+        );
+    }
+
+    public function testATrackerTheStoreSetsIsNamedAndOrderedByTheStoresNameOnTheStoreView(): void
+    {
+        $this->rows->add('_counter', 'statistics', 'Counter');
+        $this->rows->add('_own', 'statistics', TrackerInterface::PROVIDER_STORE);
+        $this->rows->add('_aardvark', 'statistics', 'Aardvark');
+
+        $trackers = $this->build()->getCategories()[2]->getTrackers();
+
+        self::assertSame(
+            [['_aardvark', 'Aardvark'], ['_counter', 'Counter'], ['_own', 'Northwind']],
+            array_map(
+                static fn (DeclarationTrackerInterface $tracker): array => [
+                    $tracker->getPattern(),
+                    $tracker->getProvider(),
+                ],
+                $trackers
+            )
         );
     }
 
@@ -293,7 +315,8 @@ class DeclarationBuilderTest extends TestCase
             $this->translator,
             new DeclarationTrackerFactoryFake(),
             new DeclarationCategoryFactoryFake(),
-            new DeclarationDataFactoryFake()
+            new DeclarationDataFactoryFake(),
+            new StoreProviderFake([1 => 'Southwind', self::STORE => 'Northwind'])
         ))->build(self::STORE);
     }
 }

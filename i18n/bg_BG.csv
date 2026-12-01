@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Тестовият прозорец показа друг изглед на магазина, затова този изглед на магазина не можа да бъде проверен. Изпълнете проверката отново; ако това се повтори, задайте на изгледа на магазина собствен адрес."
 "Applies to","Прилага се за"
 "For %1.","Обхват: %1."
+"Cookie List","Списък с бисквитки"
+"Provider of the Store's Own Cookies","Доставчик на собствените бисквитки на магазина"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Името, което списъкът с бисквитки посочва като доставчик на бисквитките, които магазинът задава сам, например сесията, количката и бисквитката за съгласие. Оставете празно, за да се използва името на магазина от Общи › Информация за магазина, или името на магазина от Магазини › Всички магазини, ако и то е празно."

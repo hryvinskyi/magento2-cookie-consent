@@ -15,6 +15,7 @@ use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Model\Admin\Declaration\TrackerRowsPresenter;
 use Hryvinskyi\CookieConsent\Model\Tracker\TrackerEditorRow;
 use Hryvinskyi\CookieConsent\Model\Tracker\TrackerText;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -67,7 +68,7 @@ class TrackerRowsPresenterTest extends TestCase
                 'change' => 'edited',
                 'followsLifetime' => false,
             ]],
-            (new TrackerRowsPresenter())->present([$row], [])
+            $this->presenter()->present([$row], [], 0)
         );
     }
 
@@ -105,7 +106,7 @@ class TrackerRowsPresenterTest extends TestCase
             false
         );
 
-        $presented = (new TrackerRowsPresenter())->present([$row], [])[0];
+        $presented = $this->presenter()->present([$row], [], 0)[0];
 
         self::assertSame(array_keys($contract), array_keys($presented));
         self::assertSame(['trackers', 'changes', 'lifetimeDays'], array_keys($fixture));
@@ -153,9 +154,10 @@ class TrackerRowsPresenterTest extends TestCase
             false
         );
 
-        $rows = (new TrackerRowsPresenter())->present(
+        $rows = $this->presenter()->present(
             [$typed, $phrased],
-            ['Phrase A' => 'Satz A', 'Phrase R' => 'Satz R', 'Phrase B' => 'Satz B']
+            ['Phrase A' => 'Satz A', 'Phrase R' => 'Satz R', 'Phrase B' => 'Satz B'],
+            2
         );
 
         self::assertSame(['purpose' => 'Typed A', 'retention' => 'Satz R'], $rows[0]['fallback']);
@@ -173,5 +175,35 @@ class TrackerRowsPresenterTest extends TestCase
             'A tracker worded by its source phrase alone has that phrase to translate from.'
         );
         self::assertNull($rows[1]['change']);
+    }
+
+    public function testATrackerTheStoreSetsHasTheNameTheStoreGoesByInTheScope(): void
+    {
+        $row = new TrackerEditorRow(
+            3,
+            'form_key',
+            StorageKind::Cookie,
+            'necessary',
+            TrackerInterface::PROVIDER_STORE,
+            '',
+            true,
+            TrackerInterface::ORIGIN_CATALOG,
+            null,
+            true,
+            TrackerInterface::SOURCE_KNOWN,
+            new \DateTimeImmutable('@0'),
+            'Protects forms.',
+            '1 day',
+            true,
+            false
+        );
+
+        self::assertSame('Northwind', $this->presenter()->present([$row], [], 2)[0]['provider']);
+        self::assertSame('Main Website Store', $this->presenter()->present([$row], [], 0)[0]['provider']);
+    }
+
+    private function presenter(): TrackerRowsPresenter
+    {
+        return new TrackerRowsPresenter(new StoreProviderFake([0 => 'Main Website Store', 2 => 'Northwind']));
     }
 }

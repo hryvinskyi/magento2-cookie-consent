@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake;
+namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Store\Fake;
 
-use Hryvinskyi\CookieConsent\Model\Document\StoreFactsInterface;
+use Hryvinskyi\CookieConsent\Model\Store\StoreFactsInterface;
 
 /**
  * One store view the test describes; any other id names a deleted one
@@ -18,8 +18,8 @@ class StoreFactsFake implements StoreFactsInterface
 {
     public function __construct(
         private readonly int $storeId = 1,
-        private readonly string $storeName = 'Luma Store',
-        private readonly string $viewName = 'English',
+        private readonly ?string $storeName = 'Luma Store',
+        private readonly ?string $viewName = 'English',
         private readonly ?string $locale = 'en_GB'
     ) {
     }

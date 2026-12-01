@@ -11,6 +11,7 @@ namespace Hryvinskyi\CookieConsent\Model\Admin\Declaration;
 
 use Hryvinskyi\CookieConsent\Api\Data\TrackerEditorRowInterface;
 use Hryvinskyi\CookieConsent\Api\Data\TrackerTextInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 
 /**
  * The trackers as the Declaration page's island reads them, one plain row each, in the order given
@@ -21,8 +22,9 @@ use Hryvinskyi\CookieConsent\Api\Data\TrackerTextInterface;
  * shows where its own text leaves a field empty: the default text, else the source phrase as the scope's storefront
  * words it. `reference` is what the default texts show, field by field: the default text, else the source phrase
  * itself; a store view's text is written beside it and translated from it, so a tracker worded by its source phrase
- * alone still has a text to translate. `change` is `added`, `edited` or null. Texts are plain text: the island renders
- * them as text.
+ * alone still has a text to translate. A tracker the store sets has the name the store goes by in the scope as its
+ * `provider`, as the storefront shows it. `change` is `added`, `edited` or null. Texts are plain text: the island
+ * renders them as text.
  *
  * @phpstan-type Text array{purpose: string, retention: string}
  * @phpstan-type Row array{id: int, pattern: string, kind: string, category: string, provider: string,
@@ -35,14 +37,22 @@ class TrackerRowsPresenter
     private const UTC_ISO_8601 = 'Y-m-d\TH:i:s\Z';
 
     /**
+     * @param StoreProviderInterface $storeProvider
+     */
+    public function __construct(private readonly StoreProviderInterface $storeProvider)
+    {
+    }
+
+    /**
      * The rows
      *
      * @param list<TrackerEditorRowInterface> $rows
      * @param array<string,string> $wording each source phrase as the scope's storefront words it; empty for the
      *     default texts, which show the phrase itself
+     * @param int $storeId the scope: a store view, or 0 for the default texts
      * @return list<Row>
      */
-    public function present(array $rows, array $wording): array
+    public function present(array $rows, array $wording, int $storeId): array
     {
         return array_map(
             fn (TrackerEditorRowInterface $row): array => [
@@ -50,7 +60,7 @@ class TrackerRowsPresenter
                 'pattern' => $row->getPattern(),
                 'kind' => $row->getStorageKind()->value,
                 'category' => $row->getCategoryCode(),
-                'provider' => $row->getProvider(),
+                'provider' => $this->storeProvider->shown($row->getProvider(), $storeId),
                 'providerUrl' => $row->getProviderUrl(),
                 'required' => $row->isRequired(),
                 'source' => $row->getSource(),

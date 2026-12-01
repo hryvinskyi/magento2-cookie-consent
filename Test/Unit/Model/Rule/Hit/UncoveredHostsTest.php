@@ -13,6 +13,7 @@ use Hryvinskyi\CookieConsent\Api\Data\BlockingRuleDataInterface;
 use Hryvinskyi\CookieConsent\Api\Data\ObservationState;
 use Hryvinskyi\CookieConsent\Api\Data\RuleTarget;
 use Hryvinskyi\CookieConsent\Api\Data\ShareBasis;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableReason;
 use Hryvinskyi\CookieConsent\Api\RuleSetInterface;
@@ -24,6 +25,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Fake\BlockingRuleDataFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\RulePatternFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\RuleSetFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\StorefrontStoresFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Rule\Hit\Fake\CatalogueSuggestionRowsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Rule\Hit\Fake\ObservationFlagsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Rule\Hit\Fake\UncoveredHostFactoryFake;
@@ -87,6 +89,15 @@ class UncoveredHostsTest extends TestCase
         self::assertSame('ct.example.org', $hosts[1]->getSuggestedName(), 'Without a suggestion, the host.');
         self::assertNull($hosts[1]->getSuggestedCategory());
         self::assertSame([['_sess_user', '_sess', '_pin_un']], $this->suggestions->asked, 'One read for every name.');
+    }
+
+    public function testAHostTheCatalogueGivesToTheStoreIsNamedAfterTheStore(): void
+    {
+        $this->suggestions = new CatalogueSuggestionRowsFake([
+            '_pin_un' => ['provider' => TrackerInterface::PROVIDER_STORE, 'category' => 'necessary'],
+        ]);
+
+        self::assertSame('Northwind', $this->uncovered()->list()[1]->getSuggestedName());
     }
 
     public function testARuleOfAnyStoreViewCovers(): void
@@ -193,7 +204,8 @@ class UncoveredHostsTest extends TestCase
             $ruleSets,
             new HostCoverage(),
             $this->suggestions,
-            new UncoveredHostFactoryFake()
+            new UncoveredHostFactoryFake(),
+            new StoreProviderFake([0 => 'Northwind'])
         );
     }
 }

@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Testvinduet viste en annen butikkvisning, så denne butikkvisningen kunne ikke kontrolleres. Kjør kontrollen på nytt; hvis det skjer igjen, gi butikkvisningen en egen adresse."
 "Applies to","Gjelder for"
 "For %1.","For %1."
+"Cookie List","Informasjonskapselliste"
+"Provider of the Store's Own Cookies","Leverandør av butikkens egne informasjonskapsler"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Navnet informasjonskapsellisten oppgir som leverandør av informasjonskapslene butikken din setter selv, for eksempel økten, handlekurven og samtykkekapselen. La feltet stå tomt for å bruke butikknavnet fra Generelt › Butikkinformasjon, eller butikkens navn fra Butikker › Alle butikker hvis også det er tomt."

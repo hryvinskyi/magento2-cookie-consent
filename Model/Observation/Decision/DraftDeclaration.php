@@ -24,6 +24,7 @@ use Hryvinskyi\CookieConsent\Api\Exception\TrackerRuleException;
 use Hryvinskyi\CookieConsent\Api\ObservationRepositoryInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerRepositoryInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 use Hryvinskyi\CookieConsent\Model\Observation\DecisionStamp;
 use Hryvinskyi\CookieConsent\Model\Observation\DeclarationChecks;
 use Hryvinskyi\CookieConsent\Model\Observation\KnownNamesInterface;
@@ -39,10 +40,13 @@ use Magento\Framework\Exception\NoSuchEntityException;
  * tracker is saved, the observation becomes declared with it only while it still waits (the database decides by the
  * row it changes, so two people declaring one name declare it once), and the rule for the host is saved when none
  * holds it back yet. A refusal of any of them rolls all of it back and is returned as the outcome. After a commit
- * the reporter's known names are forgotten.
+ * the reporter's known names are forgotten. A provider typed as the name the store goes by in the default scope, as
+ * the page shows the store, is the store itself.
  */
 class DraftDeclaration implements DraftDeclarationInterface
 {
+    private const DEFAULT_STORE_ID = 0;
+
     /**
      * @param ObservationRepositoryInterface $observations
      * @param StatusRowsInterface $rows
@@ -52,6 +56,7 @@ class DraftDeclaration implements DraftDeclarationInterface
      * @param HostHoldBackInterface $hostHoldBack
      * @param DeclareOutcomeFactoryInterface $outcomes
      * @param KnownNamesInterface $knownNames
+     * @param StoreProviderInterface $storeProvider
      */
     public function __construct(
         private readonly ObservationRepositoryInterface $observations,
@@ -61,7 +66,8 @@ class DraftDeclaration implements DraftDeclarationInterface
         private readonly DeclarationChecks $checks,
         private readonly HostHoldBackInterface $hostHoldBack,
         private readonly DeclareOutcomeFactoryInterface $outcomes,
-        private readonly KnownNamesInterface $knownNames
+        private readonly KnownNamesInterface $knownNames,
+        private readonly StoreProviderInterface $storeProvider
     ) {
     }
 
@@ -98,7 +104,7 @@ class DraftDeclaration implements DraftDeclarationInterface
             $pattern,
             $observation->getStorageKind(),
             $draft->getCategoryCode(),
-            $draft->getProvider(),
+            $this->storeProvider->stored(trim($draft->getProvider()), self::DEFAULT_STORE_ID),
             $draft->getProviderUrl(),
             $draft->getPurpose(),
             $draft->getRetention()

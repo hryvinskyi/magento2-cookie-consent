@@ -32,7 +32,8 @@ use Hryvinskyi\CookieConsent\Model\Text\StoreEnvironmentException;
  * listed, also one without trackers; a tracker of an inactive or missing category is left out. A tracker declared
  * without a person and not yet reviewed is shown like any other.
  *
- * Within a category the trackers go by provider, ignoring case, a tracker without a provider last, then by
+ * A tracker the store sets itself is named by the name the store goes by on the store view (StoreProviderInterface).
+ * Within a category the trackers go by that provider, ignoring case, a tracker without a provider last, then by
  * pattern, then by storage kind; the order is part of the snapshot, so it never depends on the database's order or
  * on a locale.
  *
@@ -59,6 +60,7 @@ class DeclarationBuilder implements DeclarationBuilderInterface
      * @param DeclarationTrackerFactoryInterface $trackerFactory
      * @param DeclarationCategoryFactoryInterface $categoryFactory
      * @param DeclarationDataFactoryInterface $declarationFactory
+     * @param StoreProviderInterface $storeProvider
      */
     public function __construct(
         private readonly StorefrontStoresInterface $stores,
@@ -68,7 +70,8 @@ class DeclarationBuilder implements DeclarationBuilderInterface
         private readonly PhraseTranslatorInterface $translator,
         private readonly DeclarationTrackerFactoryInterface $trackerFactory,
         private readonly DeclarationCategoryFactoryInterface $categoryFactory,
-        private readonly DeclarationDataFactoryInterface $declarationFactory
+        private readonly DeclarationDataFactoryInterface $declarationFactory,
+        private readonly StoreProviderInterface $storeProvider
     ) {
     }
 
@@ -124,7 +127,7 @@ class DeclarationBuilder implements DeclarationBuilderInterface
             $entries[$row['category_code']][] = [
                 'pattern' => $row['pattern'],
                 'kind' => $kind,
-                'provider' => $row['provider'],
+                'provider' => $this->storeProvider->shown($row['provider'], $storeId),
                 'provider_url' => $row['provider_url'],
                 'purpose' => $purpose,
                 'purpose_phrase' => $row['purpose_phrase'],

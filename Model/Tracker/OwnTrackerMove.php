@@ -10,12 +10,15 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Tracker;
 
 use Hryvinskyi\CookieConsent\Api\CategoryRepositoryInterface;
+use Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Data\StorageKind;
 use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Exception\TrackerRuleException;
 use Hryvinskyi\CookieConsent\Api\Exception\TrackerRuleReason;
+use Hryvinskyi\CookieConsent\Api\KnownTrackerSourceInterface;
 use Hryvinskyi\CookieConsent\Api\PolicyChangeInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerRepositoryInterface;
+use Hryvinskyi\CookieConsent\Model\Catalog\KnownTrackerSourcesInterface;
 use Hryvinskyi\CookieConsent\Model\Catalog\OwnTrackers;
 use Hryvinskyi\CookieConsent\Model\ResourceModel\Tracker as TrackerResource;
 use Magento\Framework\Exception\AlreadyExistsException;
@@ -27,7 +30,8 @@ use Magento\Store\Model\StoreManagerInterface;
  * Moves the module's own consent cookie tracker through the tracker rules, the pattern lock alone set aside
  *
  * The tracker under the old name must be the one the module's own catalogue declared: a cookie, from the catalogue,
- * required, with this module as its provider. Any other tracker is refused as locked, so the move can never reach
+ * required, with the store as its provider, and no cookie another catalogue declares: the platform's catalogue, and
+ * any other, may give the store as provider too. Any other tracker is refused as locked, so the move can never reach
  * a tracker a merchant or another catalogue declared. The new pattern goes through every other rule — the grammar,
  * uniqueness per storage kind, the essential category, the fixed kind, origin and required flag — and is written in
  * one transaction; a tracker of the new name declared between the check and the write is refused as taken. The
@@ -44,6 +48,8 @@ class OwnTrackerMove implements OwnTrackerMoveInterface
      * @param StoreManagerInterface $storeManager
      * @param PolicyChangeInterface $policyChange
      * @param ChangeJournal $journal
+     * @param KnownTrackerSourcesInterface $catalogues every catalogue of known trackers, read as one list
+     * @param KnownTrackerSourceInterface $ownCatalogue this module's catalogue of its own trackers
      */
     public function __construct(
         private readonly TrackerRepositoryInterface $trackers,
@@ -52,7 +58,9 @@ class OwnTrackerMove implements OwnTrackerMoveInterface
         private readonly CategoryRepositoryInterface $categories,
         private readonly StoreManagerInterface $storeManager,
         private readonly PolicyChangeInterface $policyChange,
-        private readonly ChangeJournal $journal
+        private readonly ChangeJournal $journal,
+        private readonly KnownTrackerSourcesInterface $catalogues,
+        private readonly KnownTrackerSourceInterface $ownCatalogue
     ) {
     }
 
@@ -116,7 +124,40 @@ class OwnTrackerMove implements OwnTrackerMoveInterface
         return $tracker->getStorageKind() === StorageKind::Cookie
             && $tracker->getOrigin() === TrackerInterface::ORIGIN_CATALOG
             && $tracker->isRequired()
-            && $tracker->getProvider() === OwnTrackers::PROVIDER;
+            && $tracker->getProvider() === OwnTrackers::PROVIDER
+            && !$this->isAnotherCataloguesTracker($tracker);
+    }
+
+    /**
+     * Whether a catalogue declares the tracker and this module's own catalogue does not
+     *
+     * @param TrackerInterface $tracker
+     * @return bool
+     */
+    private function isAnotherCataloguesTracker(TrackerInterface $tracker): bool
+    {
+        return $this->declares($this->catalogues->entries(), $tracker)
+            && !$this->declares($this->ownCatalogue->trackers(), $tracker);
+    }
+
+    /**
+     * Whether one of the entries is of the tracker's storage kind and pattern
+     *
+     * @param list<KnownTrackerInterface> $entries
+     * @param TrackerInterface $tracker
+     * @return bool
+     */
+    private function declares(array $entries, TrackerInterface $tracker): bool
+    {
+        foreach ($entries as $entry) {
+            if ($entry->getStorageKind() === $tracker->getStorageKind()
+                && $entry->getPattern() === $tracker->getPattern()
+            ) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

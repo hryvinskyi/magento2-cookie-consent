@@ -72,7 +72,7 @@ class TrackerListing
         $first = $changes->getChanges()[0] ?? null;
 
         return [
-            'trackers' => $this->rowsPresenter->present($rows, $wording),
+            'trackers' => $this->rowsPresenter->present($rows, $wording, $storeId),
             'changes' => [
                 'revision' => $changes->getRevision(),
                 'added' => $changes->count(TrackerChangeKind::Added),

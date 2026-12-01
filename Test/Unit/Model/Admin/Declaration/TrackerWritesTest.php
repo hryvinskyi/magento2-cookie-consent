@@ -28,6 +28,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Fake\PhraseTranslatorFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\StorefrontStoresFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Admin\Declaration\Fake\TrackerEditingFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Attention\Fake\ChangesFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Magento\Framework\Exception\NoSuchEntityException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -191,7 +192,7 @@ class TrackerWritesTest extends TestCase
             $this->editing,
             new TrackerListing(
                 $list,
-                new TrackerRowsPresenter(),
+                new TrackerRowsPresenter(new StoreProviderFake()),
                 new ChangesFake(4, [], new \DateTimeImmutable('@0')),
                 new PhraseTranslatorFake(),
                 new ConsentSettingsFake()

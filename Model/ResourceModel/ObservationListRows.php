@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\ResourceModel;
 
 use Hryvinskyi\CookieConsent\Api\Data\ObservationStatus;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 use Hryvinskyi\CookieConsent\Model\Observation\Listing\ObservationListRowsInterface;
 use Hryvinskyi\CookieConsent\Model\ResourceModel\Observation as ObservationResource;
 use Hryvinskyi\CookieConsent\Model\ResourceModel\Suggestion as SuggestionResource;
@@ -37,6 +39,9 @@ use Magento\Framework\DB\Select;
  */
 class ObservationListRows implements ObservationListRowsInterface
 {
+    /** The scope whose name the store as provider is searched by: the page has no other */
+    private const DEFAULT_SCOPE = 0;
+
     private const OBSERVATION = 'observation';
     private const TRACKER = 'tracker';
     private const SUGGESTION = 'suggestion';
@@ -104,10 +109,12 @@ class ObservationListRows implements ObservationListRowsInterface
     /**
      * @param ResourceConnection $resource
      * @param SightingSummarySelect $sightings
+     * @param StoreProviderInterface $storeProvider
      */
     public function __construct(
         private readonly ResourceConnection $resource,
-        private readonly SightingSummarySelect $sightings
+        private readonly SightingSummarySelect $sightings,
+        private readonly StoreProviderInterface $storeProvider
     ) {
     }
 
@@ -236,7 +243,7 @@ class ObservationListRows implements ObservationListRowsInterface
             ->from([self::SUGGESTION => $this->table(SuggestionResource::TABLE)], [SuggestionResource::OBSERVATION_ID])
             ->where($suggestion . SuggestionResource::OBSERVATION_ID . ' = ' . $observation . ObservationResource::ID)
             ->where($suggestion . SuggestionResource::HAS_SUGGESTION . ' = ?', 1)
-            ->where('LOWER(' . $suggestion . SuggestionResource::PROVIDER . ') LIKE ?', $like);
+            ->where($this->providerMatch($connection, $suggestion . SuggestionResource::PROVIDER, $search, $like));
 
         $select->where(
             $connection->quoteInto(
@@ -247,6 +254,30 @@ class ObservationListRows implements ObservationListRowsInterface
             . $connection->quoteInto('LOWER(' . $observation . ObservationResource::INITIATOR . ') LIKE ?', $like)
             . ' OR EXISTS (' . $provider->assemble() . ')'
         );
+    }
+
+    /**
+     * The condition a suggested provider meets for the search
+     *
+     * Its name holds the search; the store as provider matches by the name the store goes by in the default scope,
+     * as the page shows it, never by how it is stored.
+     *
+     * @param AdapterInterface $connection
+     * @param string $column
+     * @param string $search
+     * @param string $like
+     * @return string
+     */
+    private function providerMatch(AdapterInterface $connection, string $column, string $search, string $like): string
+    {
+        $named = '(' . $connection->quoteInto($column . ' <> ?', TrackerInterface::PROVIDER_STORE)
+            . ' AND ' . $connection->quoteInto('LOWER(' . $column . ') LIKE ?', $like) . ')';
+        $storeName = mb_strtolower($this->storeProvider->name(self::DEFAULT_SCOPE), 'UTF-8');
+        if ($storeName === '' || !str_contains($storeName, mb_strtolower($search, 'UTF-8'))) {
+            return $named;
+        }
+
+        return '(' . $named . ' OR ' . $connection->quoteInto($column . ' = ?', TrackerInterface::PROVIDER_STORE) . ')';
     }
 
     /**

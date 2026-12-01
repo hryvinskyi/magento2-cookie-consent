@@ -20,7 +20,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\DocumentPartsFactoryF
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\PdfWriterFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\RecordDetailsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\SheetLineFactoryFake;
-use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\StoreFactsFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Store\Fake\StoreFactsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Record\Detail\Fake\RecordDetailFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Record\Fake\ConsentRecordFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Record\Fake\Ids;

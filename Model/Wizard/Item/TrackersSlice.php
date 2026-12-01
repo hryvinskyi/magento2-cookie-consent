@@ -17,6 +17,7 @@ use Hryvinskyi\CookieConsent\Api\KnownTrackersInterface;
 use Hryvinskyi\CookieConsent\Api\ObservationListInterface;
 use Hryvinskyi\CookieConsent\Api\ObservationListQueryFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerEditorListInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 use Hryvinskyi\CookieConsent\Model\Text\PhraseTranslatorInterface;
 
 /**
@@ -93,6 +94,7 @@ class TrackersSlice
      * @param ObservationListInterface $observationList
      * @param ObservationListQueryFactoryInterface $queries
      * @param PhraseTranslatorInterface $translator
+     * @param StoreProviderInterface $storeProvider
      */
     public function __construct(
         private readonly TrackerEditorListInterface $trackerList,
@@ -100,7 +102,8 @@ class TrackersSlice
         private readonly KnownTrackerKeys $knownKeys,
         private readonly ObservationListInterface $observationList,
         private readonly ObservationListQueryFactoryInterface $queries,
-        private readonly PhraseTranslatorInterface $translator
+        private readonly PhraseTranslatorInterface $translator,
+        private readonly StoreProviderInterface $storeProvider
     ) {
     }
 
@@ -197,7 +200,7 @@ class TrackersSlice
             'id' => $row->getId(),
             'name' => $row->getPattern(),
             'kind' => $row->getStorageKind()->value,
-            'provider' => $row->getProvider(),
+            'provider' => $this->storeProvider->shown($row->getProvider(), self::DEFAULT_TEXTS),
             'purpose' => $this->typedOrWorded($text?->getPurpose() ?? '', $row->getPurposePhrase(), $wording),
             'keptFor' => $this->typedOrWorded($text?->getRetention() ?? '', $row->getRetentionPhrase(), $wording),
             'category' => $row->getCategoryCode(),
@@ -220,7 +223,7 @@ class TrackersSlice
             'key' => $this->knownKeys->keyOf($entry),
             'name' => $entry->getPattern(),
             'kind' => $entry->getStorageKind()->value,
-            'provider' => $entry->getProvider(),
+            'provider' => $this->storeProvider->shown($entry->getProvider(), self::DEFAULT_TEXTS),
             'purpose' => $this->typedOrWorded('', $entry->getPurposePhrase(), $wording),
             'keptFor' => $this->typedOrWorded('', $entry->getRetentionPhrase(), $wording),
             'category' => $entry->getCategoryCode(),
@@ -248,7 +251,7 @@ class TrackersSlice
             'suggestion' => $suggestion === null ? null : [
                 'category' => $suggestion->getCategoryCode(),
                 'purpose' => $this->typedOrWorded('', $suggestion->getPurpose(), $wording),
-                'provider' => $suggestion->getProvider(),
+                'provider' => $this->storeProvider->shown($suggestion->getProvider(), self::DEFAULT_TEXTS),
                 'keptFor' => $this->typedOrWorded('', $suggestion->getRetention(), $wording),
                 'pattern' => $suggestion->getPattern(),
             ],

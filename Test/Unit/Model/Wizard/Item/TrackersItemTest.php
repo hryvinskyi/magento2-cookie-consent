@@ -15,6 +15,7 @@ use Hryvinskyi\CookieConsent\Model\Wizard\Item\KnownTrackerKeys;
 use Hryvinskyi\CookieConsent\Model\Wizard\Item\TrackersItem;
 use Hryvinskyi\CookieConsent\Model\Wizard\Item\TrackersSave;
 use Hryvinskyi\CookieConsent\Model\Wizard\Item\TrackersSlice;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\ConsentWizardScenario;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\CurrentLocaleTranslatorFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\ListQueryFactoryFake;
@@ -77,7 +78,8 @@ class TrackersItemTest extends TestCase
             new KnownTrackerKeys(),
             $this->inbox(),
             new ListQueryFactoryFake(),
-            $translator
+            $translator,
+            new StoreProviderFake()
         );
 
         $state = $slice->state();

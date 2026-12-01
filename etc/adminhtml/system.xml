@@ -213,6 +213,14 @@ expect it.
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
             </group>
+            <group id="declaration" translate="label" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cookie List</label>
+                <field id="store_provider" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Provider of the Store's Own Cookies</label>
+                    <comment>The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.</comment>
+                    <validate>validate-length maximum-length-100</validate>
+                </field>
+            </group>
             <group id="observations" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
                 <label>Observed</label>
                 <comment>Cookies and storage keys seen on the storefront that no tracker declares wait in one inbox for the whole installation until someone classifies or ignores them. Being seen never allows anything.</comment>

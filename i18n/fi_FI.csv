@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Testi-ikkuna näytti toisen kauppanäkymän, joten tätä kauppanäkymää ei voitu tarkistaa. Suorita tarkistus uudelleen; jos tämä toistuu, anna kauppanäkymälle oma osoite."
 "Applies to","Koskee"
 "For %1.","Kohteelle %1."
+"Cookie List","Evästeluettelo"
+"Provider of the Store's Own Cookies","Kaupan omien evästeiden tarjoaja"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Nimi, jonka evästeluettelo ilmoittaa niiden evästeiden tarjoajaksi, jotka kauppa asettaa itse, kuten istunnon, ostoskorin ja suostumusevästeen. Jätä tyhjäksi, jos haluat käyttää kaupan nimeä kohdasta Yleiset › Kaupan tiedot, tai kaupan nimeä kohdasta Kaupat › Kaikki kaupat, jos sekin on tyhjä."

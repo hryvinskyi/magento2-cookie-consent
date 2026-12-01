@@ -16,6 +16,7 @@ use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
 use Hryvinskyi\CookieConsent\Api\ObservationFlagsInterface;
 use Hryvinskyi\CookieConsent\Api\StoreRuleSetInterface;
 use Hryvinskyi\CookieConsent\Api\UncoveredHostsInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 use Hryvinskyi\CookieConsent\Model\Store\StorefrontStoresInterface;
 
 /**
@@ -32,6 +33,9 @@ use Hryvinskyi\CookieConsent\Model\Store\StorefrontStoresInterface;
  */
 class UncoveredHosts implements UncoveredHostsInterface
 {
+    /** The scope whose name a provider that is the store goes by: the admin page has no other */
+    private const DEFAULT_SCOPE = 0;
+
     /**
      * @param ObservationFlagsInterface $flags
      * @param StorefrontStoresInterface $stores
@@ -39,6 +43,7 @@ class UncoveredHosts implements UncoveredHostsInterface
      * @param HostCoverage $coverage
      * @param CatalogueSuggestionRowsInterface $suggestions
      * @param UncoveredHostFactoryInterface $hosts
+     * @param StoreProviderInterface $storeProvider
      */
     public function __construct(
         private readonly ObservationFlagsInterface $flags,
@@ -46,7 +51,8 @@ class UncoveredHosts implements UncoveredHostsInterface
         private readonly StoreRuleSetInterface $ruleSets,
         private readonly HostCoverage $coverage,
         private readonly CatalogueSuggestionRowsInterface $suggestions,
-        private readonly UncoveredHostFactoryInterface $hosts
+        private readonly UncoveredHostFactoryInterface $hosts,
+        private readonly StoreProviderInterface $storeProvider
     ) {
     }
 
@@ -81,7 +87,9 @@ class UncoveredHosts implements UncoveredHostsInterface
                 $host->getFlag(),
                 $host->getShare(),
                 $host->getShareBasis(),
-                $suggestion === null || $suggestion['provider'] === '' ? $host->getHost() : $suggestion['provider'],
+                $suggestion === null || $suggestion['provider'] === ''
+                    ? $host->getHost()
+                    : $this->storeProvider->shown($suggestion['provider'], self::DEFAULT_SCOPE),
                 $suggestion === null || $suggestion['category'] === '' ? null : $suggestion['category']
             );
         }

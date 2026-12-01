@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","La fenêtre de test a affiché une autre vue magasin, cette vue magasin n’a donc pas pu être vérifiée. Relancez la vérification ; si cela se reproduit, donnez à la vue magasin une adresse propre."
 "Applies to","S’applique à"
 "For %1.","Pour %1."
+"Cookie List","Liste des cookies"
+"Provider of the Store's Own Cookies","Fournisseur des cookies propres à la boutique"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Le nom que la liste des cookies indique comme fournisseur des cookies que votre boutique dépose elle-même, comme la session, le panier et le cookie de consentement. Laissez vide pour utiliser le nom de la boutique de Général › Informations sur la boutique, ou le nom de la boutique dans Magasins › Tous les magasins s'il est vide aussi."

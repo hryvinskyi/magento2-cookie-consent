@@ -49,7 +49,7 @@ interface TrackerEditorRowInterface
     public function getCategoryCode(): string;
 
     /**
-     * Who sets the tracker; empty when unknown
+     * Who sets the tracker; empty when unknown, TrackerInterface::PROVIDER_STORE when the store sets it
      *
      * @return string
      */

@@ -16,6 +16,7 @@ use Hryvinskyi\CookieConsent\Api\Exception\TrackerRuleReason;
 use Hryvinskyi\CookieConsent\Api\TrackerEditingInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerRepositoryInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 
 /**
  * The declaration editor's changes to the trackers, each one write of the repository
@@ -23,7 +24,9 @@ use Hryvinskyi\CookieConsent\Api\TrackerRepositoryInterface;
  * The repository's rules decide what may be stored; this class adds only what the editor promises: a tracker added
  * here is of source "hand" and its texts go to the scope being edited; a stored tracker keeps its storage kind and,
  * when the platform cannot work without it, its provider too; a default text typed exactly as the tracker's source
- * phrase stays the phrase, so the storefronts keep translating it.
+ * phrase stays the phrase, so the storefronts keep translating it; and a provider typed as the name the store goes
+ * by in the scope being edited is the store itself, so the declaration follows the store's name. The editor shows a
+ * tracker the store sets under that name, so a person who leaves the field as shown keeps the store as provider.
  */
 class TrackerEditing implements TrackerEditingInterface
 {
@@ -32,10 +35,12 @@ class TrackerEditing implements TrackerEditingInterface
     /**
      * @param TrackerRepositoryInterface $trackerRepository
      * @param TrackerFactoryInterface $trackerFactory
+     * @param StoreProviderInterface $storeProvider
      */
     public function __construct(
         private readonly TrackerRepositoryInterface $trackerRepository,
-        private readonly TrackerFactoryInterface $trackerFactory
+        private readonly TrackerFactoryInterface $trackerFactory,
+        private readonly StoreProviderInterface $storeProvider
     ) {
     }
 
@@ -49,7 +54,7 @@ class TrackerEditing implements TrackerEditingInterface
             trim($draft->getPattern()),
             $draft->getStorageKind(),
             trim($draft->getCategoryCode()),
-            trim($draft->getProvider()),
+            $this->storeProvider->stored(trim($draft->getProvider()), $storeId),
             trim($draft->getProviderUrl()),
             $isDefault ? trim($draft->getPurpose()) : '',
             $isDefault ? trim($draft->getRetention()) : ''
@@ -70,7 +75,7 @@ class TrackerEditing implements TrackerEditingInterface
         if ($tracker->getStorageKind() !== $draft->getStorageKind()) {
             throw new TrackerRuleException(TrackerRuleReason::KindChanged);
         }
-        $provider = trim($draft->getProvider());
+        $provider = $this->storeProvider->stored(trim($draft->getProvider()), $storeId);
         $providerUrl = trim($draft->getProviderUrl());
         $providerMoved = $provider !== $tracker->getProvider() || $providerUrl !== $tracker->getProviderUrl();
         if ($tracker->isRequired() && $providerMoved) {

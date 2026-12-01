@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Fereastra de test a afișat altă vizualizare de magazin, așa că această vizualizare de magazin nu a putut fi verificată. Rulați din nou verificarea; dacă se repetă, dați vizualizării de magazin o adresă proprie."
 "Applies to","Se aplică pentru"
 "For %1.","Pentru %1."
+"Cookie List","Lista de cookie-uri"
+"Provider of the Store's Own Cookies","Furnizorul cookie-urilor proprii ale magazinului"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Numele pe care lista de cookie-uri îl indică drept furnizor al cookie-urilor setate chiar de magazin, cum ar fi sesiunea, coșul și cookie-ul de consimțământ. Lăsați gol pentru a folosi numele magazinului din General › Informații despre magazin sau numele magazinului din Magazine › Toate magazinele, dacă și acesta este gol."

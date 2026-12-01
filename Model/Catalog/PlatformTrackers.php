@@ -10,12 +10,16 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Catalog;
 
 use Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Data\StorageKind;
 use Hryvinskyi\CookieConsent\Api\KnownTrackerFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\KnownTrackerSourceInterface;
 
 /**
  * The cookies and browser storage keys the platform's own modules write on a storefront, and only those
+ *
+ * The store sets every one of them, so the store is their provider: the declaration names it as each store view
+ * goes by.
  *
  * An item a third party writes is not here, even when its module ships with the platform: it belongs to that
  * vendor's catalogue or to the inbox. Each entry is `necessary` when the store cannot work without it — and
@@ -27,7 +31,7 @@ class PlatformTrackers implements KnownTrackerSourceInterface
 {
     private const CODE = 'magento';
     private const LABEL = 'Magento';
-    private const PROVIDER = 'Magento';
+    private const PROVIDER = TrackerInterface::PROVIDER_STORE;
     private const NECESSARY = KnownTrackerInterface::ESSENTIAL_CATEGORY_CODE;
     private const PREFERENCES = 'preferences';
 

@@ -7,9 +7,8 @@
 
 declare(strict_types=1);
 
-namespace Hryvinskyi\CookieConsent\Model\Document\Adapter;
+namespace Hryvinskyi\CookieConsent\Model\Store;
 
-use Hryvinskyi\CookieConsent\Model\Document\StoreFactsInterface;
 use Hryvinskyi\CookieConsent\Model\Locale\ScopeLocales;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\NoSuchEntityException;

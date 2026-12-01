@@ -28,6 +28,9 @@ use Hryvinskyi\CookieConsent\Test\Unit\Fake\CategoryRepositoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\PolicyChangeFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\PolicyRevisionFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\TrackerPatternFactoryFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Catalog\Fake\KnownTrackerFactoryFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Catalog\Fake\KnownTrackerSourceFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Catalog\Fake\KnownTrackerSourcesFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Tracker\Fake\ChangeJournalRowsFake;
 use Magento\Framework\Event\ManagerInterface;
 use Magento\Framework\Exception\AlreadyExistsException;
@@ -138,7 +141,7 @@ class OwnTrackerMoveTest extends TestCase
     public static function foreign(): array
     {
         return [
-            'another provider\'s required cookie' => [['provider' => 'Magento']],
+            'another provider\'s required cookie' => [['provider' => 'Counter']],
             'a tracker a merchant declared' => [['origin' => TrackerInterface::ORIGIN_MANUAL]],
             'an optional tracker' => [['is_required' => 0]],
         ];
@@ -159,6 +162,46 @@ class OwnTrackerMoveTest extends TestCase
             self::assertSame(TrackerRuleReason::RequiredLocked, $e->getReason());
         }
         self::assertSame([], $this->policyChange->announced);
+    }
+
+    public function testTheStoresCookieAnotherCatalogueDeclaresIsRefusedAsLocked(): void
+    {
+        $this->resource->expects(self::never())->method('save');
+        $platform = (new KnownTrackerFactoryFake())->create(
+            self::FROM,
+            StorageKind::Cookie,
+            'necessary',
+            TrackerInterface::PROVIDER_STORE,
+            '',
+            'Protects forms.',
+            '1 day',
+            true
+        );
+
+        try {
+            $this->move($this->own(), [$platform])->moveTo(self::FROM, self::TO);
+            self::fail('The move is refused.');
+        } catch (TrackerRuleException $e) {
+            self::assertSame(TrackerRuleReason::RequiredLocked, $e->getReason());
+        }
+        self::assertSame([], $this->policyChange->announced);
+    }
+
+    public function testTheConsentCookieItsOwnCatalogueStillListsMoves(): void
+    {
+        $this->resource->method('isPatternTaken')->willReturn(false);
+        $consent = (new KnownTrackerFactoryFake())->create(
+            self::FROM,
+            StorageKind::Cookie,
+            'necessary',
+            TrackerInterface::PROVIDER_STORE,
+            '',
+            'Remembers which kinds of cookies you allowed.',
+            'Until your choice expires',
+            true
+        );
+
+        self::assertTrue($this->move($this->own(), [$consent], [$consent])->moveTo(self::FROM, self::TO));
     }
 
     public function testANameAnotherCookieTrackerHasIsRefusedAsTaken(): void
@@ -222,9 +265,11 @@ class OwnTrackerMoveTest extends TestCase
      * The move, over a repository that holds the given row under the old name
      *
      * @param array<string, mixed>|null $row
+     * @param list<\Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface> $catalogued every catalogue's entries
+     * @param list<\Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface> $own this module's catalogue's entries
      * @return OwnTrackerMove
      */
-    private function move(?array $row): OwnTrackerMove
+    private function move(?array $row, array $catalogued = [], array $own = []): OwnTrackerMove
     {
         $trackers = $this->createStub(TrackerRepositoryInterface::class);
         $trackers->method('find')->willReturnCallback(
@@ -246,7 +291,9 @@ class OwnTrackerMoveTest extends TestCase
             new CategoryRepositoryFake([new CategoryFake('necessary', true), new CategoryFake('marketing')]),
             $stores,
             $this->policyChange,
-            new ChangeJournal($this->journal, new PolicyRevisionFake(3), new VisibleChange())
+            new ChangeJournal($this->journal, new PolicyRevisionFake(3), new VisibleChange()),
+            new KnownTrackerSourcesFake($catalogued),
+            new KnownTrackerSourceFake('consent', $own)
         );
     }
 

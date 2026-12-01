@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own."
 "Applies to","Applies to"
 "For %1.","For %1."
+"Cookie List","Cookie List"
+"Provider of the Store's Own Cookies","Provider of the Store's Own Cookies"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too."

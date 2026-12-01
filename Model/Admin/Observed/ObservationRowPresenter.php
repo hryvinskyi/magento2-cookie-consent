@@ -14,6 +14,7 @@ use Hryvinskyi\CookieConsent\Api\Data\ObservationState;
 use Hryvinskyi\CookieConsent\Api\Data\ObservationStatus;
 use Hryvinskyi\CookieConsent\Api\Data\SightingPageInterface;
 use Hryvinskyi\CookieConsent\Api\Data\SuggestionInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface;
 
 /**
  * One row of the inbox as the Observed page reads it
@@ -45,6 +46,16 @@ class ObservationRowPresenter
 
     /** The places a share is rounded to: a hundredth of a percent */
     private const SHARE_PRECISION = 4;
+
+    /** The scope whose name a provider that is the store is shown by: the default one, as the page has no other */
+    private const DEFAULT_STORE_ID = 0;
+
+    /**
+     * @param StoreProviderInterface $storeProvider
+     */
+    public function __construct(private readonly StoreProviderInterface $storeProvider)
+    {
+    }
 
     /**
      * The row as the page reads it
@@ -105,7 +116,7 @@ class ObservationRowPresenter
         return $suggestion === null ? null : [
             'category' => $suggestion->getCategoryCode(),
             'pattern' => $suggestion->getPattern(),
-            'provider' => $suggestion->getProvider(),
+            'provider' => $this->storeProvider->shown($suggestion->getProvider(), self::DEFAULT_STORE_ID),
             'providerUrl' => $suggestion->getProviderUrl(),
             'purpose' => $suggestion->getPurpose(),
             'retention' => $suggestion->getRetention(),
@@ -130,7 +141,7 @@ class ObservationRowPresenter
             'id' => $trackerId,
             'pattern' => $row->getTrackerPattern(),
             'category' => $row->getTrackerCategoryCode(),
-            'provider' => $row->getTrackerProvider(),
+            'provider' => $this->storeProvider->shown($row->getTrackerProvider(), self::DEFAULT_STORE_ID),
             'automatic' => $row->isDeclaredAutomatically(),
         ];
     }

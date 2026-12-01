@@ -197,6 +197,11 @@
     <!-- Moves the module's own declared consent cookie when the cookie name setting changes; nothing else calls it -->
     <preference for="Hryvinskyi\CookieConsent\Model\Tracker\OwnTrackerMoveInterface"
                 type="Hryvinskyi\CookieConsent\Model\Tracker\OwnTrackerMove"/>
+    <type name="Hryvinskyi\CookieConsent\Model\Tracker\OwnTrackerMove">
+        <arguments>
+            <argument name="ownCatalogue" xsi:type="object">Hryvinskyi\CookieConsent\Model\Catalog\OwnTrackers</argument>
+        </arguments>
+    </type>
     <!--
         A consent cookie name may not be a session cookie's or a required platform cookie's. The settings form runs
         in the admin, whose session cookie is not the storefront's, so the storefront's is listed: PHP's default name.
@@ -251,6 +256,7 @@
                 <item name="observation_declared_matcher" xsi:type="object">Hryvinskyi\CookieConsent\Model\Tracker\DeclaredMatcher\Proxy</item>
                 <item name="runtime_declared_list" xsi:type="object">Hryvinskyi\CookieConsent\Model\Runtime\DeclaredList\Proxy</item>
                 <item name="store_declaration" xsi:type="object">Hryvinskyi\CookieConsent\Model\Declaration\StoreDeclaration\Proxy</item>
+                <item name="store_provider" xsi:type="object">Hryvinskyi\CookieConsent\Model\Declaration\StoreProvider\Proxy</item>
             </argument>
         </arguments>
     </type>
@@ -1103,8 +1109,12 @@
                 type="Hryvinskyi\CookieConsent\Model\Document\Factory\DocumentPartsFactoryAdapter"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Document\SheetLineFactoryInterface"
                 type="Hryvinskyi\CookieConsent\Model\Document\Factory\SheetLineFactoryAdapter"/>
-    <preference for="Hryvinskyi\CookieConsent\Model\Document\StoreFactsInterface"
-                type="Hryvinskyi\CookieConsent\Model\Document\Adapter\StoreFacts"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Store\StoreFactsInterface"
+                type="Hryvinskyi\CookieConsent\Model\Store\StoreFacts"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Declaration\StoreProviderInterface"
+                type="Hryvinskyi\CookieConsent\Model\Declaration\StoreProvider"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Config\DeclarationSettingsInterface"
+                type="Hryvinskyi\CookieConsent\Model\Config\DeclarationSettings"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Document\LabelTranslatorInterface"
                 type="Hryvinskyi\CookieConsent\Model\Document\Adapter\DictionaryLabelTranslator"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Document\TimeFormatterInterface"
@@ -1631,6 +1641,8 @@
                 type="Hryvinskyi\CookieConsent\Model\Tracker\Change\Factory\TrackerChangeFactoryAdapter"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Tracker\SourceBackfillRowsInterface"
                 type="Hryvinskyi\CookieConsent\Model\ResourceModel\TrackerSourceRows"/>
+    <preference for="Hryvinskyi\CookieConsent\Model\Tracker\StoreProviderBackfillRowsInterface"
+                type="Hryvinskyi\CookieConsent\Model\ResourceModel\TrackerProviderRows"/>
     <preference for="Hryvinskyi\CookieConsent\Api\TrackerEditorListInterface"
                 type="Hryvinskyi\CookieConsent\Model\Tracker\TrackerEditorList"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Tracker\TrackerEditorRowsInterface"

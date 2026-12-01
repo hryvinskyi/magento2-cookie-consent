@@ -44,4 +44,14 @@ class StorefrontStores implements StorefrontStoresInterface
     {
         return in_array($storeId, $this->ids(), true);
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function defaultId(): ?int
+    {
+        $store = $this->storeManager->getDefaultStoreView();
+
+        return $store === null ? null : (int) $store->getId();
+    }
 }

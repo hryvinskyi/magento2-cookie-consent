@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Bandomajame lange buvo rodomas kitas parduotuvės rodinys, todėl šio parduotuvės rodinio patikrinti nepavyko. Paleiskite patikrą dar kartą; jei tai kartosis, suteikite parduotuvės rodiniui atskirą adresą."
 "Applies to","Taikoma"
 "For %1.","Sritis: %1."
+"Cookie List","Slapukų sąrašas"
+"Provider of the Store's Own Cookies","Parduotuvės nuosavų slapukų teikėjas"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Pavadinimas, kurį slapukų sąrašas nurodo kaip slapukų, kuriuos parduotuvė nustato pati, teikėją, pavyzdžiui, sesijos, krepšelio ir sutikimo slapuko. Palikite tuščią, kad būtų naudojamas parduotuvės pavadinimas iš Bendra › Parduotuvės informacija, arba parduotuvės pavadinimas iš Parduotuvės › Visos parduotuvės, jei ir jis tuščias."

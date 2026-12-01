@@ -7,7 +7,7 @@ Cookie consent for Magento 2 without a third-party service: banner and preferenc
 - **Asks the visitor.** A banner on the first visit (bar, corner box or centred dialog, three looks), a cookie settings dialog with one switch per category, and a way back to it after a choice: a floating button or a footer link. Under the opt-in model *Reject all* always sits beside *Accept all*, and no optional category is pre-selected; no setting removes either.
 - **Holds things back until they are allowed.** Scripts and embeds are held behind a category on the server (the page's HTML is rewritten before it is sent) and in the browser (scripts created at run time). Blocking rules name what to hold back: an address of a script or a frame, or a fragment of an inline script.
 - **Refuses cookies a visitor has not allowed**, when the cookie guard is switched on: on the server for cookies written through the platform's cookie manager, and in the browser for cookies and local and session storage keys a script writes.
-- **Publishes a cookie declaration.** Categories and the trackers in them (cookies, local and session storage keys, IndexedDB, pixels), with who sets each, what it is for and how long it is kept, per store view. A CMS widget prints it on the cookie policy page with the visitor's own choice and a way to change or withdraw it.
+- **Publishes a cookie declaration.** Categories and the trackers in them (cookies, local and session storage keys, IndexedDB, pixels), with who sets each, what it is for and how long it is kept, per store view. A CMS widget prints it on the cookie policy page with the visitor's own choice and a way to change or withdraw it. The cookies the store sets itself (the session, the cart, the consent cookie) are listed under the store's own name, not the platform's (see *The store as a provider*).
 - **Keeps a record of every choice** on the server, as proof: which decision, under which version of the policy, what was allowed, when, in which store view. Records are searched, exported to CSV, printed one at a time as PDF and erased per consent ID from the admin.
 - **Finds what it does not know yet.** Storage names that no declared tracker matches are reported by a sample of visitors' browsers and wait in the *Observed* inbox, with a suggested category, provider and purpose from the built-in catalogue of known trackers (or from another module that contributes an advisor).
 - **Checks the result.** The setup wizard opens the storefront in test mode in the admin's own browser and reports six checks before the banner is switched on.
@@ -60,12 +60,27 @@ Stores › Configuration › Hryvinskyi Extensions › Cookie Consent (section `
 | General | `general/enabled` (show the banner, off by default), `general/test_mode`, `general/revision` (raising it asks everyone again) | DWS, D, D |
 | Consent Rules | `consent/model` (`opt_in` by default, `opt_out`, `notice`), `consent/lifetime_days` (6, 12 or 13 months; 365 days by default), `consent/privacy_signal` (on), `consent/reload_on_withdraw` (on), `consent/cookie_name`, `records/retention_days` (13, 24, 36 or 60 months; 36 by default), `records/ip_mode` (`anonymised` or `nothing`), `records/client_limit_per_minute` (10), `records/store_limit_per_minute` (300), `signals/native_categories` | DWS for the model, the address mode, the limits and the native categories; DW for the lifetime, the signal and the withdrawal; D for the retention and the cookie name |
 | Banner | `banner/look`, `layout`, `position`, `corner`, `scheme`, `corners`, `buttons`, `accent`, `trigger`, `z_index` | DWS |
+| Cookie List | `declaration/store_provider`: the name given as the provider of the store's own cookies; empty means the store name from General › Store Information, else the store view's name | DWS |
 | Texts | `texts/title`, `message`, `accept`, `reject`, `choose`, `link`, `privacy_page`, `renewal_title`, `renewal_message`, `signal_notice`, `saved` (empty means the translated default), `texts/keep_default_texts` | DWS; the last S only |
 | Observed | `observations/enabled`, `sample` (1 in 10 visits by default), `keep_days`, `cap` (1 000), the browser report limits, `statistics/count_visits` (off), `suggestions/run_limit` (50), `run_seconds` (50), `auto_declare` (off), `threshold` (0.85), `min_days` (2), `run_cap` (5), `day_cap` (20) | DW for the switch, D for the rest |
 | Blocking | `gate/enabled` (on), `gate/skip_paths`, `gate/script_guard` (on), `guard/mode` (`off`, `declared` by default, `strict`), `guard/unknown_category` | DW, DW, DWS, DWS, DWS |
 | Developer | `developer/console_log`, `runtime/delivery` (`external` by default, `inline`) | D, DW |
 
 A lifetime is read as at most 400 days and a retention as at least 400 days, wherever the value came from, so the purge never deletes a record younger than any consent can be.
+
+## The store as a provider
+
+A tracker the store sets itself has the store as its provider. It is stored as `TrackerInterface::PROVIDER_STORE` (`@store`) in place of a name, and wherever a person reads it — the cookie list, the declaration editor, the setup wizard, the *Observed* page, the policy snapshot — the name the store goes by on that store view stands in:
+
+1. `declaration/store_provider` of the store view, when it is set;
+2. else the store name from General › Store Information (`general/store_information/name`);
+3. else the name of the store the view belongs to.
+
+So one installation with several brands shows each brand's name, and a renamed store needs no tracker saved again. The built-in catalogues (the platform's trackers and this module's own) declare their trackers this way. A provider typed in the admin as the store's own name, in the scope being edited, is stored as the store too.
+
+Saving either setting cleans the cookie list and records a new snapshot for the stores of the saved scope. Renaming a store view in Stores › All Stores is noticed by the snapshot reconciliation, within five minutes.
+
+Upgrading from 1.0 renames the trackers and catalogue suggestions the built-in catalogues named "Magento" or "Cookie Consent", without a privacy page, to the store. A provider of either name with a privacy page was set on purpose and is kept. Run `bin/magento cache:flush` after the upgrade, so the cookie list is built again.
 
 ## The storefront
 

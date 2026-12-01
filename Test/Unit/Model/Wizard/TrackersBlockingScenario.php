@@ -57,6 +57,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Fake\ScopeConfigFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\StorefrontPolicyFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\StorefrontStoresFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\TrackerPatternFactoryFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Tracker\Fake\TrackerFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\CurrentLocaleTranslatorFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\DraftFactoryFake;
@@ -73,8 +74,8 @@ use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\TrackerStoreFake;
  * (`Test/_contract/consent-wizard.json`), every name neutral
  *
  * - Categories `necessary` (essential), `preferences`, `statistics`, `marketing`.
- * - Declared: the shop's own `form_key` (required, so locked in Necessary), `_track_id` of Sample Analytics with a
- *   typed default text, the merchant's own `loyalty_tier`.
+ * - Declared: the shop's own `form_key` (the store as provider, shown as "This shop"; required, so locked in
+ *   Necessary), `_track_id` of Sample Analytics with a typed default text, the merchant's own `loyalty_tier`.
  * - Known, not declared: `_track_ses` of Sample Analytics and `_ads_click` of Sample Ads.
  * - Waiting in Observed, newest first: `chat_session` written by `widget.example.net` on every page, `ab_bucket` seen
  *   on `/checkout/cart` with the catalogue's suggestion `ab_*`; 57 in all.
@@ -134,7 +135,7 @@ trait TrackersBlockingScenario
                 'form_key',
                 StorageKind::Cookie,
                 'necessary',
-                'This shop',
+                TrackerInterface::PROVIDER_STORE,
                 '',
                 true,
                 TrackerInterface::ORIGIN_CATALOG,
@@ -269,7 +270,8 @@ trait TrackersBlockingScenario
             new KnownTrackerKeys(),
             $this->inbox(),
             new ListQueryFactoryFake(),
-            new CurrentLocaleTranslatorFake()
+            new CurrentLocaleTranslatorFake(),
+            new StoreProviderFake([0 => 'This shop'])
         );
     }
 

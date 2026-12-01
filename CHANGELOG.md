@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- The store as a provider: the cookies the store sets itself are listed under the name the store goes by on each store view, not under "Magento" or "Cookie Consent". The name is the new *Cookie List › Provider of the Store's Own Cookies* setting (`declaration/store_provider`, store view scope), else the store name from General › Store Information, else the store's own name. A tracker keeps the store as `TrackerInterface::PROVIDER_STORE`, so a renamed store needs no tracker saved again, and the declaration editor, the setup wizard and the *Observed* page show the same name. A provider typed as the store's own name is stored as the store.
+
+### Changed
+- The platform's and this module's catalogues declare their trackers with the store as provider. A data patch renames the stored trackers and catalogue suggestions named "Magento" or "Cookie Consent" without a privacy page; one with a privacy page is kept. Clean the cache after the upgrade.
+- Saving General › Store Information cleans the cookie list and records a new snapshot, as saving the module's own settings does.
+
 ## [1.0.2] - 2026-11-30
 
 ### Fixed

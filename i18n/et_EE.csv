@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Testaken näitas teist poevaadet, seega seda poevaadet ei saanud kontrollida. Käivitage kontroll uuesti; kui see kordub, andke poevaatele oma aadress."
 "Applies to","Kehtib"
 "For %1.","%1 jaoks."
+"Cookie List","Küpsiste loend"
+"Provider of the Store's Own Cookies","Poe enda küpsiste pakkuja"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Nimi, mille küpsiste loend esitab nende küpsiste pakkujana, mida pood ise seab, näiteks seanss, ostukorv ja nõusolekuküpsis. Jätke tühjaks, et kasutada poe nime jaotisest Üldine › Poe teave, või poe nime jaotisest Poed › Kõik poed, kui ka see on tühi."

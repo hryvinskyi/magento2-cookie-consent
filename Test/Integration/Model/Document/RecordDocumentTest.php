@@ -13,7 +13,7 @@ use Hryvinskyi\CookieConsent\Api\Data\DecisionMethod;
 use Hryvinskyi\CookieConsent\Api\PolicySnapshotStoreInterface;
 use Hryvinskyi\CookieConsent\Api\RecordDocumentInterface;
 use Hryvinskyi\CookieConsent\Model\Document\DocumentPartsFactoryInterface;
-use Hryvinskyi\CookieConsent\Model\Document\StoreFactsInterface;
+use Hryvinskyi\CookieConsent\Model\Store\StoreFactsInterface;
 use Hryvinskyi\CookieConsent\Model\Snapshot\CanonicalJson;
 use Hryvinskyi\CookieConsent\Model\Snapshot\SnapshotHash;
 use Hryvinskyi\CookieConsent\Model\Snapshot\SnapshotRowsInterface;

@@ -23,6 +23,15 @@ namespace Hryvinskyi\CookieConsent\Api\Data;
  */
 interface TrackerInterface
 {
+    /**
+     * The provider of a tracker the store itself sets
+     *
+     * Stored in place of a name, so the declaration names the store each store view goes by, as its settings say
+     * at the time it is read, and follows a renamed store without a save. A provider typed as the store's own name
+     * is stored this way too.
+     */
+    public const PROVIDER_STORE = '@store';
+
     /** The origin of a tracker a person typed */
     public const ORIGIN_MANUAL = 'manual';
 
@@ -83,7 +92,7 @@ interface TrackerInterface
     public function setCategoryCode(string $categoryCode): TrackerInterface;
 
     /**
-     * Who sets the tracker, as a name; empty when unknown
+     * Who sets the tracker, as a name; empty when unknown, PROVIDER_STORE when the store sets it
      *
      * @return string
      */

@@ -51,7 +51,7 @@ interface KnownTrackerInterface
     public function getCategoryCode(): string;
 
     /**
-     * Who writes the item, as a name
+     * Who writes the item, as a name; TrackerInterface::PROVIDER_STORE when the store writes it
      *
      * @return string
      */

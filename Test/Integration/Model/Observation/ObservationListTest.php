@@ -23,10 +23,13 @@ use Hryvinskyi\CookieConsent\Api\PolicyChangeInterface;
 use Hryvinskyi\CookieConsent\Api\SuggestionFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerFactoryInterface;
 use Hryvinskyi\CookieConsent\Api\TrackerRepositoryInterface;
+use Hryvinskyi\CookieConsent\Model\Declaration\StoreProvider;
 use Hryvinskyi\CookieConsent\Model\Suggestion\SuggestionStoreInterface;
 use Hryvinskyi\CookieConsent\Test\Integration\Model\Observation\Fixture\ObservationTableRows;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\ObjectManagerInterface;
+use Magento\Store\Model\ScopeInterface;
+use Magento\TestFramework\Fixture\Config;
 use Magento\TestFramework\Fixture\DbIsolation;
 use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
@@ -166,6 +169,17 @@ class ObservationListTest extends TestCase
         self::assertEqualsCanonicalizing([$byName, $byHost, $byProvider], $this->ids($found));
         self::assertSame(0, $this->page(ObservationStatus::Waiting, self::WORD . '%')->getTotal(), 'A % is literal.');
         self::assertSame(0, $this->page(ObservationStatus::Ignored)->getTotal(), 'Only the tab\'s status is listed.');
+    }
+
+    #[Config('general/store_information/name', 'Northwind Lights', ScopeInterface::SCOPE_STORE, 'default')]
+    public function testTheStoreAsSuggestedProviderIsFoundByTheStoresNameAndNeverByHowItIsStored(): void
+    {
+        $this->make(StoreProvider::class)->forget();
+        $own = $this->table->insert(StorageKind::Cookie, ObservationTableRows::PREFIX . 'own_session');
+        $this->suggest($own, 'catalog', 'necessary', 1.0, TrackerInterface::PROVIDER_STORE);
+
+        self::assertSame([$own], $this->ids($this->page(ObservationStatus::Waiting, 'northwind')));
+        self::assertSame(0, $this->page(ObservationStatus::Waiting, '@store')->getTotal());
     }
 
     public function testAPageIsASliceWithTheTotalAndWhetherMoreFollow(): void

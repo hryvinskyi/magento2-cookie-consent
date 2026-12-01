@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Testa logs parādīja citu veikala skatu, tāpēc šo veikala skatu nevarēja pārbaudīt. Palaidiet pārbaudi vēlreiz; ja tas atkārtojas, piešķiriet veikala skatam savu adresi."
 "Applies to","Attiecas uz"
 "For %1.","Darbības joma: %1."
+"Cookie List","Sīkdatņu saraksts"
+"Provider of the Store's Own Cookies","Veikala pašu sīkdatņu nodrošinātājs"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Nosaukums, ko sīkdatņu saraksts norāda kā to sīkdatņu nodrošinātāju, kuras veikals iestata pats, piemēram, sesija, grozs un piekrišanas sīkdatne. Atstājiet tukšu, lai izmantotu veikala nosaukumu no Vispārīgi › Veikala informācija, vai veikala nosaukumu no Veikali › Visi veikali, ja arī tas ir tukšs."

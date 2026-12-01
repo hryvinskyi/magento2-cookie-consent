@@ -58,6 +58,8 @@ interface SuggestionInterface
     /**
      * Who sets the tracker, as a name of at most 100 characters; empty when the advisor does not say
      *
+     * TrackerInterface::PROVIDER_STORE when the store sets it.
+     *
      * @return string
      */
     public function getProvider(): string;

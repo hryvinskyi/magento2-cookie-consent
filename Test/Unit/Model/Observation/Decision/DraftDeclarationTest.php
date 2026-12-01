@@ -33,6 +33,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Fake\RulePatternFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\RuleSetFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\TrackerMatcherFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\TrackerPatternFactoryFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Observation\Decision\Fake\BlockingRuleFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Observation\Decision\Fake\DeclareOutcomeFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Observation\Decision\Fake\RuleStoreFake;
@@ -132,6 +133,15 @@ class DraftDeclarationTest extends TestCase
         self::assertSame($this->stamp, $this->table->stamps[$id]);
         self::assertSame([], $this->rules->saved);
         self::assertSame([[KnownNames::CACHE_TAG]], $this->cache->cleaned);
+    }
+
+    public function testAProviderTypedAsTheStoresNameDeclaresTheStoreAsProvider(): void
+    {
+        $id = $this->table->seed(StorageKind::Cookie, '_own_session');
+
+        $this->declaration()->declare($id, $this->draft(provider: ' Northwind '), $this->stamp);
+
+        self::assertSame(TrackerInterface::PROVIDER_STORE, $this->trackerFactory->observedWith[0]['provider']);
     }
 
     public function testHoldingBackTheHostCreatesAnObservedScriptRuleInTheSameTransaction(): void
@@ -392,7 +402,8 @@ class DraftDeclarationTest extends TestCase
                 new RuleSetFactoryFake()
             ),
             new DeclareOutcomeFactoryFake(),
-            new KnownNames($this->table, $this->cache)
+            new KnownNames($this->table, $this->cache),
+            new StoreProviderFake([0 => 'Northwind'])
         );
     }
 }

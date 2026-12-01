@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Thaispeáin an fhuinneog tástála amharc siopa eile, mar sin níorbh fhéidir an t-amharc siopa seo a sheiceáil. Rith an seiceáil arís; má tharlaíonn sé seo arís, tabhair seoladh dá chuid féin don amharc siopa."
 "Applies to","Baineann le"
 "For %1.","Do %1."
+"Cookie List","Liosta fianán"
+"Provider of the Store's Own Cookies","Soláthraí fhianáin an tsiopa féin"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","An t-ainm a thugann an liosta fianán mar sholáthraí ar na fianáin a shocraíonn do shiopa féin, mar an seisiún, an cairt agus fianán an toilithe. Fág folamh é chun ainm an tsiopa ó Ginearálta › Faisnéis an tSiopa a úsáid, nó ainm an tsiopa ó Siopaí › Gach Siopa má tá sé sin folamh freisin."

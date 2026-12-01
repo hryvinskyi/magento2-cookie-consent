@@ -28,4 +28,11 @@ interface StorefrontStoresInterface
      * @return bool
      */
     public function has(int $storeId): bool;
+
+    /**
+     * The id of the store view the default website's storefront opens on; null when there is none
+     *
+     * @return int|null
+     */
+    public function defaultId(): ?int;
 }

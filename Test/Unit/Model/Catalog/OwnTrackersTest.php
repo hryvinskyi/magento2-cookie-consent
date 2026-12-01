@@ -11,6 +11,7 @@ namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Catalog;
 
 use Hryvinskyi\CookieConsent\Api\Data\KnownTrackerInterface;
 use Hryvinskyi\CookieConsent\Api\Data\StorageKind;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Api\VisitorConsentInterface;
 use Hryvinskyi\CookieConsent\Model\Catalog\OwnStorageNames;
 use Hryvinskyi\CookieConsent\Model\Catalog\OwnTrackers;
@@ -69,7 +70,7 @@ class OwnTrackersTest extends TestCase
             self::assertTrue($entry->isRequired(), $entry->getPattern());
             self::assertNotSame('', $entry->getPurposePhrase(), $entry->getPattern());
             self::assertNotSame('', $entry->getRetentionPhrase(), $entry->getPattern());
-            self::assertNotSame('', $entry->getProvider(), $entry->getPattern());
+            self::assertSame(TrackerInterface::PROVIDER_STORE, $entry->getProvider(), $entry->getPattern());
             self::assertNotSame(StorageKind::Pixel, $entry->getStorageKind());
         }
     }

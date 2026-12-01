@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","Το παράθυρο δοκιμής έδειξε άλλη προβολή καταστήματος, οπότε αυτή η προβολή καταστήματος δεν ελέγχθηκε. Εκτελέστε ξανά τον έλεγχο· αν αυτό επαναληφθεί, δώστε στην προβολή καταστήματος δική της διεύθυνση."
 "Applies to","Ισχύει για"
 "For %1.","Για «%1»."
+"Cookie List","Λίστα cookies"
+"Provider of the Store's Own Cookies","Πάροχος των δικών cookies του καταστήματος"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","Το όνομα που η λίστα cookies αναφέρει ως πάροχο των cookies που ορίζει το ίδιο το κατάστημα, όπως η συνεδρία, το καλάθι και το cookie συναίνεσης. Αφήστε το κενό για να χρησιμοποιηθεί το όνομα του καταστήματος από Γενικά › Πληροφορίες καταστήματος, ή το όνομα του καταστήματος από Καταστήματα › Όλα τα καταστήματα, αν είναι κι αυτό κενό."

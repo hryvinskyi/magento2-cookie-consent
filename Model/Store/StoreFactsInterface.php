@@ -7,12 +7,13 @@
 
 declare(strict_types=1);
 
-namespace Hryvinskyi\CookieConsent\Model\Document;
+namespace Hryvinskyi\CookieConsent\Model\Store;
 
 /**
- * What a record's sheet says about the store view a record was made on
+ * The names and the locale a store view goes by
  *
- * A record outlives its store view: for a store view deleted since, every answer is null.
+ * Asked by id, also for a store view deleted since — a record outlives its store view — and then every answer is
+ * null.
  */
 interface StoreFactsInterface
 {

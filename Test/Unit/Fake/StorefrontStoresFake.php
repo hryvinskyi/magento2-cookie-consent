@@ -18,8 +18,9 @@ class StorefrontStoresFake implements StorefrontStoresInterface
 {
     /**
      * @param list<int> $ids
+     * @param int|null $defaultId the store view the default storefront opens on
      */
-    public function __construct(private readonly array $ids = [1])
+    public function __construct(private readonly array $ids = [1], private readonly ?int $defaultId = null)
     {
     }
 
@@ -31,5 +32,10 @@ class StorefrontStoresFake implements StorefrontStoresInterface
     public function has(int $storeId): bool
     {
         return in_array($storeId, $this->ids, true);
+    }
+
+    public function defaultId(): ?int
+    {
+        return $this->defaultId;
     }
 }

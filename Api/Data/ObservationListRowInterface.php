@@ -135,6 +135,8 @@ interface ObservationListRowInterface
     /**
      * Who sets the tracker it was declared as; empty without one, or when the tracker does not say
      *
+     * TrackerInterface::PROVIDER_STORE when the store sets it.
+     *
      * @return string
      */
     public function getTrackerProvider(): string;

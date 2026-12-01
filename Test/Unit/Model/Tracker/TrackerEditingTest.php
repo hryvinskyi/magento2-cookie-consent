@@ -17,6 +17,7 @@ use Hryvinskyi\CookieConsent\Api\Exception\TrackerRuleException;
 use Hryvinskyi\CookieConsent\Api\Exception\TrackerRuleReason;
 use Hryvinskyi\CookieConsent\Model\Tracker\TrackerDraft;
 use Hryvinskyi\CookieConsent\Model\Tracker\TrackerEditing;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Tracker\Fake\ManualTrackerFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Tracker\Fake\RuleCheckedTrackerRepositoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Tracker\Fake\TrackerFake;
@@ -191,6 +192,31 @@ class TrackerEditingTest extends TestCase
         self::assertSame('Guards forms.', $reworded->getText(0)?->getPurpose());
     }
 
+    public function testTheStoresNameAsTheEditorShowsItKeepsTheStoreAsProviderOfABuiltInTracker(): void
+    {
+        $id = $this->held(new TrackerFake(
+            'form_key',
+            categoryCode: 'necessary',
+            provider: TrackerInterface::PROVIDER_STORE,
+            required: true,
+            origin: TrackerInterface::ORIGIN_CATALOG,
+            purposePhrase: 'Protects forms'
+        ));
+
+        $updated = $this->editing()->update($id, $this->draft('form_key', 'necessary', 'Northwind'), 2);
+
+        self::assertSame(TrackerInterface::PROVIDER_STORE, $updated->getProvider());
+    }
+
+    public function testATrackerTypedWithTheStoresNameOfTheScopeIsTheStoresAndAnotherNameIsKept(): void
+    {
+        $own = $this->editing()->add($this->draft('_own', 'statistics', 'Northwind'), 2);
+        $default = $this->editing()->add($this->draft('_default', 'statistics', 'Northwind'), 0);
+
+        self::assertSame(TrackerInterface::PROVIDER_STORE, $own->getProvider());
+        self::assertSame('Northwind', $default->getProvider(), 'the default scope goes by another name');
+    }
+
     public function testABuiltInTrackerIsNeverRemoved(): void
     {
         $id = $this->held($this->builtIn());
@@ -221,7 +247,11 @@ class TrackerEditingTest extends TestCase
 
     private function editing(): TrackerEditing
     {
-        return new TrackerEditing($this->repository, new ManualTrackerFactoryFake());
+        return new TrackerEditing(
+            $this->repository,
+            new ManualTrackerFactoryFake(),
+            new StoreProviderFake([0 => 'Main Website Store', 2 => 'Northwind'])
+        );
     }
 
     private function update(int $id, TrackerDraftInterface $draft): TrackerInterface

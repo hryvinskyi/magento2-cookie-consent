@@ -14,11 +14,14 @@ use Hryvinskyi\CookieConsent\Api\Data\Evidence;
 use Hryvinskyi\CookieConsent\Api\Data\HoldBackResult;
 use Hryvinskyi\CookieConsent\Api\Data\ObservationStatus;
 use Hryvinskyi\CookieConsent\Api\Data\StorageKind;
+use Hryvinskyi\CookieConsent\Api\Data\SuggestionInterface;
+use Hryvinskyi\CookieConsent\Api\Data\TrackerInterface;
 use Hryvinskyi\CookieConsent\Model\Admin\Observed\DeclareOutcomePresenter;
 use Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservationRowPresenter;
 use Hryvinskyi\CookieConsent\Model\Observation\Decision\DeclareOutcome;
 use Hryvinskyi\CookieConsent\Model\Observation\Listing\ObservationListRow;
 use Hryvinskyi\CookieConsent\Model\Observation\Observation;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -32,7 +35,7 @@ class ObservedPresentersTest extends TestCase
     {
         self::assertSame(
             ObservedFixture::at('row'),
-            (new ObservationRowPresenter())->row(ObservedFixture::waitingRow())
+            (new ObservationRowPresenter(new StoreProviderFake()))->row(ObservedFixture::waitingRow())
         );
     }
 
@@ -40,7 +43,7 @@ class ObservedPresentersTest extends TestCase
     {
         self::assertSame(
             ObservedFixture::at('declaredRow'),
-            (new ObservationRowPresenter())->row(ObservedFixture::declaredRow())
+            (new ObservationRowPresenter(new StoreProviderFake()))->row(ObservedFixture::declaredRow())
         );
     }
 
@@ -54,7 +57,7 @@ class ObservedPresentersTest extends TestCase
             trackerReviewed: true
         );
 
-        $tracker = (new ObservationRowPresenter())->row($row)['tracker'];
+        $tracker = (new ObservationRowPresenter(new StoreProviderFake()))->row($row)['tracker'];
 
         self::assertSame(
             ['id' => 7, 'pattern' => '_exb_*', 'category' => 'marketing', 'provider' => 'Example Ads',
@@ -63,18 +66,36 @@ class ObservedPresentersTest extends TestCase
         );
     }
 
+    public function testTheStoreAsProviderIsShownByTheNameTheStoreGoesBy(): void
+    {
+        $suggestion = $this->createStub(SuggestionInterface::class);
+        $suggestion->method('getProvider')->willReturn(TrackerInterface::PROVIDER_STORE);
+        $row = new ObservationListRow(
+            observation: $this->observation(ObservationStatus::Declared, 7),
+            trackerPattern: 'form_key',
+            trackerCategoryCode: 'necessary',
+            trackerProvider: TrackerInterface::PROVIDER_STORE,
+            catalogueSuggestion: $suggestion
+        );
+
+        $presented = (new ObservationRowPresenter(new StoreProviderFake([0 => 'Northwind'])))->row($row);
+
+        self::assertSame('Northwind', $presented['tracker']['provider'] ?? null);
+        self::assertSame('Northwind', $presented['suggestion']['provider'] ?? null);
+    }
+
     public function testADeclaredNameWhoseTrackerIsGoneNamesNoTracker(): void
     {
         $row = new ObservationListRow(observation: $this->observation(ObservationStatus::Declared, null));
 
-        self::assertNull((new ObservationRowPresenter())->row($row)['tracker']);
+        self::assertNull((new ObservationRowPresenter(new StoreProviderFake()))->row($row)['tracker']);
     }
 
     public function testAnIgnoredNameNamesNoTrackerEvenWithAnId(): void
     {
         $row = new ObservationListRow(observation: $this->observation(ObservationStatus::Ignored, 7), decidedBy: 'ada');
 
-        $presented = (new ObservationRowPresenter())->row($row);
+        $presented = (new ObservationRowPresenter(new StoreProviderFake()))->row($row);
 
         self::assertNull($presented['tracker']);
         self::assertSame('ada', $presented['decidedBy']);

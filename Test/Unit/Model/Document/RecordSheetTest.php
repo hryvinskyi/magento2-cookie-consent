@@ -24,7 +24,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\ClockFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\LabelsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\RecordingWriter;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\SheetLineFactoryFake;
-use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\StoreFactsFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Store\Fake\StoreFactsFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Document\Fake\TimesFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Record\Detail\Fake\RecordDetailFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Record\Fake\ConsentRecordFactoryFake;

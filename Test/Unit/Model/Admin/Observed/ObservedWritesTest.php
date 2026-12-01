@@ -23,6 +23,7 @@ use Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservedListing;
 use Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservedRequest;
 use Hryvinskyi\CookieConsent\Model\Admin\Observed\ObservedWrites;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Admin\Observed\Fake\ObservedInboxFake;
+use Hryvinskyi\CookieConsent\Test\Unit\Model\Declaration\Fake\StoreProviderFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\DraftFactoryFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Wizard\Fake\ListQueryFactoryFake;
 use Magento\Framework\Exception\NoSuchEntityException;
@@ -200,7 +201,12 @@ class ObservedWritesTest extends TestCase
 
     private function listing(ObservedInboxFake $inbox): ObservedListing
     {
-        return new ObservedListing($inbox, $inbox, new ListQueryFactoryFake(), new ObservationRowPresenter());
+        return new ObservedListing(
+            $inbox,
+            $inbox,
+            new ListQueryFactoryFake(),
+            new ObservationRowPresenter(new StoreProviderFake())
+        );
     }
 
     private function writes(ObservedInboxFake $inbox): ObservedWrites

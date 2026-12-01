@@ -1383,3 +1383,6 @@
 "The test window showed another store view, so this store view could not be checked. Run the check again; if this repeats, give the store view an address of its own.","It-tieqa tat-test uriet veduta tal-ħanut oħra, għalhekk din il-veduta tal-ħanut ma setgħetx tiġi ċċekkjata. Erġa’ ħaddem iċ-ċekk; jekk jerġa’ jiġri, agħti lill-veduta tal-ħanut indirizz tagħha stess."
 "Applies to","Japplika għal"
 "For %1.","Għal %1."
+"Cookie List","Lista tal-cookies"
+"Provider of the Store's Own Cookies","Fornitur tal-cookies tal-ħanut innifsu"
+"The name the cookie list gives as the provider of the cookies your store sets itself, such as the session, the cart and the consent cookie. Leave it empty to use the store name from General › Store Information, or the store's name from Stores › All Stores when that is empty too.","L-isem li l-lista tal-cookies tagħti bħala l-fornitur tal-cookies li l-ħanut tiegħek jissettja hu stess, bħas-sessjoni, il-karrettun u l-cookie tal-kunsens. Ħallih vojt biex jintuża l-isem tal-ħanut minn Ġenerali › Informazzjoni tal-Ħanut, jew l-isem tal-ħanut minn Ħwienet › Il-Ħwienet Kollha jekk ukoll dan ikun vojt."

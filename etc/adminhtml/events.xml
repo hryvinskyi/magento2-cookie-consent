@@ -13,6 +13,11 @@
         <observer name="hryvinskyi_cookie_consent_announce_settings_change"
                   instance="Hryvinskyi\CookieConsent\Observer\Adminhtml\AnnounceSettingsChange"/>
     </event>
+    <!-- The store information names the store as the provider of its own trackers when no cookie list setting does -->
+    <event name="admin_system_config_changed_section_general">
+        <observer name="hryvinskyi_cookie_consent_announce_store_name_change"
+                  instance="Hryvinskyi\CookieConsent\Observer\Adminhtml\AnnounceStoreNameChange"/>
+    </event>
     <!-- Dispatched when the response is about to be sent, after every transaction of the request has committed -->
     <event name="controller_front_send_response_before">
         <observer name="hryvinskyi_cookie_consent_flush_policy_change"
