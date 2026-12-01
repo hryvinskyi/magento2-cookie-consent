@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-cookie-consent",
     "description": "Cookie consent for Magento 2 without a third-party service: banner and preferences, consent categories, a public declaration of cookies, script and embed gates, cookie guards and a server-side record of every choice",
     "type": "magento2-module",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "license": "MIT",
     "authors": [
         {

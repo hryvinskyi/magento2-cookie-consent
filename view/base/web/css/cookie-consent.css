@@ -631,11 +631,13 @@
     }
 }
 
-/* The bar lays its text and its buttons side by side once there is room for both. */
+/* The bar lays its text and its buttons side by side once there is room for both, the pair in the middle of a wide
+   screen rather than against its start edge. */
 @media (min-width: 64em) {
     .hryvinskyi-cc-banner[data-cc-layout='bar'] .hcc-banner__panel {
         flex-direction: row;
         align-items: center;
+        justify-content: center;
         gap: 28px;
         padding-block: 18px;
         padding-inline: 26px 18px;
