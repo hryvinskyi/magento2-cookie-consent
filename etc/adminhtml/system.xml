@@ -145,8 +145,27 @@ expect it.
                 <field id="accent" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Accent Colour</label>
                     <comment>Six-digit hex colour. Used by Paper, and by Ink when Buttons is “Your colour”.</comment>
+                    <frontend_model>Hryvinskyi\ConfigurationFields\Block\Adminhtml\System\Config\Form\Field\Colour</frontend_model>
                     <backend_model>Hryvinskyi\CookieConsent\Model\Config\Backend\HexColour</backend_model>
-                    <validate>required-entry hryvinskyi-cc-colour</validate>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="background" translate="label comment" type="text" sortOrder="82" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Banner Background</label>
+                    <comment>Leave empty to use the look's background in each colour scheme.</comment>
+                    <frontend_model>Hryvinskyi\ConfigurationFields\Block\Adminhtml\System\Config\Form\Field\Colour</frontend_model>
+                    <backend_model>Hryvinskyi\ConfigurationFields\Model\Config\Backend\Colour</backend_model>
+                </field>
+                <field id="text" translate="label comment" type="text" sortOrder="84" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Text Colour</label>
+                    <comment>Leave empty to use the look's text colour, or the colour that reads best on the background.</comment>
+                    <frontend_model>Hryvinskyi\ConfigurationFields\Block\Adminhtml\System\Config\Form\Field\Colour</frontend_model>
+                    <backend_model>Hryvinskyi\ConfigurationFields\Model\Config\Backend\Colour</backend_model>
+                </field>
+                <field id="button_text" translate="label comment" type="text" sortOrder="86" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Button Text Colour</label>
+                    <comment>Leave empty to use the look's button text. A colour that is hard to read on a button is replaced by black or white on the storefront.</comment>
+                    <frontend_model>Hryvinskyi\ConfigurationFields\Block\Adminhtml\System\Config\Form\Field\Colour</frontend_model>
+                    <backend_model>Hryvinskyi\ConfigurationFields\Model\Config\Backend\Colour</backend_model>
                 </field>
                 <field id="trigger" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>“Cookie Settings” After a Choice</label>

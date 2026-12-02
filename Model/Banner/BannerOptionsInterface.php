@@ -21,9 +21,11 @@ interface BannerOptionsInterface
      * The options of a store view, in a fixed key order
      *
      * `look`, `layout`, `barPosition`, `corner`, `scheme`, `corners`, `buttons` and `trigger` are the values of
-     * their settings' cases; `accent` is `#rrggbb`; `zIndex` is a whole number from 0 to 2 147 483 647; `privacyUrl` is
-     * absolute or empty; `textTitle`, `textMessage`, `textAccept`, `textReject`, `textChoose`, `textLink`,
-     * `textRenewalTitle`, `textRenewalMessage`, `textSignalNotice` and `textSaved` are resolved and never empty.
+     * their settings' cases; `accent` is `#rrggbb`; `backgroundColour`, `textColour` and `buttonTextColour` are the
+     * store's own colours, each `#rrggbb` or empty when the look's colour applies; `zIndex` is a whole number from 0
+     * to 2 147 483 647; `privacyUrl` is absolute or empty; `textTitle`, `textMessage`, `textAccept`, `textReject`,
+     * `textChoose`, `textLink`, `textRenewalTitle`, `textRenewalMessage`, `textSignalNotice` and `textSaved` are
+     * resolved and never empty.
      *
      * @param int $storeId
      * @return array<string, string|int|bool>

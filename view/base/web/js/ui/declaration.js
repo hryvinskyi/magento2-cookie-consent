@@ -60,12 +60,6 @@ const TRIGGERS = Object.freeze({ float: true, footer: true });
 
 const MAX_Z_INDEX = 2147483647;
 
-/**
- * What this module reads of the store's options: the look, never the wording
- *
- * @typedef {Omit<BannerOptions, Extract<keyof BannerOptions, `text${string}` | 'privacyUrl'>>} LookOptions
- */
-
 /** @type {Readonly<LookOptions>} */
 const DEFAULTS = Object.freeze({
     look: 'ink',

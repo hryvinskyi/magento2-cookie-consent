@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\ViewModel;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
 use Hryvinskyi\CookieConsent\Api\Data\BannerTextsInterface;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\BannerTextsFactoryFake;
@@ -81,7 +82,7 @@ class FooterLinkTest extends TestCase
     {
         $escaper = new Escaper();
         $viewModel = new FooterLink(
-            new BannerSettings(new ScopeConfigFake([])),
+            new BannerSettings(new ScopeConfigFake([]), new HexColourFormat()),
             new BannerTextsFake($this->texts('')),
             new RequestFake(1),
             $escaper
@@ -101,7 +102,12 @@ class FooterLinkTest extends TestCase
 
     private function over(ScopeConfigFake $config, BannerTextsFake $texts, int $storeId): FooterLink
     {
-        return new FooterLink(new BannerSettings($config), $texts, new RequestFake($storeId), new Escaper());
+        return new FooterLink(
+            new BannerSettings($config, new HexColourFormat()),
+            $texts,
+            new RequestFake($storeId),
+            new Escaper()
+        );
     }
 
     private function texts(string $privacyUrl): BannerTextsInterface

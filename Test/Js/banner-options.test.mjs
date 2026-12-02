@@ -54,6 +54,16 @@ function text(value) {
 }
 
 /**
+ * An own colour: none, or `#` and six lower-case hexadecimal digits
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+function ownColour(value) {
+    return value === '' || (typeof value === 'string' && /^#[0-9a-f]{6}$/.test(value));
+}
+
+/**
  * One check per key of the published type: a key missing here, or one the type does not have, fails the type check
  *
  * @satisfies {Record<keyof BannerOptions, (value: unknown) => boolean>}
@@ -67,6 +77,9 @@ const CHECKS = {
     corners: oneOf(CORNER_SHAPES),
     buttons: oneOf(BUTTON_STYLES),
     accent: (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/.test(value),
+    backgroundColour: ownColour,
+    textColour: ownColour,
+    buttonTextColour: ownColour,
     trigger: oneOf(TRIGGERS),
     zIndex: (value) => Number.isInteger(value) && Number(value) >= 0 && Number(value) <= 2147483647,
     privacyUrl: (value) => typeof value === 'string',
@@ -137,6 +150,9 @@ describe('the banner options of the config vector', function () {
             corners: 'round',
             buttons: 'own',
             accent: '#123abc',
+            backgroundColour: '#231a2c',
+            textColour: '',
+            buttonTextColour: '#ffffff',
             trigger: 'footer',
             zIndex: 0,
             privacyUrl: 'https://shop.example/privacy-policy',

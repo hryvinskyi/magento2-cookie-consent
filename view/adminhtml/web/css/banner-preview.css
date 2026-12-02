@@ -6,8 +6,8 @@
 
 /*
  * The banner preview at the top of the Banner fieldset, in the stock admin theme: a grey panel holding the bar of
- * segmented choices, the scaled frame and a note. The frame's own document carries the storefront's styles; nothing
- * here reaches into it.
+ * segmented choices, the scaled frame, the warnings of own colours that read poorly and a note. The frame's own
+ * document carries the storefront's styles; nothing here reaches into it.
  */
 .hcc-config-preview {
     background: #f8f8f8;
@@ -65,6 +65,17 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
+}
+
+/* The warnings under the preview: the admin UI kit's warning notices, one per own colour that gave way. */
+.hcc-config-preview__warnings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hcc-config-preview__warnings[hidden] {
+    display: none;
 }
 
 .hcc-config-preview__note {

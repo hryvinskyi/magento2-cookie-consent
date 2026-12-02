@@ -13,6 +13,7 @@
  * dark scheme; "dark" is the banner's own scheme for Ink and Paper and the shop's for Contrast, which is always the
  * opposite of the page, and "auto" follows the device. Paper mixes its tints from the shop's accent, which the
  * modules set as --cc-shop-accent; Ink with the shop's own button colour gets its button colours from the modules.
+ * A layer that paints the store's own colours takes them, light and dark, from the modules as well.
  *
  * Layers use the shop's font, logical properties only (a right-to-left page mirrors them), targets of at least
  * 44 by 44 px, a 3 px focus ring with a 2 px offset, buttons that grow with their text and wrap to full rows, and no
@@ -185,6 +186,62 @@
     }
 }
 
+/*
+ * The store's own palette. A layer with data-cc-palette="own" carries its colours for the light and the dark variant
+ * as --cc-own-light-* and --cc-own-dark-*; these rules come after every look and scheme rule above, so the variant
+ * the scheme asks for (the device's own under "auto") replaces the look's colours, and with no weight, so a theme
+ * rule on .hryvinskyi-cc still wins. The quieter tokens follow the palette's text and background; the plain values
+ * stand in where a browser cannot mix colours. The two tints text sits on, a quiet button and a row's well, are mixed
+ * from --cc-tint, the colour the modules chose so that the text still reads on them, a quiet badge in a well too.
+ */
+:where(.hryvinskyi-cc[data-cc-palette='own']) {
+    --cc-surface: var(--cc-own-light-surface);
+    --cc-ink: var(--cc-own-light-ink);
+    --cc-button: var(--cc-own-light-button);
+    --cc-on-button: var(--cc-own-light-on-button);
+    --cc-accent: var(--cc-own-light-accent);
+    --cc-on-accent: var(--cc-own-light-on-accent);
+    --cc-tint: var(--cc-own-light-tint);
+    --cc-ink-soft: var(--cc-ink);
+    --cc-line: var(--cc-ink);
+    --cc-outline: var(--cc-ink);
+    --cc-quiet: transparent;
+    --cc-well: transparent;
+    --cc-switch-off: var(--cc-ink);
+}
+
+:where(.hryvinskyi-cc[data-cc-palette='own'][data-cc-scheme='dark']) {
+    --cc-surface: var(--cc-own-dark-surface);
+    --cc-ink: var(--cc-own-dark-ink);
+    --cc-button: var(--cc-own-dark-button);
+    --cc-on-button: var(--cc-own-dark-on-button);
+    --cc-accent: var(--cc-own-dark-accent);
+    --cc-on-accent: var(--cc-own-dark-on-accent);
+    --cc-tint: var(--cc-own-dark-tint);
+}
+
+@media (prefers-color-scheme: dark) {
+    :where(.hryvinskyi-cc[data-cc-palette='own'][data-cc-scheme='auto']) {
+        --cc-surface: var(--cc-own-dark-surface);
+        --cc-ink: var(--cc-own-dark-ink);
+        --cc-button: var(--cc-own-dark-button);
+        --cc-on-button: var(--cc-own-dark-on-button);
+        --cc-accent: var(--cc-own-dark-accent);
+        --cc-on-accent: var(--cc-own-dark-on-accent);
+        --cc-tint: var(--cc-own-dark-tint);
+    }
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    :where(.hryvinskyi-cc[data-cc-palette='own']) {
+        --cc-line: color-mix(in srgb, var(--cc-ink) 14%, transparent);
+        --cc-outline: color-mix(in srgb, var(--cc-ink) 30%, transparent);
+        --cc-quiet: color-mix(in srgb, var(--cc-tint) 8%, transparent);
+        --cc-well: color-mix(in srgb, var(--cc-tint) 6%, var(--cc-surface));
+        --cc-switch-off: color-mix(in srgb, var(--cc-ink) 55%, var(--cc-surface));
+    }
+}
+
 /* Corners: square and soft for every look; round is each look's own shape, and Ink's own round one. */
 :where(.hryvinskyi-cc[data-cc-corners='square']) {
     --cc-radius: 0px;
@@ -228,6 +285,11 @@
 
 .hryvinskyi-cc[data-cc-look='paper'] :focus-visible {
     outline-color: var(--cc-accent);
+}
+
+/* The shop's colour may not stand out on an own background; the palette's text colour always reads on it. */
+.hryvinskyi-cc[data-cc-palette='own'] :focus-visible {
+    outline-color: var(--cc-ink);
 }
 
 .hryvinskyi-cc .hcc-icon {

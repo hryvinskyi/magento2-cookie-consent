@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Config;
 
+use Hryvinskyi\ConfigurationFields\Api\HexColourFormatInterface;
 use Hryvinskyi\CookieConsent\Api\BannerSettingsInterface;
 use Hryvinskyi\CookieConsent\Api\Data\BannerCorner;
 use Hryvinskyi\CookieConsent\Api\Data\BannerLayout;
@@ -26,8 +27,9 @@ use Magento\Store\Model\ScopeInterface;
  * Reads the banner's look and placement of a store view from the configuration, checked again on every read
  *
  * A choice is read as its enum value exactly as the settings form stores it; anything else is the default. The
- * accent is read with surrounding whitespace dropped and in either case, and returned in lower case. The stacking
- * level is read as digits only, as the settings form stores it.
+ * accent is read through the colour format a save keeps (surrounding whitespace dropped, either case, returned in
+ * lower case); anything that format refuses is the default accent. The stacking level is read as digits only, as the
+ * settings form stores it.
  */
 class BannerSettings implements BannerSettingsInterface
 {
@@ -45,16 +47,17 @@ class BannerSettings implements BannerSettingsInterface
     public const DEFAULT_ACCENT = '#8c4a2b';
     public const DEFAULT_STACKING_LEVEL = 900;
 
-    private const ACCENT = '/\A#[0-9a-f]{6}\z/';
-
     /** As many digits as the largest level has; a longer string is out of range without being read */
     private const MAX_LEVEL_DIGITS = 10;
 
     /**
      * @param ScopeConfigInterface $scopeConfig
+     * @param HexColourFormatInterface $colourFormat
      */
-    public function __construct(private readonly ScopeConfigInterface $scopeConfig)
-    {
+    public function __construct(
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly HexColourFormatInterface $colourFormat
+    ) {
     }
 
     /**
@@ -118,9 +121,7 @@ class BannerSettings implements BannerSettingsInterface
      */
     public function getAccent(int $storeId): string
     {
-        $accent = strtolower(trim($this->stored(self::XML_PATH_ACCENT, $storeId)));
-
-        return preg_match(self::ACCENT, $accent) === 1 ? $accent : self::DEFAULT_ACCENT;
+        return $this->colourFormat->normalize($this->stored(self::XML_PATH_ACCENT, $storeId)) ?? self::DEFAULT_ACCENT;
     }
 
     /**

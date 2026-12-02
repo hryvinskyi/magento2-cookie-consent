@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Config;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
 use Hryvinskyi\CookieConsent\Api\Data\BannerCorner;
 use Hryvinskyi\CookieConsent\Api\Data\BannerLayout;
 use Hryvinskyi\CookieConsent\Api\Data\BannerLook;
@@ -39,7 +40,7 @@ class BannerSettingsTest extends TestCase
     {
         $config = new ScopeConfigFake([$path => (string) $case->value]);
 
-        self::assertSame($case, $this->choice(new BannerSettings($config), $path));
+        self::assertSame($case, $this->choice(new BannerSettings($config, new HexColourFormat()), $path));
         self::assertSame([[$path, 'store', self::STORE]], $config->reads);
     }
 
@@ -76,7 +77,7 @@ class BannerSettingsTest extends TestCase
             BannerSettings::XML_PATH_CORNER, BannerSettings::XML_PATH_SCHEME, BannerSettings::XML_PATH_CORNERS,
             BannerSettings::XML_PATH_BUTTONS, BannerSettings::XML_PATH_TRIGGER,
         ];
-        $settings = new BannerSettings(new ScopeConfigFake(array_fill_keys($paths, $stored)));
+        $settings = new BannerSettings(new ScopeConfigFake(array_fill_keys($paths, $stored)), new HexColourFormat());
 
         self::assertSame(BannerLook::Ink, $settings->getLook(self::STORE));
         self::assertSame(BannerLayout::Box, $settings->getLayout(self::STORE));
@@ -107,7 +108,10 @@ class BannerSettingsTest extends TestCase
     #[DataProvider('accents')]
     public function testTheAccentIsASixDigitColourInLowerCaseOrTheDefault(mixed $stored, string $expected): void
     {
-        $settings = new BannerSettings(new ScopeConfigFake([BannerSettings::XML_PATH_ACCENT => $stored]));
+        $settings = new BannerSettings(
+            new ScopeConfigFake([BannerSettings::XML_PATH_ACCENT => $stored]),
+            new HexColourFormat()
+        );
 
         self::assertSame($expected, $settings->getAccent(self::STORE));
     }
@@ -135,7 +139,10 @@ class BannerSettingsTest extends TestCase
     #[DataProvider('stackingLevels')]
     public function testTheStackingLevelIsAWholeNumberInRangeOrTheDefault(mixed $stored, int $expected): void
     {
-        $settings = new BannerSettings(new ScopeConfigFake([BannerSettings::XML_PATH_STACKING_LEVEL => $stored]));
+        $settings = new BannerSettings(
+            new ScopeConfigFake([BannerSettings::XML_PATH_STACKING_LEVEL => $stored]),
+            new HexColourFormat()
+        );
 
         self::assertSame($expected, $settings->getStackingLevel(self::STORE));
     }

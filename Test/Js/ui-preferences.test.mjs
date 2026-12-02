@@ -691,6 +691,15 @@ describe('the preferences module', function () {
 });
 
 describe('what the dialog decides before drawing', function () {
+    it('reads each own colour in lower case, and as empty when it is not a six-digit colour', function () {
+        const parsed = map(
+            preferences.exported('parseOptions')({ backgroundColour: '#ABCDEF', textColour: 'red', buttonTextColour: '#123abc' }),
+            'parsed'
+        );
+
+        assert.deepEqual([parsed.backgroundColour, parsed.textColour, parsed.buttonTextColour], ['#abcdef', '', '#123abc']);
+    });
+
     it('switches on what a decided consent allows, in the given order, and nothing before a decision', function () {
         const optional = ['preferences', 'statistics', 'marketing'];
 

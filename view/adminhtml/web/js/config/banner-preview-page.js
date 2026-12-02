@@ -15,6 +15,13 @@
  * one of those fields, or of its "Use …" box, redraws the banner with the options as they now are, saved or not; the
  * bar's buttons switch the view, the device and the shop.
  *
+ * Under the preview, one region (`role="status"`) holds a warning for each own colour the banner replaces because it
+ * reads poorly, as the preview host answers them: after the first draw, after every redraw from a field, and once a
+ * switch of the bar has settled. Each warning is the page config's sentence for its pair, with the ratio to one
+ * decimal and the colour shown instead; while the colour scheme is "auto" and the colour gives way in one variant
+ * only, the sentence that names that variant wraps it. The region is emptied when there is none. Every warning is
+ * shown as text.
+ *
  * A text left empty shows its built-in wording for the scope; any other value is parsed, and one the storefront would
  * not take is the setting's default, as the storefront itself reads it. Nothing here decides what is saved: the
  * form and the settings' own checks do.
@@ -31,6 +38,8 @@
  * @property {Readonly<Record<string, string>>} fields each form element id to the option key it feeds
  * @property {Readonly<Record<string, string>>} inherited each form element id to the value it inherits
  * @property {string} failureText
+ * @property {Readonly<Record<WarningKey, string>>} paletteWarnings the sentence of each pair, `%1` the ratio and `%2`
+ *     the colour, and of each colour scheme variant, `%1` the warning it names the variant of
  */
 
 /**
@@ -41,6 +50,7 @@
  * @typedef {object} Preview
  * @property {(options: Options) => void} update
  * @property {(choice: Readonly<Record<string, string>>) => Promise<void>} show
+ * @property {() => readonly unknown[]} issues the own colours that gave way, as the host answers them
  */
 
 const CONFIG_ROLE = 'hryvinskyi-cookie-consent-preview-config';
@@ -64,9 +74,18 @@ const DEFAULTS = Object.freeze({
     corners: 'soft',
     buttons: 'ink',
     accent: '#8c4a2b',
+    backgroundColour: '',
+    textColour: '',
+    buttonTextColour: '',
     trigger: 'float',
     zIndex: 900
 });
+
+/** Every sentence the warnings are built from: one per pair, then one per colour scheme variant */
+const WARNING_KEYS = Object.freeze(/** @type {const} */ (['text', 'buttons', 'primary', 'light', 'dark']));
+
+/** The pairs a warning is shown for */
+const PAIRS = Object.freeze(['text', 'buttons', 'primary']);
 
 /** The values each choice setting takes */
 const CHOICES = Object.freeze({
@@ -110,6 +129,25 @@ function strings(value) {
 }
 
 /**
+ * The warning sentences, or null when one of them is missing
+ *
+ * @param {unknown} value
+ * @returns {Readonly<Record<WarningKey, string>> | null}
+ */
+function warningSentences(value) {
+    const sentences = strings(value);
+    const [text, buttons, primary, light, dark] = WARNING_KEYS.map(function (key) {
+        return sentences[key];
+    });
+    if (text === undefined || buttons === undefined || primary === undefined || light === undefined
+        || dark === undefined) {
+        return null;
+    }
+
+    return Object.freeze({ text: text, buttons: buttons, primary: primary, light: light, dark: dark });
+}
+
+/**
  * The page config the server printed, or null when it is not one
  *
  * @param {unknown} raw
@@ -130,8 +168,9 @@ export function parsePageConfig(raw) {
     const styles = text('styles');
     const templates = text('templates');
     const failureText = text('failureText');
+    const paletteWarnings = warningSentences(raw['paletteWarnings']);
     if (host === null || banner === null || trigger === null || styles === null || templates === null
-        || failureText === null) {
+        || failureText === null || paletteWarnings === null) {
         return null;
     }
 
@@ -144,7 +183,8 @@ export function parsePageConfig(raw) {
         defaults: strings(raw['defaults']),
         fields: strings(raw['fields']),
         inherited: strings(raw['inherited']),
-        failureText: failureText
+        failureText: failureText,
+        paletteWarnings: paletteWarnings
     });
 }
 
@@ -158,6 +198,18 @@ function choice(key, value) {
     const fallback = Reflect.get(DEFAULTS, key);
 
     return Array.isArray(allowed) && allowed.includes(value) ? value : String(fallback);
+}
+
+/**
+ * An own colour: `#` and six lower-case digits, or empty for the look's colour, as for anything that is not a colour
+ *
+ * @param {string} value
+ * @returns {string}
+ */
+function ownColour(value) {
+    const colour = value.trim().toLowerCase();
+
+    return /^#[0-9a-f]{6}$/.test(colour) ? colour : '';
 }
 
 /**
@@ -196,6 +248,9 @@ const READERS = Object.freeze({
 
         return /^#[0-9a-f]{6}$/.test(colour) ? colour : DEFAULTS.accent;
     },
+    backgroundColour: ownColour,
+    textColour: ownColour,
+    buttonTextColour: ownColour,
     zIndex: function (value) {
         const digits = value.trim();
         const level = /^\d{1,10}$/.test(digits) ? Number(digits) : NaN;
@@ -352,6 +407,7 @@ function previewOf(preview) {
     };
     const update = member('update');
     const show = member('show');
+    const issues = member('issues');
 
     return Object.freeze({
         update: function (options) {
@@ -359,8 +415,87 @@ function previewOf(preview) {
         },
         show: async function (choice) {
             await Reflect.apply(show, preview, [choice]);
+        },
+        issues: function () {
+            /** @type {unknown} */
+            const answer = Reflect.apply(issues, preview, []);
+
+            return Array.isArray(answer) ? answer : [];
         }
     });
+}
+
+/**
+ * Puts each value in place of its placeholder, `%1` the first; one pass, so a value is never read for placeholders
+ *
+ * @param {string} sentence
+ * @param {readonly string[]} values
+ * @returns {string}
+ */
+function filled(sentence, values) {
+    return sentence.replace(/%([1-9])/g, function (placeholder, position) {
+        return values[Number(position) - 1] ?? placeholder;
+    });
+}
+
+/**
+ * The warning for one issue the host answered, or null for one it cannot be built for
+ *
+ * @param {unknown} issue
+ * @param {Readonly<Record<WarningKey, string>>} sentences
+ * @param {string} scheme the colour scheme of the options drawn
+ * @returns {string | null}
+ */
+function warningOf(issue, sentences, scheme) {
+    if (typeof issue !== 'object' || issue === null) {
+        return null;
+    }
+    const pair = Reflect.get(issue, 'pair');
+    const ratio = Reflect.get(issue, 'ratio');
+    const used = Reflect.get(issue, 'used');
+    /** @type {unknown} */
+    const schemes = Reflect.get(issue, 'schemes');
+    const sentence = typeof pair === 'string' && PAIRS.includes(pair) ? Reflect.get(sentences, pair) : undefined;
+    if (typeof sentence !== 'string' || typeof ratio !== 'number' || typeof used !== 'string') {
+        return null;
+    }
+    const warning = filled(sentence, [ratio.toFixed(1), used]);
+    /** @type {unknown} */
+    const only = Array.isArray(schemes) && schemes.length === 1 ? schemes[0] : null;
+    const variant = scheme === 'auto' && (only === 'light' || only === 'dark') ? sentences[only] : null;
+
+    return variant === null ? warning : filled(variant, [warning]);
+}
+
+/**
+ * Shows a warning in the region for each issue, as text, in place of what it held; hides the region when none is left
+ *
+ * @param {HTMLElement} region
+ * @param {readonly unknown[]} issues
+ * @param {Readonly<Record<WarningKey, string>>} sentences
+ * @param {string} scheme
+ * @returns {void}
+ */
+function showWarnings(region, issues, sentences, scheme) {
+    const doc = region.ownerDocument;
+    /** @type {HTMLElement[]} */
+    const warnings = [];
+    issues.forEach(function (issue) {
+        const warning = warningOf(issue, sentences, scheme);
+        if (warning === null) {
+            return;
+        }
+        const notice = doc.createElement('p');
+        notice.className = 'hui-notice';
+        notice.setAttribute('data-tone', 'warning');
+        const text = doc.createElement('span');
+        text.className = 'hui-notice__text';
+        text.textContent = warning;
+        notice.append(text);
+        warnings.push(notice);
+    });
+    region.replaceChildren(...warnings);
+    region.hidden = warnings.length === 0;
 }
 
 /**
@@ -444,12 +579,31 @@ export async function start(doc, load) {
         watched.add(id + '_inherit');
     });
 
-    const opened = await open(config, root, stage, options(), load);
+    const region = doc.createElement('div');
+    region.className = 'hui hcc-config-preview__warnings';
+    region.setAttribute('role', 'status');
+    region.setAttribute('data-hcc-preview-warnings', '');
+    region.hidden = true;
+    stage.after(region);
+
+    let current = options();
+    const opened = await open(config, root, stage, current, load);
     if (opened === null) {
         return;
     }
     const drawn = opened;
     const view = win;
+    const sentences = config.paletteWarnings;
+
+    /**
+     * Shows the warnings for the options last drawn
+     *
+     * @returns {void}
+     */
+    function warn() {
+        showWarnings(region, drawn.issues(), sentences, String(current['scheme'] ?? ''));
+    }
+    warn();
 
     /**
      * @param {Event} event
@@ -458,7 +612,9 @@ export async function start(doc, load) {
     function follow(event) {
         const target = event.target;
         if (target instanceof view.Element && watched.has(target.id)) {
-            drawn.update(options());
+            current = options();
+            drawn.update(current);
+            warn();
         }
     }
     doc.addEventListener('input', follow);
@@ -474,7 +630,7 @@ export async function start(doc, load) {
         group.querySelectorAll('[data-hcc-preview-value]').forEach(function (option) {
             option.setAttribute('aria-pressed', option === button ? 'true' : 'false');
         });
-        drawn.show(pressed(root)).catch(function (cause) {
+        drawn.show(pressed(root)).then(warn).catch(function (cause) {
             console.error('The banner preview could not be redrawn.', cause);
         });
     });

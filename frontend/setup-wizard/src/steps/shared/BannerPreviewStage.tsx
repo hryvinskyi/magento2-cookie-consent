@@ -8,11 +8,12 @@
  * The stage the banner preview is drawn on: a grey ground with the preview's box centred on it, scaled down when the
  * place is narrower than the box. The preview is the storefront's own banner, drawn by the preview host in a frame
  * of its own; this component only gives it the element, the options and the scene. When the preview cannot be
- * opened, the stage says so in the same words the host uses for a failure inside its frame.
+ * opened, the stage says so in the same words the host uses for a failure inside its frame. A step that tells the
+ * person which own colours gave way draws that under the preview, from the issues the preview answered.
  */
-import type { JSX } from 'preact';
+import type { ComponentChildren, JSX } from 'preact';
 import { Notice } from '@hryvinskyi/admin-setup-wizard';
-import type { OpenPreview, PreviewScene } from '../../adapters/preview-host.ts';
+import type { OpenPreview, PaletteIssue, PreviewScene } from '../../adapters/preview-host.ts';
 import type { PreviewOptions } from '../../domain/preview-options.ts';
 import { useBannerPreview } from './use-banner-preview.ts';
 import { useFitWidth } from './use-fit-width.ts';
@@ -26,6 +27,8 @@ export interface BannerPreviewStageProps {
     readonly failureText: string;
     /** The stage's padding, in CSS. */
     readonly padding: string;
+    /** What is drawn under the preview from the own colours that gave way in it; nothing when left out. */
+    readonly issuesNote?: ((issues: readonly PaletteIssue[]) => ComponentChildren) | undefined;
 }
 
 export function BannerPreviewStage(props: BannerPreviewStageProps): JSX.Element {
@@ -54,6 +57,7 @@ export function BannerPreviewStage(props: BannerPreviewStageProps): JSX.Element 
                     <div data-role="banner-preview-frame" ref={preview.container} />
                 </div>
             </div>
+            {props.issuesNote?.(preview.issues)}
         </div>
     );
 }

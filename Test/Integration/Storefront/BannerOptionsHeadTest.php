@@ -12,6 +12,7 @@ namespace Hryvinskyi\CookieConsent\Test\Integration\Storefront;
 use Hryvinskyi\CookieConsent\Api\RuntimeScriptInterface;
 use Hryvinskyi\CookieConsent\Model\Banner\StoreBannerTexts;
 use Hryvinskyi\CookieConsent\Model\Cache\Type\ConsentCache;
+use Hryvinskyi\CookieConsent\Model\Config\BannerColours;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
 use Hryvinskyi\CookieConsent\Model\Config\ConsentSettings;
 use Hryvinskyi\CookieConsent\Model\Runtime\RuntimeAssembler;
@@ -35,7 +36,8 @@ use Magento\TestFramework\TestCase\AbstractController;
 
 /**
  * A storefront page through real dispatch carries the banner's options in its settings element: the fixed keys,
- * the store view's look, and its wording in its own language
+ * the store view's look and own colours (a stored colour in the kept form, a value that holds no colour and a colour
+ * never set as empty), and its wording in its own language
  *
  * The module's cache type is switched on and emptied for each test and the full-page cache is off, so each dispatch
  * renders; both are put back as they were afterwards.
@@ -45,9 +47,10 @@ use Magento\TestFramework\TestCase\AbstractController;
 class BannerOptionsHeadTest extends AbstractController
 {
     private const OPTION_KEYS = [
-        'look', 'layout', 'barPosition', 'corner', 'scheme', 'corners', 'buttons', 'accent', 'trigger', 'zIndex',
-        'privacyUrl', 'textTitle', 'textMessage', 'textAccept', 'textReject', 'textChoose', 'textLink',
-        'textRenewalTitle', 'textRenewalMessage', 'textSignalNotice', 'textSaved',
+        'look', 'layout', 'barPosition', 'corner', 'scheme', 'corners', 'buttons', 'accent', 'backgroundColour',
+        'textColour', 'buttonTextColour', 'trigger', 'zIndex', 'privacyUrl', 'textTitle', 'textMessage', 'textAccept',
+        'textReject', 'textChoose', 'textLink', 'textRenewalTitle', 'textRenewalMessage', 'textSignalNotice',
+        'textSaved',
     ];
 
     /**
@@ -82,6 +85,8 @@ class BannerOptionsHeadTest extends AbstractController
     #[Config(ConsentSettings::XML_PATH_ENABLED, '1', ScopeInterface::SCOPE_STORE, 'default')]
     #[Config(BannerSettings::XML_PATH_LOOK, 'paper', ScopeInterface::SCOPE_STORE, 'default')]
     #[Config(BannerSettings::XML_PATH_ACCENT, '#1A2B3C', ScopeInterface::SCOPE_STORE, 'default')]
+    #[Config(BannerColours::XML_PATH_BACKGROUND, ' #ABCDEF ', ScopeInterface::SCOPE_STORE, 'default')]
+    #[Config(BannerColours::XML_PATH_TEXT, 'red', ScopeInterface::SCOPE_STORE, 'default')]
     public function testThePagesSettingsElementCarriesTheBannerOptions(): void
     {
         $this->dispatch('/');
@@ -90,6 +95,9 @@ class BannerOptionsHeadTest extends AbstractController
         self::assertSame(self::OPTION_KEYS, array_keys($options));
         self::assertSame('paper', $options['look']);
         self::assertSame('#1a2b3c', $options['accent']);
+        self::assertSame('#abcdef', $options['backgroundColour']);
+        self::assertSame('', $options['textColour']);
+        self::assertSame('', $options['buttonTextColour']);
         self::assertSame(900, $options['zIndex']);
         self::assertSame('We use cookies', $options['textTitle']);
         self::assertSame('', $options['privacyUrl']);

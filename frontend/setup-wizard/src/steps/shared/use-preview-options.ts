@@ -18,6 +18,8 @@ import { wordingFor, type PreviewWording } from '../../data/preview-data.ts';
 import { previewOptions, type PreviewOptions } from '../../domain/preview-options.ts';
 import {
     BANNER_ACCENT,
+    BANNER_BACKGROUND,
+    BANNER_BUTTON_TEXT,
     BANNER_BUTTONS,
     BANNER_CORNER,
     BANNER_CORNERS,
@@ -25,6 +27,7 @@ import {
     BANNER_LOOK,
     BANNER_POSITION,
     BANNER_SCHEME,
+    BANNER_TEXT,
     BANNER_TRIGGER,
 } from '../banner/banner-settings.ts';
 import {
@@ -67,6 +70,9 @@ export function usePreviewOptions(plugin: ConsentPlugin): PreviewContent {
         useText(BANNER_BUTTONS),
         useText(BANNER_ACCENT),
         useText(BANNER_TRIGGER),
+        useText(BANNER_BACKGROUND),
+        useText(BANNER_TEXT),
+        useText(BANNER_BUTTON_TEXT),
         useText(TEXT_TITLE),
         useText(TEXT_MESSAGE),
         useText(TEXT_ACCEPT),
@@ -77,10 +83,10 @@ export function usePreviewOptions(plugin: ConsentPlugin): PreviewContent {
     ] as const;
     const defaults = wording?.texts ?? NO_DEFAULTS;
     const options = useMemo(() => {
-        const [look, layout, barPosition, corner, scheme, corners, buttons, accent, trigger,
+        const [look, layout, barPosition, corner, scheme, corners, buttons, accent, trigger, background, text, buttonText,
             title, message, accept, reject, choose, link, privacyPage] = values;
         return previewOptions(
-            { look, layout, barPosition, corner, scheme, corners, buttons, accent, trigger },
+            { look, layout, barPosition, corner, scheme, corners, buttons, accent, trigger, background, text, buttonText },
             { title, message, accept, reject, choose, link, privacyPage },
             defaults,
             privacyAddress(),

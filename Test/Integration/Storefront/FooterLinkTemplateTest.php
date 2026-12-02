@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Integration\Storefront;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
 use Hryvinskyi\CookieConsent\Block\PolicyTemplate;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\BannerTextsFactoryFake;
@@ -97,7 +98,10 @@ class FooterLinkTemplateTest extends TestCase
         self::assertInstanceOf(Escaper::class, $escaper);
         $block = $this->block();
         $block->setData('link', new FooterLink(
-            new BannerSettings(new ScopeConfigFake([BannerSettings::XML_PATH_TRIGGER => $trigger])),
+            new BannerSettings(
+                new ScopeConfigFake([BannerSettings::XML_PATH_TRIGGER => $trigger]),
+                new HexColourFormat()
+            ),
             new BannerTextsFake($texts),
             new RequestFake(1),
             $escaper

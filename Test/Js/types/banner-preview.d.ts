@@ -5,13 +5,15 @@
  */
 
 /// <reference lib="dom" />
+/// <reference path="./published.d.ts" />
 
 /*
  * The banner preview host, `view/adminhtml/web/js/preview/banner-preview.js`, as an admin screen builds against it:
  * an ES module with one export. The admin serves it as `Hryvinskyi_CookieConsent::js/preview/banner-preview.js`;
  * the storefront's banner module, trigger module and stylesheet it is handed are the module's `js/ui/banner.js`,
  * `js/ui/trigger.js` and `css/cookie-consent.css` from its shared view files, and the templates are the markup the
- * module's banner templates renderer prints for a store view.
+ * module's banner templates renderer prints for a store view. `PaletteIssue` is the UI modules' published type of
+ * an own colour that gave way, as `published.d.ts` declares it.
  */
 
 /** What the preview shows: the banner a visitor gets first, or the "Cookie settings" button after a choice */
@@ -74,6 +76,15 @@ export interface BannerPreview {
     show(choice: PreviewChoice): Promise<void>;
     /** Removes the preview's box; the preview does nothing afterwards */
     destroy(): void;
+    /**
+     * The own colours that gave way for the options last handed in (the params' or the latest `update`'s), at once:
+     * the mounted module's `ownPalette` export applied to the options that module draws with, its `parseOptions`
+     * export's reading of them when it has one (a colour still being typed is judged as the default the module
+     * draws in its place); the banner module's for the view "banner" and the trigger module's for "after". Only
+     * issues of the published shape are kept. Empty before a module has loaded, while no own colour is set, for a
+     * module without an `ownPalette` export, and when either export throws (the cause is logged).
+     */
+    issues(): readonly PaletteIssue[];
 }
 
 /**

@@ -9,12 +9,14 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
 use Hryvinskyi\CookieConsent\Api\Data\ConsentModel;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableReason;
 use Hryvinskyi\CookieConsent\Api\StorefrontPolicyInterface;
 use Hryvinskyi\CookieConsent\Model\Banner\BannerOptions;
 use Hryvinskyi\CookieConsent\Model\Banner\StoreBannerTexts;
+use Hryvinskyi\CookieConsent\Model\Config\BannerColours;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
 use Hryvinskyi\CookieConsent\Model\Config\DeveloperSettings;
 use Hryvinskyi\CookieConsent\Model\Cookie\CookieAttributes;
@@ -229,7 +231,7 @@ class SettingsDocumentTest extends TestCase
             new RuntimeAddressesFake(),
             new ActiveParts(new PartPool(), new LoggerFake()),
             new BannerOptionsFake(),
-            new BannerSettings(new ScopeConfigFake()),
+            new BannerSettings(new ScopeConfigFake(), new HexColourFormat()),
             new DeveloperSettings(new ScopeConfigFake()),
             new ConsentActivityFake(),
             new JsonHexTag()
@@ -271,6 +273,7 @@ class SettingsDocumentTest extends TestCase
         $ui = Vectors::map($expected['ui'] ?? null, 'ui');
         $modules = Vectors::map($ui['modules'] ?? null, 'ui.modules');
         $printed = Vectors::map($ui['options'] ?? null, 'ui.options');
+        $format = new HexColourFormat();
         $settings = new BannerSettings(new ScopeConfigFake([
             BannerSettings::XML_PATH_LOOK => Vectors::string($printed, 'look'),
             BannerSettings::XML_PATH_LAYOUT => Vectors::string($printed, 'layout'),
@@ -282,7 +285,12 @@ class SettingsDocumentTest extends TestCase
             BannerSettings::XML_PATH_ACCENT => Vectors::string($printed, 'accent'),
             BannerSettings::XML_PATH_TRIGGER => Vectors::string($printed, 'trigger'),
             BannerSettings::XML_PATH_STACKING_LEVEL => (string) Vectors::int($printed, 'zIndex'),
-        ]));
+        ]), $format);
+        $colours = new BannerColours(new ScopeConfigFake([
+            BannerColours::XML_PATH_BACKGROUND => Vectors::string($printed, 'backgroundColour'),
+            BannerColours::XML_PATH_TEXT => Vectors::string($printed, 'textColour'),
+            BannerColours::XML_PATH_BUTTON_TEXT => Vectors::string($printed, 'buttonTextColour'),
+        ]), $format);
         $texts = new StoreBannerTexts(
             new ScopeConfigFake(),
             new SourcePhraseTranslatorFake(),
@@ -324,7 +332,7 @@ class SettingsDocumentTest extends TestCase
                 ]
             ),
             new ActiveParts(new PartPool($items), new LoggerFake()),
-            $options ?? new BannerOptions($settings, $texts),
+            $options ?? new BannerOptions($settings, $texts, $colours),
             $settings,
             $developer ?? new DeveloperSettings(new ScopeConfigFake([
                 DeveloperSettings::XML_PATH_CONSOLE_LOG => Vectors::bool($expected, 'log') ? '1' : '0',

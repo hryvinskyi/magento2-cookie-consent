@@ -71,6 +71,32 @@ describe('the preview host adapter', () => {
         assert.equal(host.previews.length, 1);
     });
 
+    it('hands on the own colours that gave way as the preview answers them, and drops an entry of another shape', async () => {
+        const host = fakePreviewHost();
+        const preview = await previewHost(FILES, host.load)(setup());
+        const text = { pair: 'text', ratio: 1.1, used: '#151515', schemes: ['light', 'dark'] };
+        const primary = { pair: 'primary', ratio: 3, used: '#ffffff', schemes: ['dark'] };
+        host.answerIssues([
+            text,
+            { ...text, pair: 'border' },
+            { ...text, ratio: Number.NaN },
+            { ...text, used: 'red' },
+            { ...text, schemes: ['dusk'] },
+            primary,
+        ]);
+        assert.deepEqual(preview.issues(), [text, primary]);
+
+        host.answerIssues({ issues: [text] });
+        assert.deepEqual(preview.issues(), [], 'an answer that is not a list');
+    });
+
+    it('answers no issues for a preview that does not tell them', async () => {
+        const preview = await previewHost(FILES, async () => ({
+            createBannerPreview: async () => ({ update: () => undefined, show: async () => undefined, destroy: () => undefined }),
+        }))(setup());
+        assert.deepEqual(preview.issues(), []);
+    });
+
     it('refuses a preview that answers without the methods it needs', async () => {
         const open = previewHost(FILES, async () => ({ createBannerPreview: async () => ({ update: () => undefined }) }));
         await assert.rejects(open(setup()), { name: 'PreviewHostError', message: /no function show/ });

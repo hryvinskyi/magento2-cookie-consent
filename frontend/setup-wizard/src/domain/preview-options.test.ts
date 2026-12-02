@@ -17,6 +17,9 @@ const BANNER: BannerValues = {
     buttons: 'own',
     accent: ' #8C4A2B ',
     trigger: 'footer',
+    background: ' #ABCDEF ',
+    text: '#12',
+    buttonText: '#151515',
 };
 
 const TEXTS: TextValues = { title: '  Cookies  ', message: '', accept: 'Yes', reject: 'No', choose: '', link: 'Privacy', privacyPage: '' };
@@ -37,6 +40,14 @@ describe('the preview\'s banner options', () => {
             ['paper', 'bar', 'top', 'start', 'dark', 'round', 'own', '#8c4a2b', 'footer'],
         );
         assert.ok(Object.isFrozen(options));
+    });
+
+    it('carry each own colour trimmed and in lower case, and none for a text that is not a colour', () => {
+        const options = previewOptions(BANNER, TEXTS, DEFAULTS, 'https://admin.test/');
+        assert.deepEqual(
+            [options['backgroundColour'], options['textColour'], options['buttonTextColour']],
+            ['#abcdef', '', '#151515'],
+        );
     });
 
     it('fill an empty text with the wording the store shows for it, and keep the texts the step does not edit', () => {

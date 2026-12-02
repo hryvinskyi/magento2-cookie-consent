@@ -23,9 +23,9 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The configuration page's banner preview prints a page config with the preview's addresses, the templates and
- * default texts of the page's scope, every followed field's element id and inherited value, all escaped for a script
- * element; a field logic config with the current revision and each look's own corners; and its entry module through
- * the admin's module script port
+ * default texts of the page's scope, every followed field's element id and inherited value, and the warning of each
+ * own colour pair that reads poorly, all escaped for a script element; a field logic config with the current revision
+ * and each look's own corners; and its entry module through the admin's module script port
  */
 class BannerPreviewTest extends TestCase
 {
@@ -36,7 +36,10 @@ class BannerPreviewTest extends TestCase
         $config = $this->decoded($this->parts([])['viewModel']->pageConfig());
 
         self::assertSame(
-            ['host', 'banner', 'trigger', 'styles', 'templates', 'defaults', 'fields', 'inherited', 'failureText'],
+            [
+                'host', 'banner', 'trigger', 'styles', 'templates', 'defaults', 'fields', 'inherited', 'failureText',
+                'paletteWarnings',
+            ],
             array_keys($config)
         );
         self::assertSame(
@@ -56,6 +59,19 @@ class BannerPreviewTest extends TestCase
             $config['styles']
         );
         self::assertSame('The preview could not be drawn. The settings below work as usual.', $config['failureText']);
+    }
+
+    public function testThePageConfigHoldsTheWarningOfEachPairWithItsRatioAndColourLeftToThePage(): void
+    {
+        $config = $this->decoded($this->parts([])['viewModel']->pageConfig());
+
+        self::assertSame([
+            'text' => 'Text on this background is hard to read (%1:1, needs 4.5:1). The banner shows it in %2.',
+            'buttons' => 'Button text on the buttons is hard to read (%1:1, needs 4.5:1). The buttons show it in %2.',
+            'primary' => 'Button text on the main button is hard to read (%1:1, needs 4.5:1). It shows in %2.',
+            'light' => 'In the light colour scheme: %1',
+            'dark' => 'In the dark colour scheme: %1',
+        ], $config['paletteWarnings']);
     }
 
     public function testThePageConfigCanBePrintedInsideAScriptElementAsItIs(): void
@@ -83,6 +99,9 @@ class BannerPreviewTest extends TestCase
             self::ID . 'banner_corners' => 'corners',
             self::ID . 'banner_buttons' => 'buttons',
             self::ID . 'banner_accent' => 'accent',
+            self::ID . 'banner_background' => 'backgroundColour',
+            self::ID . 'banner_text' => 'textColour',
+            self::ID . 'banner_button_text' => 'buttonTextColour',
             self::ID . 'banner_trigger' => 'trigger',
             self::ID . 'banner_z_index' => 'zIndex',
             self::ID . 'texts_privacy_page' => 'privacyUrl',
@@ -114,10 +133,11 @@ class BannerPreviewTest extends TestCase
         self::assertSame(3, $call[1]);
         self::assertContains('hryvinskyi_cookie_consent/banner/look', $call[2]);
         self::assertContains('hryvinskyi_cookie_consent/texts/saved', $call[2]);
+        self::assertContains('hryvinskyi_cookie_consent/banner/background', $call[2]);
         $inherited = $config['inherited'];
         self::assertIsArray($inherited);
         self::assertSame('inherited at 0/3', $inherited[self::ID . 'banner_look'] ?? null);
-        self::assertCount(21, $inherited);
+        self::assertCount(24, $inherited);
     }
 
     public function testTheDefaultAndTheWebsiteScopesTakeTheAdminUsersLanguage(): void

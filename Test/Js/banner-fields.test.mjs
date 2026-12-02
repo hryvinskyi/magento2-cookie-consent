@@ -9,7 +9,7 @@
  * The configuration page's banner field logic, loaded as the admin's module loader runs it — a module that hands its
  * factory to `define` — with a form validator that notes the checks it is given, on a form like the page's: the
  * accent colour's row shows only while the colour is in use, a look sets the corners to its own shape at this scope,
- * and the three checks answer as the settings' own checks on save do.
+ * and the two checks answer as the settings' own checks on save do.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -271,20 +271,16 @@ describe('the banner field logic', function () {
         assert.deepEqual(heard, ['round', 'soft']);
     });
 
-    it('adds the three checks to the form\'s validator, answering as the settings\' own checks do', function () {
+    it('adds the two checks to the form\'s validator, answering as the settings\' own checks do', function () {
         const win = form({ look: 'paper', buttons: 'ink' });
         const logic = started(win);
         const revision = logic.checks.get('hryvinskyi-cc-revision');
-        const colour = logic.checks.get('hryvinskyi-cc-colour');
         const level = logic.checks.get('hryvinskyi-cc-level');
-        assert.ok(revision !== undefined && colour !== undefined && level !== undefined);
+        assert.ok(revision !== undefined && level !== undefined);
 
         assert.deepEqual(['3', '4', ' 5 ', '4.5', 'x', ''].map(revision.check),
             [false, true, true, false, false, false]);
         assert.equal(revision.message, 'The revision can only go up. It is 4 now.');
-        assert.deepEqual(['#8c4a2b', '#ABCDEF', 'brown', '#abc', '8c4a2b'].map(colour.check),
-            [true, true, false, false, false]);
-        assert.equal(colour.message, 'Use a six-digit colour such as #8c4a2b.');
         assert.deepEqual(['0', '900', '2147483647', '2147483648', '-1', '9.5', 'z'].map(level.check),
             [true, true, true, false, false, false, false]);
         assert.equal(level.message, 'Enter a whole number.');

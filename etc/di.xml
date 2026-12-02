@@ -703,13 +703,16 @@
         </arguments>
     </type>
     <!--
-        The banner's settings and wording of a store view, and the flat options every storefront UI module receives.
+        The banner's settings, own colours and wording of a store view, and the flat options every storefront UI
+        module receives.
         The privacy page's address is built by a storefront URL builder created for each read: the admin area's
         preference for the URL builder would give the admin's address, and a shared builder would keep the scope of
         whoever set it last.
     -->
     <preference for="Hryvinskyi\CookieConsent\Api\BannerSettingsInterface"
                 type="Hryvinskyi\CookieConsent\Model\Config\BannerSettings"/>
+    <preference for="Hryvinskyi\CookieConsent\Api\BannerColoursInterface"
+                type="Hryvinskyi\CookieConsent\Model\Config\BannerColours"/>
     <preference for="Hryvinskyi\CookieConsent\Api\BannerTextsInterface"
                 type="Hryvinskyi\CookieConsent\Model\Banner\StoreBannerTexts"/>
     <preference for="Hryvinskyi\CookieConsent\Api\Data\BannerTextsInterface"
@@ -1906,6 +1909,24 @@
                     <item name="kind" xsi:type="string">choice</item>
                     <item name="step" xsi:type="string">banner</item>
                 </item>
+                <item name="banner_background" xsi:type="array">
+                    <item name="path" xsi:type="string">hryvinskyi_cookie_consent/banner/background</item>
+                    <item name="kind" xsi:type="string">text</item>
+                    <item name="step" xsi:type="string">banner</item>
+                    <item name="pattern" xsi:type="string">/^#[0-9a-fA-F]{6}$/D</item>
+                </item>
+                <item name="banner_text" xsi:type="array">
+                    <item name="path" xsi:type="string">hryvinskyi_cookie_consent/banner/text</item>
+                    <item name="kind" xsi:type="string">text</item>
+                    <item name="step" xsi:type="string">banner</item>
+                    <item name="pattern" xsi:type="string">/^#[0-9a-fA-F]{6}$/D</item>
+                </item>
+                <item name="banner_button_text" xsi:type="array">
+                    <item name="path" xsi:type="string">hryvinskyi_cookie_consent/banner/button_text</item>
+                    <item name="kind" xsi:type="string">text</item>
+                    <item name="step" xsi:type="string">banner</item>
+                    <item name="pattern" xsi:type="string">/^#[0-9a-fA-F]{6}$/D</item>
+                </item>
                 </item>
             </argument>
         </arguments>
@@ -2253,6 +2274,18 @@
                 <item name="cookie_consent.banner.buttons.locked_help" xsi:type="string" translate="true">White on a dark banner, black on a light one. Contrast has no colour to choose.</item>
                 <item name="cookie_consent.banner.accent.label" xsi:type="string" translate="true">Accent colour</item>
                 <item name="cookie_consent.banner.accent.help" xsi:type="string" translate="true">Your shop’s main colour. The buttons and the cookie mark take a soft tint of it.</item>
+                <item name="cookie_consent.banner.background.label" xsi:type="string" translate="true">Banner background</item>
+                <item name="cookie_consent.banner.background.help" xsi:type="string" translate="true">Leave empty to use the look's background in each colour scheme.</item>
+                <item name="cookie_consent.banner.text.label" xsi:type="string" translate="true">Text colour</item>
+                <item name="cookie_consent.banner.text.help" xsi:type="string" translate="true">Leave empty to use the look's text colour, or the colour that reads best on the background.</item>
+                <item name="cookie_consent.banner.button_text.label" xsi:type="string" translate="true">Button text colour</item>
+                <item name="cookie_consent.banner.button_text.help" xsi:type="string" translate="true">Leave empty to use the look's button text. A colour that is hard to read on a button is replaced by black or white on the storefront.</item>
+                <item name="cookie_consent.banner.colour.empty" xsi:type="string" translate="true">From the look</item>
+                <item name="cookie_consent.banner.warning.text" xsi:type="string" translate="true">Text on this background is hard to read (%1:1, needs 4.5:1). The banner shows it in %2.</item>
+                <item name="cookie_consent.banner.warning.buttons" xsi:type="string" translate="true">Button text on the buttons is hard to read (%1:1, needs 4.5:1). The buttons show it in %2.</item>
+                <item name="cookie_consent.banner.warning.primary" xsi:type="string" translate="true">Button text on the main button is hard to read (%1:1, needs 4.5:1). It shows in %2.</item>
+                <item name="cookie_consent.banner.warning.light" xsi:type="string" translate="true">In the light colour scheme: %1</item>
+                <item name="cookie_consent.banner.warning.dark" xsi:type="string" translate="true">In the dark colour scheme: %1</item>
                 <item name="cookie_consent.check.title" xsi:type="string" translate="true">Check</item>
                 <item name="cookie_consent.check.intro" xsi:type="string" translate="true">A test visit that shows whether anything optional is set before a choice.</item>
                 <item name="cookie_consent.check.summary.not_run" xsi:type="string" translate="true">Not run</item>

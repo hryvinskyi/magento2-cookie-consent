@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Check;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
 use Hryvinskyi\CookieConsent\Api\Data\ConsentModel;
 use Hryvinskyi\CookieConsent\Model\Check\CheckDocumentAddition;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
@@ -104,7 +105,7 @@ class CheckDocumentAdditionTest extends TestCase
             new RuntimeAddressesFake(),
             new ActiveParts(new PartPool(), new LoggerFake()),
             new BannerOptionsFake(),
-            new BannerSettings(new ScopeConfigFake()),
+            new BannerSettings(new ScopeConfigFake(), new HexColourFormat()),
             new DeveloperSettings(new ScopeConfigFake()),
             $activity,
             new JsonHexTag(),

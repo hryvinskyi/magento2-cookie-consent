@@ -10,17 +10,22 @@
  * dark page, a neutral skeleton page or a sample shop. The choices are the person's view of the preview only; they
  * are not settings and are never saved.
  *
+ * Under the preview, a warning for each of the banner's own colours that gave way to one that reads better, as the
+ * preview worked it out for the values being edited; saving is never held back by it.
+ *
  * Two notes under it: the storefront draws the banner in the theme's own font, and a theme's own changes to the
  * banner's templates are not shown here, since the preview renders the module's templates.
  */
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import { SegmentedControl } from '@hryvinskyi/admin-ui';
-import { Card, useT } from '@hryvinskyi/admin-setup-wizard';
+import { Card, Notice, textOf, useSetting, useT } from '@hryvinskyi/admin-setup-wizard';
 import type { PreviewBackdrop, PreviewDevice, PreviewScene, PreviewShop, PreviewView } from '../../adapters/preview-host.ts';
 import { BannerPreviewStage } from '../shared/BannerPreviewStage.tsx';
 import type { ConsentPlugin } from '../shared/plugin.ts';
 import { usePreviewOptions } from '../shared/use-preview-options.ts';
+import { BANNER_SCHEME } from './banner-settings.ts';
+import { paletteWarning } from './palette-warnings.ts';
 
 /** What the preview shows when the step opens. */
 export const FIRST_SCENE: PreviewScene = Object.freeze({ view: 'banner', device: 'desktop', shop: 'light', backdrop: 'skeleton' });
@@ -60,6 +65,7 @@ export function PreviewCard({ plugin }: { readonly plugin: ConsentPlugin }): JSX
     const { t } = useT();
     const [scene, setScene] = useState<PreviewScene>(FIRST_SCENE);
     const { options, wording } = usePreviewOptions(plugin);
+    const scheme = textOf(useSetting(BANNER_SCHEME).value);
     const choose = (change: Partial<PreviewScene>): void => setScene((now) => ({ ...now, ...change }));
     return (
         <Card
@@ -109,6 +115,11 @@ export function PreviewCard({ plugin }: { readonly plugin: ConsentPlugin }): JSX
                 scene={scene}
                 failureText={t('cookie_consent.banner.preview.failure')}
                 padding="20px"
+                issuesNote={(issues) => issues.map((issue) => (
+                    <Notice key={`${issue.pair}:${issue.schemes.join('+')}`} tone="warning" role="status">
+                        {paletteWarning(issue, scheme, t)}
+                    </Notice>
+                ))}
             />
             <p class="hui-muted" style={{ fontSize: '12px' }}>{t('cookie_consent.banner.preview.font_note')}</p>
             <p class="hui-muted" style={{ fontSize: '12px' }}>{t('cookie_consent.banner.preview.theme_note')}</p>

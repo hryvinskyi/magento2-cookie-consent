@@ -327,7 +327,16 @@ describe('the banner module', function () {
 
     it('sets the look and placement as attributes and the computed colours as custom properties only', function () {
         const page = mounted(undecided(), {
-            options: options({ look: 'ink', buttons: 'own', accent: '#F4D35E', zIndex: 1200, corner: 'start' })
+            options: options({
+                look: 'ink',
+                buttons: 'own',
+                accent: '#F4D35E',
+                zIndex: 1200,
+                corner: 'start',
+                backgroundColour: '',
+                textColour: '',
+                buttonTextColour: ''
+            })
         });
 
         const root = page.one('[data-cc-layer="banner"]');
@@ -423,6 +432,20 @@ describe('the banner module\'s rules', function () {
         assert.equal(map(parse({ zIndex: 1.5 }), 'parsed')['zIndex'], 900);
         assert.equal(map(parse({ zIndex: 0 }), 'parsed')['zIndex'], 0);
         assert.equal(map(parse({ accent: '#ABCDEF' }), 'parsed')['accent'], '#abcdef');
+    });
+
+    it('reads each own colour in lower case, and as empty when it is not a six-digit colour', function () {
+        const colours = map(
+            parse({ backgroundColour: '#ABCDEF', textColour: '#123abc', buttonTextColour: '#FEDCBA' }),
+            'parsed'
+        );
+        const refused = map(parse({ backgroundColour: 'red', textColour: 42, buttonTextColour: '#12345' }), 'parsed');
+
+        assert.deepEqual(
+            [colours.backgroundColour, colours.textColour, colours.buttonTextColour],
+            ['#abcdef', '#123abc', '#fedcba']
+        );
+        assert.deepEqual([refused.backgroundColour, refused.textColour, refused.buttonTextColour], ['', '', '']);
     });
 
     it('picks the view from the consent and the cause', function () {

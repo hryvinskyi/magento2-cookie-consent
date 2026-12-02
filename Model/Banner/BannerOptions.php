@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Banner;
 
+use Hryvinskyi\CookieConsent\Api\BannerColoursInterface;
 use Hryvinskyi\CookieConsent\Api\BannerSettingsInterface;
 use Hryvinskyi\CookieConsent\Api\BannerTextsInterface;
 
 /**
- * Flattens a store view's banner settings and wording into the options the storefront UI modules receive
+ * Flattens a store view's banner settings, own colours and wording into the options the storefront UI modules
+ * receive
  *
  * Wording that is not a setting — the trigger's label, a notice's buttons, a dialog's close button — is not an
  * option: the server-rendered templates hold it, translated.
@@ -23,10 +25,12 @@ class BannerOptions implements BannerOptionsInterface
     /**
      * @param BannerSettingsInterface $settings
      * @param BannerTextsInterface $texts
+     * @param BannerColoursInterface $colours
      */
     public function __construct(
         private readonly BannerSettingsInterface $settings,
-        private readonly BannerTextsInterface $texts
+        private readonly BannerTextsInterface $texts,
+        private readonly BannerColoursInterface $colours
     ) {
     }
 
@@ -35,9 +39,10 @@ class BannerOptions implements BannerOptionsInterface
      *
      * @return array{
      *     look: string, layout: string, barPosition: string, corner: string, scheme: string, corners: string,
-     *     buttons: string, accent: string, trigger: string, zIndex: int, privacyUrl: string, textTitle: string,
-     *     textMessage: string, textAccept: string, textReject: string, textChoose: string, textLink: string,
-     *     textRenewalTitle: string, textRenewalMessage: string, textSignalNotice: string, textSaved: string
+     *     buttons: string, accent: string, backgroundColour: string, textColour: string, buttonTextColour: string,
+     *     trigger: string, zIndex: int, privacyUrl: string, textTitle: string, textMessage: string,
+     *     textAccept: string, textReject: string, textChoose: string, textLink: string, textRenewalTitle: string,
+     *     textRenewalMessage: string, textSignalNotice: string, textSaved: string
      * }
      */
     public function forStore(int $storeId): array
@@ -53,6 +58,9 @@ class BannerOptions implements BannerOptionsInterface
             'corners' => $this->settings->getCorners($storeId)->value,
             'buttons' => $this->settings->getButtons($storeId)->value,
             'accent' => $this->settings->getAccent($storeId),
+            'backgroundColour' => $this->colours->getBackground($storeId),
+            'textColour' => $this->colours->getText($storeId),
+            'buttonTextColour' => $this->colours->getButtonText($storeId),
             'trigger' => $this->settings->getTrigger($storeId)->value,
             'zIndex' => $this->settings->getStackingLevel($storeId),
             'privacyUrl' => $texts->getPrivacyUrl(),

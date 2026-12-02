@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-02
+
+### Added
+- Three banner settings beside Accent Colour: **Banner Background**, **Text Colour** and **Button Text Colour** (`banner/background`, `banner/text`, `banner/button_text`; default, website and store view scope; each `#rrggbb` or empty for the look's colour). They act on the storefront banner and its privacy-signal notice, the cookie settings dialog and the floating settings button, on the live preview of the configuration page and on the setup wizard's Banner step. The declaration and the placeholders of held-back embeds keep the look.
+- The own palette: while any of the three is set, the layers paint a palette of their own for each colour scheme variant. An own colour is the same in the light and the dark variant, an empty one comes from that variant of the look, and Colour Scheme `light`, `dark` and `auto` keep working. Every text pair of the palette is readable (contrast ratio of at least 4.5:1): a text colour that does not read on its pair's background is replaced by `#151515` or `#ffffff`, or by `#000000` when neither reaches 4.5:1. Text on a tint of the background (the quieter buttons, the rows of the cookie settings dialog) reads too: the tints are mixed from the text colour while the text reads on them, otherwise from `#ffffff` or `#000000`, whichever lies on the background's side. The configuration preview and the wizard's Banner step warn about a replaced colour before the settings are saved; saving is never refused for contrast.
+- Option keys `backgroundColour`, `textColour` and `buttonTextColour` in the banner options every storefront UI module receives (`BannerOptionsInterface`, `BannerOptions` in `published.d.ts`), each `''` or `#rrggbb` in lower case. The keys are additive; a theme's own banner module that ignores them keeps drawing the look. The banner, preferences and trigger modules export `ownPalette(options)`.
+- `Api\BannerColoursInterface` (`getBackground()`, `getText()`, `getButtonText()`) reads the three settings of a store view. `BannerSettingsInterface` is unchanged.
+- The preview host of the configuration page and the wizard answers `issues()`, the palette warnings of the options it last drew, as the drawn module reads them: a colour still being typed counts as the default the module draws in its place.
+- A colour picker beside the colour fields of the configuration page and the wizard's Banner step.
+
+### Changed
+- Accent Colour uses the shared colour field of `hryvinskyi/magento2-configuration-fields` (the swatch and picker beside the input). Its stored value is still `#rrggbb` in lower case and it still cannot be empty; `Model\Config\Backend\HexColour` keeps its name and now extends the shared colour backend model. A refused accent is reported with the shared field's message, which names the field and the value (`The field "Accent Colour" cannot be saved: "brown" is not a six-digit colour such as #1a2b3c.`), in place of "Use a six-digit colour such as #8c4a2b.". This module's locales translate that message and the message the browser shows for it on the configuration page, `Use a six-digit colour such as #1a2b3c.`.
+- With any own colour set, the button text of the Ink look with Buttons set to "Your colour" follows the readable rule, so for a few accents it differs from 1.2.0: on `#787878` it is `#000000` where 1.2.0 drew `#151515`. With no own colour set, nothing about the banner changes.
+- The storefront UI modules and the admin's ES modules (its pages, the setup wizard's step, the preview host and the configuration page's preview script) are kept out of the themes' RequireJS bundles, which held them although nothing there asks for them. The configuration page's field logic stays bundleable.
+- Requires `hryvinskyi/magento2-admin-ui` `^1.4` and `hryvinskyi/magento2-configuration-fields` `^1.2`. After the upgrade run `setup:upgrade`, `setup:di:compile` and `setup:static-content:deploy`, then clean the cache, the page cache included: the page's banner script and stylesheet change.
+
 ## [1.2.0] - 2026-12-01
 
 ### Changed

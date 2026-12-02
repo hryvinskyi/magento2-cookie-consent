@@ -201,6 +201,22 @@ type BannerOptions = {
     readonly buttons: 'ink' | 'own';
     /** `#` and six lower-case hexadecimal digits */
     readonly accent: string;
+    /**
+     * The store's own background of the banner, its dialog and the settings button: empty for the look's, or `#` and
+     * six lower-case hexadecimal digits. While any own colour is set, the layers paint their own palette from these
+     * three in place of the look's colours, in the light and the dark variant of the colour scheme alike.
+     */
+    readonly backgroundColour: string;
+    /**
+     * The store's own text colour: empty for the look's, or `#rrggbb` in lower case. A text colour that does not
+     * read on its background (a contrast below 4.5) is replaced by black or white on the storefront.
+     */
+    readonly textColour: string;
+    /**
+     * The store's own colour of the text on the buttons: empty for the look's, or `#rrggbb` in lower case; replaced
+     * by black or white when it does not read on its button
+     */
+    readonly buttonTextColour: string;
     readonly trigger: 'float' | 'footer';
     /** The z-index of every consent layer: a whole number from 0 to 2147483647 */
     readonly zIndex: number;
@@ -221,6 +237,63 @@ type BannerOptions = {
     /** Shown once a choice is saved */
     readonly textSaved: string;
 };
+
+/**
+ * The keys of the store's own colours among the `BannerOptions`; `textColour` is a colour, not wording, although its
+ * name starts as the texts' do
+ */
+type OwnColourKey = 'backgroundColour' | 'textColour' | 'buttonTextColour';
+
+/** A variant of the colour scheme: `light`, or `dark`; the scheme `auto` follows the device between the two */
+type PaletteScheme = 'light' | 'dark';
+
+/**
+ * The colours a layer paints in one variant of its colour scheme, each `#rrggbb` in lower case: the background and
+ * its text, the buttons and their text, and the primary action and its text. Every pair reads: its contrast ratio is
+ * at least 4.5.
+ */
+interface PaletteVariant {
+    readonly surface: string;
+    readonly ink: string;
+    readonly button: string;
+    readonly onButton: string;
+    readonly accent: string;
+    readonly onAccent: string;
+    /**
+     * The colour the tints under text (a quiet button, a row's well) are mixed from: the text colour while those tints
+     * still read with the text, otherwise white or black, whichever is on the background's side, away from the text
+     */
+    readonly tint: string;
+}
+
+/** The colours of a store's own palette, for each variant of the colour scheme */
+interface OwnPalette {
+    readonly light: PaletteVariant;
+    readonly dark: PaletteVariant;
+}
+
+/**
+ * An own colour the layers replaced because it does not read on its background: the pair it belongs to (the text,
+ * the buttons' text, or the primary action's text, named only where that is not the buttons' pair), the contrast
+ * ratio it had, rounded down to one decimal, the colour painted in its place, and the variants of the colour scheme
+ * the store uses in which this happens, light first
+ */
+interface PaletteIssue {
+    readonly pair: 'text' | 'buttons' | 'primary';
+    readonly ratio: number;
+    readonly used: string;
+    readonly schemes: readonly PaletteScheme[];
+}
+
+/**
+ * What `ownPalette(options)`, an export of the banner, the preferences and the trigger modules, answers for the
+ * store's `BannerOptions`: no palette and no issue while no own colour is set; otherwise the palette the layers paint
+ * and the issues, light before dark and, within a variant, text, buttons, primary
+ */
+interface OwnPaletteAnswer {
+    readonly palette: OwnPalette | null;
+    readonly issues: readonly PaletteIssue[];
+}
 
 /**
  * Why a UI module is asked for: the page booted or followed a decision another tab made (an undecided visitor's

@@ -9,34 +9,24 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Config\Backend;
 
-use Magento\Framework\App\Config\Value;
-use Magento\Framework\Exception\ValidatorException;
+use Hryvinskyi\ConfigurationFields\Model\Config\Backend\Colour;
 
 /**
- * Refuses an accent colour that is not `#` and six hexadecimal digits, and stores it in lower case
+ * Stores the accent colour as `#` and six lower-case hexadecimal digits, and refuses anything else, nothing included
  *
- * Surrounding whitespace is dropped first. The colour reaches the storefront as a style value, so nothing else may
- * pass: no shorthand, no name, no function.
+ * The colour form and the refusal are the colour field's: surrounding white space is dropped, either case is read,
+ * and a refused value is named with the field. The colour reaches the storefront as a style value, so nothing else
+ * may pass: no shorthand, no name, no function. Unlike the banner's own colours, the accent may not be left empty.
  */
-class HexColour extends Value
+class HexColour extends Colour
 {
-    private const COLOUR = '/\A#[0-9a-fA-F]{6}\z/';
-
     /**
-     * Refuse anything but a six-digit hexadecimal colour
+     * The accent must hold a colour
      *
-     * @return $this
-     * @throws ValidatorException
+     * @return bool
      */
-    public function beforeSave()
+    protected function refusesEmpty(): bool
     {
-        $value = $this->getData('value');
-        $colour = is_string($value) ? trim($value) : '';
-        if (preg_match(self::COLOUR, $colour) !== 1) {
-            throw new ValidatorException(__('Use a six-digit colour such as #8c4a2b.'));
-        }
-        $this->setValue(strtolower($colour));
-
-        return parent::beforeSave();
+        return true;
     }
 }

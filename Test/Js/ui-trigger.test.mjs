@@ -200,6 +200,15 @@ describe('the trigger and the banner modules', function () {
         });
     }
 
+    it('read the own colours alike: lower case, and empty for a value that is not a six-digit colour', function () {
+        const parsed = map(
+            trigger.exported('parseOptions')({ backgroundColour: '#ABCDEF', textColour: 'red', buttonTextColour: '#123abc' }),
+            'parsed'
+        );
+
+        assert.deepEqual([parsed.backgroundColour, parsed.textColour, parsed.buttonTextColour], ['#abcdef', '', '#123abc']);
+    });
+
     it('agree on the text colour for a button colour', function () {
         for (const colour of ['#ffffff', '#f4d35e', '#777777', '#757575', '#8c4a2b', '#000000']) {
             assert.equal(trigger.exported('onColour')(colour), banner.exported('onColour')(colour));

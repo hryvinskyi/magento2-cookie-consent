@@ -1,6 +1,18 @@
 import { expect } from '@hryvinskyi/magento2-e2e';
 import type { Admin, Locator } from '@hryvinskyi/magento2-e2e';
 
+/** The parts of a configuration page's colour field a visitor of the admin works. */
+export interface ColourControl {
+    /** The text input that holds the colour and is posted with the form. */
+    readonly input: Locator;
+    /** The swatch that shows the colour and opens the picker. */
+    readonly swatch: Locator;
+    /** The button that empties an optional colour. */
+    readonly clear: Locator;
+    /** The picker's own root, present while the picker is open. */
+    readonly picker: Locator;
+}
+
 /**
  * The consent's Advanced settings: the platform's configuration page of the module's section, at the default scope.
  *
@@ -38,6 +50,37 @@ export class ConsentSettingsPage {
         }).toPass();
 
         return control;
+    }
+
+    /** A colour field's parts, its group opened first when the page shows it closed. */
+    async colourField(group: string, field: string): Promise<ColourControl> {
+        const input = await this.field(group, field);
+        const root = input.locator('xpath=ancestor::*[@data-role="hcf-colour"]');
+
+        return {
+            input,
+            swatch: root.locator('[data-role="hcf-colour-pick"]'),
+            clear: root.locator('[data-role="hcf-colour-clear"]'),
+            picker: root.locator('.bcp-root'),
+        };
+    }
+
+    /** The values the named fields of one group hold now, by field. */
+    async values(group: string, fields: readonly string[]): Promise<Record<string, string>> {
+        const held: Record<string, string> = {};
+
+        for (const field of fields) {
+            held[field] = await this.value(group, field);
+        }
+
+        return held;
+    }
+
+    /** Saves each of the given values of one group, one field at a time, as `choose` does. */
+    async chooseAll(group: string, values: Readonly<Record<string, string>>): Promise<void> {
+        for (const [field, value] of Object.entries(values)) {
+            await this.choose(group, field, value);
+        }
     }
 
     /** The value a select field held when the section was opened; a value saved since shows once it is opened again. */

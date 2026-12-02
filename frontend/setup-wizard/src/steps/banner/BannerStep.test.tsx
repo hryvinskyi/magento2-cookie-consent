@@ -91,7 +91,7 @@ describe('the Banner step', () => {
         assert.equal(lastUpdate(preview)['corners'], 'round');
         assert.ok(screen.getByText('Set by the look'));
         assert.equal(screen.queryByRole('radiogroup', { name: 'Buttons' }), null);
-        assert.equal(screen.queryByRole('textbox', { name: /colour/i }), null);
+        assert.equal(screen.queryByRole('textbox', { name: /^(Accent|Button) colour$/ }), null);
         assert.ok(screen.getByText('With Contrast this is your shop’s scheme; the banner takes the opposite.'));
     });
 
@@ -120,6 +120,70 @@ describe('the Banner step', () => {
         assert.ok(within(buttons).getByText('Recommended'));
         fireEvent.click(within(buttons).getByRole('radio', { name: /Your colour/ }));
         await waitFor(() => assert.ok(screen.getByLabelText('Button colour')));
+    });
+
+    it('asks for the banner\'s own colours with every look, an empty one taking the look\'s colour', async () => {
+        await open();
+        for (const look of [/Ink/, /Contrast/, /Paper/]) {
+            fireEvent.click(screen.getByRole('radio', { name: look }));
+            for (const label of ['Banner background', 'Text colour', 'Button text colour']) {
+                const input = await waitFor(() => screen.getByLabelText<HTMLInputElement>(label));
+                assert.equal(input.value, '');
+                assert.equal(input.placeholder, 'From the look');
+            }
+        }
+    });
+
+    it('names each colour picker for the field it picks a colour for', async () => {
+        await open();
+        for (const label of ['Banner background', 'Text colour', 'Button text colour']) {
+            assert.ok(screen.getByRole('button', { name: `kit.colour.pickFor ${label}` }));
+        }
+        fireEvent.click(screen.getByRole('radio', { name: /Paper/ }));
+        await waitFor(() => assert.ok(screen.getByRole('button', { name: 'kit.colour.pickFor Accent colour' })));
+        fireEvent.click(screen.getByRole('radio', { name: /Ink/ }));
+        fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Buttons' })).getByRole('radio', { name: /Your colour/ }));
+        await waitFor(() => assert.ok(screen.getByRole('button', { name: 'kit.colour.pickFor Button colour' })));
+    });
+
+    it('accepts an empty own colour, and holds the step back on one that is not six-digit hex', async () => {
+        await open();
+        const text = screen.getByLabelText<HTMLInputElement>('Text colour');
+
+        fireEvent.input(text, { target: { value: '#12' } });
+        await waitFor(() => assert.ok(screen.getByText('kit.colour.invalid')));
+        fireEvent.click(screen.getByTestId('continue'));
+        await waitFor(() => assert.equal(screen.getByTestId('current').textContent, 'banner'));
+
+        fireEvent.input(text, { target: { value: '' } });
+        await waitFor(() => assert.equal(screen.queryByText('kit.colour.invalid'), null));
+        fireEvent.click(screen.getByTestId('continue'));
+        await waitFor(() => assert.equal(screen.getByTestId('current').textContent, 'texts'));
+    });
+
+    it('redraws the preview with the own colours as they are typed', async () => {
+        const { preview } = await open();
+        fireEvent.input(screen.getByLabelText('Banner background'), { target: { value: '#231A2C' } });
+        fireEvent.input(screen.getByLabelText('Text colour'), { target: { value: '#eeeeee' } });
+        fireEvent.input(screen.getByLabelText('Button text colour'), { target: { value: '#ffffff' } });
+
+        await waitFor(() => assert.deepEqual(
+            [lastUpdate(preview)['backgroundColour'], lastUpdate(preview)['textColour'], lastUpdate(preview)['buttonTextColour']],
+            ['#231a2c', '#eeeeee', '#ffffff'],
+        ));
+    });
+
+    it('warns of an own colour the preview had to replace, and takes the warning away once nothing gave way', async () => {
+        const host = fakePreviewHost();
+        host.answerIssues([{ pair: 'text', ratio: 1.1, used: '#151515', schemes: ['dark'] }]);
+        render(<StepPage runtime={createRuntime({ loadModule: host.load })} step={BANNER_STEP} />);
+        const warning = 'In the dark colour scheme: Text on this background is hard to read (1.1:1, needs 4.5:1). The banner shows it in #151515.';
+
+        await waitFor(() => assert.ok(screen.getByText(warning)));
+
+        host.answerIssues([]);
+        fireEvent.input(screen.getByLabelText('Text colour'), { target: { value: '#151515' } });
+        await waitFor(() => assert.equal(screen.queryByText(warning), null));
     });
 
     it('offers the bar position for the bar only, and words the choices as the server labels them', async () => {
@@ -161,5 +225,19 @@ describe('the Texts step\'s preview at real size', () => {
 
         await waitFor(() => assert.equal(lastUpdate(preview)['textTitle'], 'Cookies, briefly'));
         assert.equal(lastUpdate(preview)['layout'], 'box');
+    });
+
+    it('leaves the warnings of own colours to the Banner step', async () => {
+        const host = fakePreviewHost();
+        host.answerIssues([{ pair: 'text', ratio: 1.1, used: '#151515', schemes: ['light', 'dark'] }]);
+        render(<StepPage runtime={createRuntime({ loadModule: host.load })} step={TEXTS_STEP} />);
+        const warning = 'Text on this background is hard to read (1.1:1, needs 4.5:1). The banner shows it in #151515.';
+        await waitFor(() => assert.equal(host.previews.length, 1));
+        fireEvent.input(screen.getByLabelText('Title'), { target: { value: 'Cookies, briefly' } });
+        await waitFor(() => assert.equal(optionsOf(host.previews[0]?.updates.at(-1))['textTitle'], 'Cookies, briefly'));
+        assert.equal(screen.queryByText(warning), null);
+
+        fireEvent.click(screen.getByTestId(`visit-${BANNER_STEP}`));
+        await waitFor(() => assert.ok(screen.getByText(warning)));
     });
 });

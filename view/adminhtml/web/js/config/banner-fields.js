@@ -12,14 +12,18 @@
  *   hidden, its field is disabled, so the form neither checks nor sends it and the stored colour stays;
  * - choosing a look sets Corners to the look's own shape and unticks Corners' "Use …" box, so the shape is saved
  *   at this scope;
- * - three checks join the form's own validator, so a failing one stops Save Config as a required field does, the
- *   field marked and the message under it: the revision is a whole number not below the current one, the accent a
- *   six-digit hex colour, the stacking level a whole number. The settings' own checks on save stay the authority.
+ * - two checks join the form's own validator, so a failing one stops Save Config as a required field does, the
+ *   field marked and the message under it: the revision is a whole number not below the current one, the stacking
+ *   level a whole number. The settings' own checks on save stay the authority. The accent's format is checked by its
+ *   colour field.
+ *
+ * The accent is found by its form element id, which the colour field keeps on the input it posts; disabling that
+ * input disables the field's swatch and clear button too, as the colour field follows its input's state.
  *
  * Started the platform's way, on the preview's element, with
  * `{revision, fields: {revision, look, buttons, corners, accent, zIndex: form element id}, lookCorners: {look: shape}}`.
- * The checks are added by name (`hryvinskyi-cc-revision`, `hryvinskyi-cc-colour`, `hryvinskyi-cc-level`); a field
- * takes one by carrying that class. A field the page does not draw at its scope is left alone.
+ * The checks are added by name (`hryvinskyi-cc-revision`, `hryvinskyi-cc-level`); a field takes one by carrying that
+ * class. A field the page does not draw at its scope is left alone.
  */
 define(['jquery', 'mage/translate', 'mage/validation'], function (
     /** @type {AdminJQuery} */ $,
@@ -83,14 +87,6 @@ define(['jquery', 'mage/translate', 'mage/validation'], function (
         const typed = value.trim();
 
         return /^\d+$/.test(typed) && Number(typed) >= current;
-    }
-
-    /**
-     * @param {string} value
-     * @returns {boolean}
-     */
-    function isColour(value) {
-        return /^#[0-9a-f]{6}$/i.test(value.trim());
     }
 
     /**
@@ -238,7 +234,7 @@ define(['jquery', 'mage/translate', 'mage/validation'], function (
 
     /**
      * Adds a check to the form's validator; a field takes it by carrying its name as a class, as the settings'
-     * declarations give the revision, the accent colour and the stacking level
+     * declarations give the revision and the stacking level
      *
      * @param {string} name
      * @param {(value: string) => boolean} check
@@ -277,8 +273,6 @@ define(['jquery', 'mage/translate', 'mage/validation'], function (
         addCheck('hryvinskyi-cc-revision', function (value) {
             return isRevision(value, config.revision);
         }, $t('The revision can only go up. It is %1 now.').replace('%1', String(config.revision)));
-        addCheck('hryvinskyi-cc-colour', isColour,
-            $t('Use a six-digit colour such as #8c4a2b.'));
         addCheck('hryvinskyi-cc-level', isLevel, $t('Enter a whole number.'));
     }
 
@@ -302,7 +296,6 @@ define(['jquery', 'mage/translate', 'mage/validation'], function (
     return Object.freeze(Object.assign(init, {
         accentInUse: accentInUse,
         isRevision: isRevision,
-        isColour: isColour,
         isLevel: isLevel,
         parseConfig: parseConfig,
         start: start

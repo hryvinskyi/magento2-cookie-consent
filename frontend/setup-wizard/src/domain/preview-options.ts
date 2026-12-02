@@ -9,7 +9,9 @@
  * scope being edited.
  *
  * The keys are the storefront's banner options. The choices go in as stored: the banner module reads a value it does
- * not know as its default, as it does on the storefront. The accent goes in trimmed and in lower case. A text goes
+ * not know as its default, as it does on the storefront. The accent goes in trimmed and in lower case. The banner's own
+ * background, text and button text colours go in trimmed and in lower case when they are six-digit hex colours, and
+ * empty otherwise, which the banner module reads as the look's own colour. A text goes
  * in trimmed, or, while it is empty, as the built-in wording the store shows for an empty text in that language;
  * the texts the step does not edit (the renewal, the signal notice, the saved message) are always the built-in
  * wording. The link goes to the address given only when a privacy page is chosen; without one the banner shows no
@@ -29,6 +31,12 @@ export interface BannerValues {
     readonly buttons: string;
     readonly accent: string;
     readonly trigger: string;
+    /** The banner's own background colour; empty for the look's. */
+    readonly background: string;
+    /** The banner's own text colour; empty for the look's. */
+    readonly text: string;
+    /** The banner's own button text colour; empty for the look's. */
+    readonly buttonText: string;
 }
 
 export interface TextValues {
@@ -51,6 +59,14 @@ const TEXT_OPTIONS = {
     choose: 'textChoose',
     link: 'textLink',
 } as const satisfies { readonly [K in Exclude<keyof TextValues, 'privacyPage'>]: string };
+
+const HEX_COLOUR = /^#[0-9a-f]{6}$/;
+
+/** A typed colour as the banner module takes it: `#rrggbb` in lower case, or empty for anything else. */
+function ownColour(typed: string): string {
+    const colour = typed.trim().toLowerCase();
+    return HEX_COLOUR.test(colour) ? colour : '';
+}
 
 const TEXT_FIELDS: readonly (keyof typeof TEXT_OPTIONS)[] = ['title', 'message', 'accept', 'reject', 'choose', 'link'];
 
@@ -81,6 +97,9 @@ export function previewOptions(
         buttons: banner.buttons,
         accent: banner.accent.trim().toLowerCase(),
         trigger: banner.trigger,
+        backgroundColour: ownColour(banner.background),
+        textColour: ownColour(banner.text),
+        buttonTextColour: ownColour(banner.buttonText),
         privacyUrl: texts.privacyPage.trim() === '' ? '' : privacyAddress,
     });
 }

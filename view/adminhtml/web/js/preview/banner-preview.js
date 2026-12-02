@@ -28,6 +28,15 @@
  * a new view mounts the other module in a fresh frame, a new device resizes the frame, a new shop or backdrop redraws
  * the backdrop. `destroy()` removes the box. A failure (a module or the stylesheet that does not load, a module that
  * throws) leaves `params.failureText` as one line in the box and logs the cause; nothing is thrown at the caller.
+ *
+ * `issues()` answers, at once, the own colours that gave way for the options last handed in (by `params.options` or
+ * the latest `update`), as the mounted module's own `ownPalette` export works them out from the options that module
+ * draws with: its `parseOptions` export's reading of them when it has one, so a value being typed that the module
+ * replaces by its default is judged as that default. The host keeps those exports of every module it imports to
+ * mount, so after a choice they are the trigger module's. The answer is checked, as a theme's module may hand
+ * anything back: only issues with a known pair, a finite ratio, a `#rrggbb` colour in lower case and at least one
+ * known variant of the colour scheme are kept. It is empty before a module has loaded, for a module without an
+ * `ownPalette` export, and when either export throws, which is logged.
  */
 
 /**
@@ -71,6 +80,7 @@
  * @property {(options: PreviewOptions) => void} update draws the banner with these options
  * @property {(choice: PreviewChoice) => Promise<void>} show settles once the preview is drawn, or has failed
  * @property {() => void} destroy
+ * @property {() => readonly PaletteIssue[]} issues the own colours that gave way for the options last handed in
  */
 
 /**
@@ -109,6 +119,12 @@
  * @property {readonly string[]} tiles
  * @property {string} block a skeleton's shape
  */
+
+/** The variants of the colour scheme an issue may name, in the order an issue lists them */
+const SCHEMES = Object.freeze(/** @type {const} */ (['light', 'dark']));
+
+/** The colour an issue names as painted in place of an own colour */
+const COLOUR = /^#[0-9a-f]{6}$/;
 
 /** @satisfies {Record<PreviewDevice, Viewport>} */
 const VIEWPORTS = Object.freeze({
@@ -493,20 +509,93 @@ function loaded(element, what) {
 }
 
 /**
- * The default export of the UI module at this address
+ * The default export of the UI module at this address, and its `ownPalette` and `parseOptions` exports when each is a
+ * function
  *
  * @param {string} address
- * @returns {Promise<Function>}
+ * @returns {Promise<{mount: Function, palette: Function | null, parse: Function | null}>}
  */
 async function mountOf(address) {
     /** @type {unknown} */
     const module = await import(address);
-    const mount = typeof module === 'object' && module !== null ? Reflect.get(module, 'default') : undefined;
-    if (typeof mount !== 'function') {
+    const exported = function (/** @type {string} */ name) {
+        /** @type {unknown} */
+        const value = typeof module === 'object' && module !== null ? Reflect.get(module, name) : undefined;
+
+        return typeof value === 'function' ? value : null;
+    };
+    const mount = exported('default');
+    if (mount === null) {
         throw new TypeError('The module at ' + address + ' has no default export to mount');
     }
 
-    return mount;
+    return { mount: mount, palette: exported('ownPalette'), parse: exported('parseOptions') };
+}
+
+/**
+ * @param {unknown} value
+ * @returns {value is PaletteIssue['pair']}
+ */
+function isPair(value) {
+    return value === 'text' || value === 'buttons' || value === 'primary';
+}
+
+/**
+ * @param {unknown} value
+ * @returns {value is PaletteScheme}
+ */
+function isScheme(value) {
+    return value === 'light' || value === 'dark';
+}
+
+/**
+ * One issue of an answer as the published contract describes it, its variants in their order; null for anything else
+ *
+ * @param {unknown} value
+ * @returns {PaletteIssue | null}
+ */
+function paletteIssue(value) {
+    if (typeof value !== 'object' || value === null) {
+        return null;
+    }
+    const pair = Reflect.get(value, 'pair');
+    const ratio = Reflect.get(value, 'ratio');
+    const used = Reflect.get(value, 'used');
+    /** @type {unknown} */
+    const listed = Reflect.get(value, 'schemes');
+    if (!isPair(pair) || typeof ratio !== 'number' || !Number.isFinite(ratio) || typeof used !== 'string'
+        || !COLOUR.test(used) || !Array.isArray(listed) || listed.length === 0 || !listed.every(isScheme)) {
+        return null;
+    }
+    const schemes = SCHEMES.filter(function (scheme) {
+        return listed.includes(scheme);
+    });
+
+    return Object.freeze({ pair: pair, ratio: ratio, used: used, schemes: Object.freeze(schemes) });
+}
+
+/**
+ * The issues of an `ownPalette` answer that the published contract describes; none when it holds no list
+ *
+ * @param {unknown} answer
+ * @returns {readonly PaletteIssue[]}
+ */
+function paletteIssues(answer) {
+    /** @type {unknown} */
+    const issues = typeof answer === 'object' && answer !== null ? Reflect.get(answer, 'issues') : undefined;
+    if (!Array.isArray(issues)) {
+        return Object.freeze([]);
+    }
+    /** @type {PaletteIssue[]} */
+    const kept = [];
+    issues.forEach(function (/** @type {unknown} */ entry) {
+        const issue = paletteIssue(entry);
+        if (issue !== null) {
+            kept.push(issue);
+        }
+    });
+
+    return Object.freeze(kept);
 }
 
 /**
@@ -527,6 +616,8 @@ export async function createBannerPreview(params) {
     let options = params.options;
     /** @type {Drawn | null} */
     let drawn = null;
+    /** @type {{palette: Function, parse: Function | null} | null} the palette exports of the module imported last */
+    let judge = null;
     let generation = 0;
     let destroyed = false;
 
@@ -598,10 +689,11 @@ export async function createBannerPreview(params) {
         drawBackdrop(next, state);
 
         const view = VIEWS[state.view];
-        const [mount] = await Promise.all([mountOf(params.modules[view.module]), styles]);
+        const [module] = await Promise.all([mountOf(params.modules[view.module]), styles]);
         if (mine !== generation) {
             return;
         }
+        judge = module.palette === null ? null : { palette: module.palette, parse: module.parse };
         /** @type {UiMountContext} */
         const context = Object.freeze({
             api: previewApi(view.consent()),
@@ -610,7 +702,7 @@ export async function createBannerPreview(params) {
             cause: 'boot'
         });
         /** @type {unknown} */
-        const handle = await Reflect.apply(mount, undefined, [context]);
+        const handle = await Reflect.apply(module.mount, undefined, [context]);
         if (mine !== generation) {
             return;
         }
@@ -663,6 +755,21 @@ export async function createBannerPreview(params) {
             generation++;
             drawn = null;
             root.remove();
+        },
+        issues: function () {
+            if (judge === null) {
+                return Object.freeze([]);
+            }
+            try {
+                /** @type {unknown} */
+                const drawnWith = judge.parse === null ? options : Reflect.apply(judge.parse, undefined, [options]);
+
+                return paletteIssues(Reflect.apply(judge.palette, undefined, [drawnWith]));
+            } catch (cause) {
+                console.error('The banner preview could not work out the own palette\'s issues.', cause);
+
+                return Object.freeze([]);
+            }
         }
     };
 

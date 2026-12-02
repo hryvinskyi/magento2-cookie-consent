@@ -1,0 +1,767 @@
+{
+  "input": "The store's own colours of the consent layers over the page (the banner, the preferences dialog and the floating trigger), and the palette each layer paints from them. With no own colour there is no palette. Otherwise each variant of the colour scheme, light and dark, starts from its look's background and text (Ink light #ffffff/#151515, dark #18181a/#f4f4f4; Contrast light #131315/#ffffff, dark #f7f7f4/#131315; Paper light #fdfaf5/#2a231c, dark #1c1e22/#f2f2f4): the background is the own background or the look's; the text is the own text colour, else the readable counterpart of the own background, else the look's. A pair reads when its WCAG 2 contrast ratio, unrounded, is at least 4.5; the readable counterpart of a colour is #151515 or #ffffff, whichever contrasts more, and #000000 when neither reaches 4.5. In order: the text is made to read on the background; the buttons are derived from that readable text and the background (Ink and Contrast: button = text, its text = background; Ink with the shop colour: button = the accent, its text = the accent's counterpart; Paper light: button = 16% accent into the background, its text = 75% accent into black, primary = the accent with white text; Paper dark: button = 30% accent into the background, its text = 25% accent into white, primary = 55% accent into white with #1c1e22 text; a mix rounds each sRGB channel half up); the own button text colour replaces the text of the buttons and of the primary action; then each of those pairs is made to read. Where the replaced colour was an own colour, an issue names the pair, the ratio rounded down to one decimal and the colour used; the primary pair is reported only where it is not the buttons' pair. Only the variants the scheme uses are judged (light, dark, or both for auto); an identical issue in both is one issue with both schemes; issues come light first, then text, buttons, primary. Each variant also names the colour the tints under its text are mixed from (a quiet button is 8% of it over the background, a row's well 6%, and a quiet badge in a well 8% over that well, each mix rounded as above): the text colour while every one of those tints reads with the text, unrounded, at 4.5 or more; otherwise white on a background lighter than the text and black on a darker one, which mix the background further from the text.",
+  "rows": [
+    {
+      "name": "no own colour, Ink with the shop colour: the look paints, as before",
+      "options": {
+        "look": "ink",
+        "buttons": "own",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": null,
+      "issues": []
+    },
+    {
+      "name": "no own colour, Contrast: the look paints, as before",
+      "options": {
+        "look": "contrast",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": null,
+      "issues": []
+    },
+    {
+      "name": "Ink, only a dark background: white text on it in both variants, whatever the scheme",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "light",
+        "backgroundColour": "#231a2c",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#231a2c",
+          "accent": "#ffffff",
+          "onAccent": "#231a2c",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#231a2c",
+          "accent": "#ffffff",
+          "onAccent": "#231a2c",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "Ink, only a light background: near-black text on it in both variants",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "dark",
+        "backgroundColour": "#f2e9e1",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#f2e9e1",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#f2e9e1",
+          "accent": "#151515",
+          "onAccent": "#f2e9e1",
+          "tint": "#151515"
+        },
+        "dark": {
+          "surface": "#f2e9e1",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#f2e9e1",
+          "accent": "#151515",
+          "onAccent": "#f2e9e1",
+          "tint": "#151515"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "Contrast, only a dark background: its buttons are the text colour on the background",
+      "options": {
+        "look": "contrast",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#231a2c",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#231a2c",
+          "accent": "#ffffff",
+          "onAccent": "#231a2c",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#231a2c",
+          "accent": "#ffffff",
+          "onAccent": "#231a2c",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "Paper, only a dark background: the tints mix into it, and a tint text that does not read gives way unreported",
+      "options": {
+        "look": "paper",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#231a2c",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#34222c",
+          "onButton": "#ffffff",
+          "accent": "#8c4a2b",
+          "onAccent": "#ffffff",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#43282c",
+          "onButton": "#e2d2ca",
+          "accent": "#c09b8a",
+          "onAccent": "#1c1e22",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "only a dark text colour, scheme light: the dark variant gives way, unjudged",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "light",
+        "backgroundColour": "",
+        "textColour": "#231a2c",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#231a2c",
+          "button": "#231a2c",
+          "onButton": "#ffffff",
+          "accent": "#231a2c",
+          "onAccent": "#ffffff",
+          "tint": "#231a2c"
+        },
+        "dark": {
+          "surface": "#18181a",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#18181a",
+          "accent": "#ffffff",
+          "onAccent": "#18181a",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "only a dark text colour, scheme dark: the dark variant gives way",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "dark",
+        "backgroundColour": "",
+        "textColour": "#231a2c",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#231a2c",
+          "button": "#231a2c",
+          "onButton": "#ffffff",
+          "accent": "#231a2c",
+          "onAccent": "#ffffff",
+          "tint": "#231a2c"
+        },
+        "dark": {
+          "surface": "#18181a",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#18181a",
+          "accent": "#ffffff",
+          "onAccent": "#18181a",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": [
+        {
+          "pair": "text",
+          "ratio": 1.0,
+          "used": "#ffffff",
+          "schemes": [
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "only a dark text colour, scheme auto: only the dark variant gives way",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "#231a2c",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#231a2c",
+          "button": "#231a2c",
+          "onButton": "#ffffff",
+          "accent": "#231a2c",
+          "onAccent": "#ffffff",
+          "tint": "#231a2c"
+        },
+        "dark": {
+          "surface": "#18181a",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#18181a",
+          "accent": "#ffffff",
+          "onAccent": "#18181a",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": [
+        {
+          "pair": "text",
+          "ratio": 1.0,
+          "used": "#ffffff",
+          "schemes": [
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "only a light text colour, scheme dark: the light variant gives way, unjudged",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "dark",
+        "backgroundColour": "",
+        "textColour": "#eeeeee",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#ffffff",
+          "accent": "#151515",
+          "onAccent": "#ffffff",
+          "tint": "#151515"
+        },
+        "dark": {
+          "surface": "#18181a",
+          "ink": "#eeeeee",
+          "button": "#eeeeee",
+          "onButton": "#18181a",
+          "accent": "#eeeeee",
+          "onAccent": "#18181a",
+          "tint": "#eeeeee"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "a background and a text colour that reads on it: the text colour, not the counterpart",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#231a2c",
+        "textColour": "#f2e9e1",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#231a2c",
+          "ink": "#f2e9e1",
+          "button": "#f2e9e1",
+          "onButton": "#231a2c",
+          "accent": "#f2e9e1",
+          "onAccent": "#231a2c",
+          "tint": "#f2e9e1"
+        },
+        "dark": {
+          "surface": "#231a2c",
+          "ink": "#f2e9e1",
+          "button": "#f2e9e1",
+          "onButton": "#231a2c",
+          "accent": "#f2e9e1",
+          "onAccent": "#231a2c",
+          "tint": "#f2e9e1"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "a text colour that does not read on its background: one issue for both variants, and the buttons from the readable text",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#ffffff",
+        "textColour": "#eeeeee",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#ffffff",
+          "accent": "#151515",
+          "onAccent": "#ffffff",
+          "tint": "#151515"
+        },
+        "dark": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#ffffff",
+          "accent": "#151515",
+          "onAccent": "#ffffff",
+          "tint": "#151515"
+        }
+      },
+      "issues": [
+        {
+          "pair": "text",
+          "ratio": 1.1,
+          "used": "#151515",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ink with the shop colour, a button text colour that reads on it",
+      "options": {
+        "look": "ink",
+        "buttons": "own",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "",
+        "buttonTextColour": "#ffffff"
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#8c4a2b",
+          "onButton": "#ffffff",
+          "accent": "#8c4a2b",
+          "onAccent": "#ffffff",
+          "tint": "#151515"
+        },
+        "dark": {
+          "surface": "#18181a",
+          "ink": "#f4f4f4",
+          "button": "#8c4a2b",
+          "onButton": "#ffffff",
+          "accent": "#8c4a2b",
+          "onAccent": "#ffffff",
+          "tint": "#f4f4f4"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "Ink with the shop colour, a button text colour that does not read: the buttons are reported, the same pair not again",
+      "options": {
+        "look": "ink",
+        "buttons": "own",
+        "accent": "#f2e9e1",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "",
+        "buttonTextColour": "#ffffff"
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#f2e9e1",
+          "onButton": "#151515",
+          "accent": "#f2e9e1",
+          "onAccent": "#151515",
+          "tint": "#151515"
+        },
+        "dark": {
+          "surface": "#18181a",
+          "ink": "#f4f4f4",
+          "button": "#f2e9e1",
+          "onButton": "#151515",
+          "accent": "#f2e9e1",
+          "onAccent": "#151515",
+          "tint": "#f4f4f4"
+        }
+      },
+      "issues": [
+        {
+          "pair": "buttons",
+          "ratio": 1.1,
+          "used": "#151515",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contrast, a button text colour that gives way in the light variant only",
+      "options": {
+        "look": "contrast",
+        "buttons": "own",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "",
+        "buttonTextColour": "#ffffff"
+      },
+      "palette": {
+        "light": {
+          "surface": "#131315",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#151515",
+          "accent": "#ffffff",
+          "onAccent": "#151515",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#f7f7f4",
+          "ink": "#131315",
+          "button": "#131315",
+          "onButton": "#ffffff",
+          "accent": "#131315",
+          "onAccent": "#ffffff",
+          "tint": "#131315"
+        }
+      },
+      "issues": [
+        {
+          "pair": "buttons",
+          "ratio": 1.0,
+          "used": "#151515",
+          "schemes": [
+            "light"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paper, a button text colour that gives way on the light buttons and on the dark primary action",
+      "options": {
+        "look": "paper",
+        "buttons": "own",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "",
+        "textColour": "",
+        "buttonTextColour": "#ffffff"
+      },
+      "palette": {
+        "light": {
+          "surface": "#fdfaf5",
+          "ink": "#2a231c",
+          "button": "#ebded5",
+          "onButton": "#151515",
+          "accent": "#8c4a2b",
+          "onAccent": "#ffffff",
+          "tint": "#2a231c"
+        },
+        "dark": {
+          "surface": "#1c1e22",
+          "ink": "#f2f2f4",
+          "button": "#3e2b25",
+          "onButton": "#ffffff",
+          "accent": "#c09b8a",
+          "onAccent": "#151515",
+          "tint": "#f2f2f4"
+        }
+      },
+      "issues": [
+        {
+          "pair": "buttons",
+          "ratio": 1.3,
+          "used": "#151515",
+          "schemes": [
+            "light"
+          ]
+        },
+        {
+          "pair": "primary",
+          "ratio": 2.5,
+          "used": "#151515",
+          "schemes": [
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a mid-grey background, on which neither near-black nor white reads: black",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#787878",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#787878",
+          "ink": "#000000",
+          "button": "#000000",
+          "onButton": "#787878",
+          "accent": "#000000",
+          "onAccent": "#787878",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#787878",
+          "ink": "#000000",
+          "button": "#000000",
+          "onButton": "#787878",
+          "accent": "#000000",
+          "onAccent": "#787878",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "Ink with a mid-grey shop colour: black text on the buttons",
+      "options": {
+        "look": "ink",
+        "buttons": "own",
+        "accent": "#787878",
+        "scheme": "auto",
+        "backgroundColour": "#231a2c",
+        "textColour": "",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#787878",
+          "onButton": "#000000",
+          "accent": "#787878",
+          "onAccent": "#000000",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#231a2c",
+          "ink": "#ffffff",
+          "button": "#787878",
+          "onButton": "#000000",
+          "accent": "#787878",
+          "onAccent": "#000000",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "#7c7290 on #ffffff, a contrast of 4.5000006, is kept",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#ffffff",
+        "textColour": "#7c7290",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#7c7290",
+          "button": "#7c7290",
+          "onButton": "#ffffff",
+          "accent": "#7c7290",
+          "onAccent": "#ffffff",
+          "tint": "#ffffff"
+        },
+        "dark": {
+          "surface": "#ffffff",
+          "ink": "#7c7290",
+          "button": "#7c7290",
+          "onButton": "#ffffff",
+          "accent": "#7c7290",
+          "onAccent": "#ffffff",
+          "tint": "#ffffff"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "#6c7b67 on #ffffff, a contrast of 4.4999996, gives way",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "auto",
+        "backgroundColour": "#ffffff",
+        "textColour": "#6c7b67",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#ffffff",
+          "accent": "#151515",
+          "onAccent": "#ffffff",
+          "tint": "#151515"
+        },
+        "dark": {
+          "surface": "#ffffff",
+          "ink": "#151515",
+          "button": "#151515",
+          "onButton": "#ffffff",
+          "accent": "#151515",
+          "onAccent": "#ffffff",
+          "tint": "#151515"
+        }
+      },
+      "issues": [
+        {
+          "pair": "text",
+          "ratio": 4.4,
+          "used": "#151515",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "#000000 on #b66bb8: a quiet badge in a row reads at 4.5000007, so the tints under text are of the text colour",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "light",
+        "backgroundColour": "#b66bb8",
+        "textColour": "#000000",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#b66bb8",
+          "ink": "#000000",
+          "button": "#000000",
+          "onButton": "#b66bb8",
+          "accent": "#000000",
+          "onAccent": "#b66bb8",
+          "tint": "#000000"
+        },
+        "dark": {
+          "surface": "#b66bb8",
+          "ink": "#000000",
+          "button": "#000000",
+          "onButton": "#b66bb8",
+          "accent": "#000000",
+          "onAccent": "#b66bb8",
+          "tint": "#000000"
+        }
+      },
+      "issues": []
+    },
+    {
+      "name": "#ffffff on #8a5541: a quiet badge in a row would read at 4.4999999, so the tints under text are of black, which darkens the background further from the white text",
+      "options": {
+        "look": "ink",
+        "buttons": "ink",
+        "accent": "#8c4a2b",
+        "scheme": "light",
+        "backgroundColour": "#8a5541",
+        "textColour": "#ffffff",
+        "buttonTextColour": ""
+      },
+      "palette": {
+        "light": {
+          "surface": "#8a5541",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#8a5541",
+          "accent": "#ffffff",
+          "onAccent": "#8a5541",
+          "tint": "#000000"
+        },
+        "dark": {
+          "surface": "#8a5541",
+          "ink": "#ffffff",
+          "button": "#ffffff",
+          "onButton": "#8a5541",
+          "accent": "#ffffff",
+          "onAccent": "#8a5541",
+          "tint": "#000000"
+        }
+      },
+      "issues": []
+    }
+  ]
+}

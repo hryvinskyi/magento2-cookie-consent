@@ -62,6 +62,15 @@ export class ConsentUi {
     /** The banner of an undecided visitor, in whichever layout the store chose. */
     readonly banner: Locator;
 
+    /** The banner layer's root, which carries the look, the layout and the palette as `data-cc-*` attributes. */
+    readonly bannerLayer: Locator;
+
+    /** The banner's title. */
+    readonly bannerTitle: Locator;
+
+    /** The banner's quiet button, the one that opens the cookie settings, whatever the store calls it. */
+    readonly bannerSettingsButton: Locator;
+
     /** The notice a browser's privacy signal brings instead of the banner. */
     readonly notice: Locator;
 
@@ -80,6 +89,9 @@ export class ConsentUi {
     constructor(page: Page) {
         this.page = page;
         this.banner = page.locator('[data-cc-layer="banner"] [data-cc-panel]');
+        this.bannerLayer = page.locator('[data-cc-layer="banner"]');
+        this.bannerTitle = this.banner.getByRole('heading', { level: 2 });
+        this.bannerSettingsButton = this.banner.locator('[data-consent-action="preferences"]');
         this.notice = page.locator('[data-cc-layer="notice"]');
         this.preferences = page.locator('[data-cc-layer="preferences"]').getByRole('dialog');
         this.trigger = page.locator('[data-cc-layer="trigger"]').getByRole('button');

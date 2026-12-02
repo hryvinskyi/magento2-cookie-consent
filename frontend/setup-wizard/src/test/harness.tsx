@@ -204,6 +204,17 @@ function bannerSettings(values: Values): readonly Record<string, unknown>[] {
         options: choices.map(([value, text]) => option(value, text)),
         values: values(key),
     });
+    const ownColour = (key: string, field: string, label: string): Record<string, unknown> => setting({
+        key,
+        path: `hryvinskyi_cookie_consent/banner/${field}`,
+        kind: 'text',
+        step: 'banner',
+        label,
+        reach: 'store',
+        builtIn: '',
+        pattern: { source: '^#[0-9a-fA-F]{6}$', flags: '' },
+        values: values(key),
+    });
     return [
         choice('banner_look', 'look', 'Look', 'ink', [['ink', 'Ink'], ['contrast', 'Contrast'], ['paper', 'Paper']]),
         choice('banner_layout', 'layout', 'Layout', 'box', [['bar', 'Bar'], ['box', 'Corner box'], ['dialog', 'Centred dialog']]),
@@ -224,6 +235,9 @@ function bannerSettings(values: Values): readonly Record<string, unknown>[] {
             values: values('banner_accent'),
         }),
         choice('banner_trigger', 'trigger', '“Cookie Settings” After a Choice', 'float', [['float', 'Floating button'], ['footer', 'Link in the footer']]),
+        ownColour('banner_background', 'background', 'Banner Background'),
+        ownColour('banner_text', 'text', 'Text Colour'),
+        ownColour('banner_button_text', 'button_text', 'Button Text Colour'),
     ];
 }
 
@@ -518,11 +532,18 @@ export function createRuntime(options: RuntimeOptions = {}): WizardRuntime {
     return runtime;
 }
 
-/** The kit as a test provides it: its own phrases read as their keys. */
+/**
+ * The kit as a test provides it: its own phrases read as their keys, and a phrase that names a field reads as its
+ * key followed by the field, so a test can tell which field a control was named for.
+ */
 export function testKit(): Kit {
     return {
         locale: 'en_GB',
-        translator: createTranslator({ locale: 'en_GB', phrases: new Map(), onMissing: () => undefined }),
+        translator: createTranslator({
+            locale: 'en_GB',
+            phrases: new Map([['kit.colour.pickFor', 'kit.colour.pickFor %1']]),
+            onMissing: () => undefined,
+        }),
     };
 }
 

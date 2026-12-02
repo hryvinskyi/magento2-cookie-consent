@@ -9,14 +9,26 @@
 <view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
     <!--
-        Keeps the runtime file and this module's part files out of every theme's JavaScript bundles. They are classic
-        scripts joined on the server, which no RequireJS module asks for; the page loads the runtime file by a script
-        element of its own, so a bundle that held them would only add their bytes to every page. Every theme's view
-        configuration takes these items in beside its own. A module that declares a part of its own excludes that
-        part's file in its own view configuration.
+        Keeps every script of this module that no RequireJS module asks for out of every theme's JavaScript bundles,
+        where a bundle would only add their bytes to every page. Every theme's view configuration, the storefront's
+        and the admin's alike, takes these items in beside its own.
+
+        - The runtime file and this module's part files are classic scripts joined on the server; the page loads the
+          runtime file by a script element of its own. A module that declares a part of its own excludes that part's
+          file in its own view configuration.
+        - The UI modules are ES modules the storefront loads by their address, and the admin's preview too.
+        - The admin's pages, the setup wizard's step, the preview host and the configuration page's preview script are
+          ES modules the admin loads by their address or through its import map.
+
+        The configuration page's field logic is a RequireJS module and stays bundleable.
     -->
     <exclude>
         <item type="file">Hryvinskyi_CookieConsent::js/runtime.js</item>
         <item type="directory">Hryvinskyi_CookieConsent::js/runtime</item>
+        <item type="directory">Hryvinskyi_CookieConsent::js/ui</item>
+        <item type="directory">Hryvinskyi_CookieConsent::js/admin-pages</item>
+        <item type="directory">Hryvinskyi_CookieConsent::js/setup-wizard</item>
+        <item type="directory">Hryvinskyi_CookieConsent::js/preview</item>
+        <item type="file">Hryvinskyi_CookieConsent::js/config/banner-preview-page.js</item>
     </exclude>
 </view>

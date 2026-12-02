@@ -8,7 +8,8 @@
  * The preview the steps open, drawn by the module's real preview host with the storefront's real banner module, on
  * the test process's page, whose stylesheets count as loaded: the banner appears with the options
  * the steps make from the fixture's values and templates, an update changes its look, and a text holding markup
- * stays text.
+ * stays text. The own colours that gave way, as the storefront's banner module works them out, reach the steps
+ * through the same preview.
  */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
@@ -31,11 +32,14 @@ const BANNER: BannerValues = {
     buttons: 'ink',
     accent: '#8c4a2b',
     trigger: 'float',
+    background: '',
+    text: '',
+    buttonText: '',
 };
 
 const TEXTS: TextValues = { title: '', message: '', accept: '', reject: '', choose: '', link: '', privacyPage: '' };
 
-it('draws the storefront banner in the host\'s frame, updates its look, and keeps a typed tag as text', async () => {
+it('draws the storefront banner in the host\'s frame, updates its look, keeps a typed tag as text, and tells which own colour gave way', async () => {
     const preview = parseConsentData(fixture('extensionData', 'cookie_consent')).data.preview;
     assert.ok(preview !== null);
     const wording = wordingFor(preview, 'en_GB');
@@ -75,8 +79,16 @@ it('draws the storefront banner in the host\'s frame, updates its look, and keep
     assert.equal(layer.getAttribute('data-cc-layout'), 'bar');
     assert.equal(layer.querySelector('[data-consent-text="title"]')?.textContent, 'We use cookies');
 
-    drawn.update(previewOptions({ ...BANNER, look: 'contrast' }, { ...TEXTS, title: '<img src=x onerror="alert(1)">' }, wording.texts, ''));
+    assert.deepEqual(drawn.issues(), [], 'no own colour, nothing gave way');
 
+    drawn.update(previewOptions(
+        { ...BANNER, look: 'contrast', background: '#ffffff', text: '#eeeeee' },
+        { ...TEXTS, title: '<img src=x onerror="alert(1)">' },
+        wording.texts,
+        '',
+    ));
+
+    assert.deepEqual(drawn.issues(), [{ pair: 'text', ratio: 1.1, used: '#151515', schemes: ['light'] }]);
     assert.equal(layer.getAttribute('data-cc-look'), 'contrast');
     assert.equal(layer.querySelector('[data-consent-text="title"]')?.textContent, '<img src=x onerror="alert(1)">');
     assert.equal(layer.querySelector('img'), null);

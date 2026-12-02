@@ -30,6 +30,9 @@
                 <corners>soft</corners>
                 <buttons>ink</buttons>
                 <accent>#8c4a2b</accent>
+                <background></background>
+                <text></text>
+                <button_text></button_text>
                 <trigger>float</trigger>
                 <z_index>900</z_index>
             </banner>

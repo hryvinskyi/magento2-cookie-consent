@@ -45,9 +45,10 @@ class SettingsDocumentTest extends TestCase
 
     /** The banner's options every UI module receives, in their order */
     private const OPTION_KEYS = [
-        'look', 'layout', 'barPosition', 'corner', 'scheme', 'corners', 'buttons', 'accent', 'trigger', 'zIndex',
-        'privacyUrl', 'textTitle', 'textMessage', 'textAccept', 'textReject', 'textChoose', 'textLink',
-        'textRenewalTitle', 'textRenewalMessage', 'textSignalNotice', 'textSaved',
+        'look', 'layout', 'barPosition', 'corner', 'scheme', 'corners', 'buttons', 'accent', 'backgroundColour',
+        'textColour', 'buttonTextColour', 'trigger', 'zIndex', 'privacyUrl', 'textTitle', 'textMessage', 'textAccept',
+        'textReject', 'textChoose', 'textLink', 'textRenewalTitle', 'textRenewalMessage', 'textSignalNotice',
+        'textSaved',
     ];
 
     /** The parts the composition root requires; none of them has a slice */

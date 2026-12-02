@@ -18,6 +18,7 @@ use Hryvinskyi\CookieConsent\Model\Banner\DefaultBannerTexts;
 use Hryvinskyi\CookieConsent\Model\Banner\DefaultBannerTextsInterface;
 use Hryvinskyi\CookieConsent\Model\Banner\Preview\InheritedValuesInterface;
 use Hryvinskyi\CookieConsent\Model\Banner\Preview\PreviewAssetsInterface;
+use Hryvinskyi\CookieConsent\Model\Config\BannerColours;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Escaper;
@@ -30,12 +31,17 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
  *
  * The page config is
  * `{"host", "banner", "trigger", "styles": address, "templates": markup, "defaults": {text key: wording},
- * "fields": {form element id: option key}, "inherited": {form element id: value}, "failureText": text}`: the
- * addresses of the preview host and of the storefront's banner module, trigger module and stylesheet; the markup of
- * the storefront's two templates; what each banner text shows while its field is empty; the id of every Banner and
- * Texts field's form element with the `BannerOptions` key it feeds (the privacy page field feeds `privacyUrl`); what
- * each of those fields inherits at the page's scope (nothing at the default scope); and the line shown when the
- * preview cannot be drawn. The field logic's config is
+ * "fields": {form element id: option key}, "inherited": {form element id: value}, "failureText": text,
+ * "paletteWarnings": {"text", "buttons", "primary", "light", "dark": text}}`: the addresses of the preview host and of
+ * the storefront's banner module, trigger module and stylesheet; the markup of the storefront's two templates; what
+ * each banner text shows while its field is empty; the id of every Banner and Texts field's form element with the
+ * `BannerOptions` key it feeds (the privacy page field feeds `privacyUrl`, the three own colours their colour keys);
+ * what each of those fields inherits at the page's scope (nothing at the default scope); the line shown when the
+ * preview cannot be drawn; and the warning shown under the preview for each own colour the banner replaces because it
+ * reads poorly: one sentence per pair, the text on the background, the buttons' text and the main button's text, with
+ * `%1` for the pair's contrast ratio and `%2` for the colour shown instead, and the two sentences, `%1` the warning,
+ * that name the colour scheme variant a warning holds in. The page fills the placeholders in and shows the result as
+ * text. The field logic's config is
  * `{"revision": the current revision, "fields": {role: form element id}, "lookCorners": {look: its own shape}}`.
  * Templates and defaults are in the configured store view's language when the page is scoped to a store view,
  * otherwise in the admin user's. Nothing in either is private: the same for every admin of that scope.
@@ -76,6 +82,9 @@ class BannerPreview implements ArgumentInterface
         BannerSettings::XML_PATH_CORNERS => 'corners',
         BannerSettings::XML_PATH_BUTTONS => 'buttons',
         BannerSettings::XML_PATH_ACCENT => 'accent',
+        BannerColours::XML_PATH_BACKGROUND => 'backgroundColour',
+        BannerColours::XML_PATH_TEXT => 'textColour',
+        BannerColours::XML_PATH_BUTTON_TEXT => 'buttonTextColour',
         BannerSettings::XML_PATH_TRIGGER => 'trigger',
         BannerSettings::XML_PATH_STACKING_LEVEL => 'zIndex',
         CmsPrivacyPage::XML_PATH_PAGE => 'privacyUrl',
@@ -153,6 +162,7 @@ class BannerPreview implements ArgumentInterface
             'fields' => $fields,
             'inherited' => $inherited,
             'failureText' => (string) __('The preview could not be drawn. The settings below work as usual.'),
+            'paletteWarnings' => $this->paletteWarnings(),
         ]);
     }
 
@@ -205,6 +215,30 @@ class BannerPreview implements ArgumentInterface
     public function stylesheet(): string
     {
         return $this->assets->address(self::PAGE_STYLES);
+    }
+
+    /**
+     * The warnings about own colour pairs that read poorly, translated with their placeholders left for the page
+     *
+     * One sentence per pair, and the two sentences that name a colour scheme variant.
+     *
+     * @return array<string, string>
+     */
+    private function paletteWarnings(): array
+    {
+        return [
+            'text' => (string) __(
+                'Text on this background is hard to read (%1:1, needs 4.5:1). The banner shows it in %2.'
+            ),
+            'buttons' => (string) __(
+                'Button text on the buttons is hard to read (%1:1, needs 4.5:1). The buttons show it in %2.'
+            ),
+            'primary' => (string) __(
+                'Button text on the main button is hard to read (%1:1, needs 4.5:1). It shows in %2.'
+            ),
+            'light' => (string) __('In the light colour scheme: %1'),
+            'dark' => (string) __('In the dark colour scheme: %1'),
+        ];
     }
 
     /**

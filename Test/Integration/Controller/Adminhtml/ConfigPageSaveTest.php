@@ -23,8 +23,9 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The module's section saved through the platform's configuration model: the revision field raises the revision
- * and never stores a row, the banner's colour and stacking level are checked, and a field drawn in another fieldset
- * is stored under the path it always had
+ * and never stores a row, the banner's colours and stacking level are checked (the accent must be a colour, an own
+ * colour may also be left empty, and a refused colour names its field), and a field drawn in another fieldset is
+ * stored under the path it always had
  */
 #[AppArea('adminhtml')]
 #[DbIsolation(true)]
@@ -89,7 +90,10 @@ class ConfigPageSaveTest extends TestCase
             $this->save(['banner' => ['accent' => 'brown']]);
             self::fail('A colour name must be refused.');
         } catch (ValidatorException $e) {
-            self::assertSame('Use a six-digit colour such as #8c4a2b.', $e->getMessage());
+            self::assertSame(
+                'The field "Accent Colour" cannot be saved: "brown" is not a six-digit colour such as #1a2b3c.',
+                $e->getMessage()
+            );
         }
 
         self::assertSame([], $this->stored('hryvinskyi_cookie_consent/banner/accent'));
@@ -100,6 +104,24 @@ class ConfigPageSaveTest extends TestCase
         $this->save(['banner' => ['accent' => '#8C4A2B']]);
 
         self::assertSame(['#8c4a2b'], $this->stored('hryvinskyi_cookie_consent/banner/accent'));
+    }
+
+    public function testTheBannersOwnColoursAreStoredInLowerCase(): void
+    {
+        $this->save(['banner' => ['background' => '#ABCDEF', 'text' => '#A1B2C3', 'button_text' => '#FFFFFF']]);
+
+        self::assertSame(['#abcdef'], $this->stored('hryvinskyi_cookie_consent/banner/background'));
+        self::assertSame(['#a1b2c3'], $this->stored('hryvinskyi_cookie_consent/banner/text'));
+        self::assertSame(['#ffffff'], $this->stored('hryvinskyi_cookie_consent/banner/button_text'));
+    }
+
+    public function testTheBannersOwnColoursSavedEmptyAreStoredEmpty(): void
+    {
+        $this->save(['banner' => ['background' => '', 'text' => ' ', 'button_text' => '']]);
+
+        self::assertSame([''], $this->stored('hryvinskyi_cookie_consent/banner/background'));
+        self::assertSame([''], $this->stored('hryvinskyi_cookie_consent/banner/text'));
+        self::assertSame([''], $this->stored('hryvinskyi_cookie_consent/banner/button_text'));
     }
 
     public function testAStackingLevelThatIsNotAWholeNumberIsRefused(): void

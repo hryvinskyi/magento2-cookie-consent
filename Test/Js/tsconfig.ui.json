@@ -23,6 +23,7 @@
     "include": [
         "../../view/base/web/js/ui/*.js",
         "types/published.d.ts",
-        "types/dom/*.d.ts"
+        "types/dom/*.d.ts",
+        "types/ui/*.d.ts"
     ]
 }

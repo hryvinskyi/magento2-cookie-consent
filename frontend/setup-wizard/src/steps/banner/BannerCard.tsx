@@ -17,6 +17,9 @@
  * - "Cookie settings" after a choice: a floating button or a link in the footer.
  * - Buttons: a choice for Ink, fixed by the look for Contrast, absent for Paper. The accent colour shows for Paper
  *   and for Ink with "Your colour"; while hidden it keeps its stored value.
+ * - Banner background, Text colour and Button text colour: shown for every look, each may be left empty to take the
+ *   look's own colour, which the empty input says. Each takes a colour typed or picked.
+ * - Every colour's picker is named for its field, so the pickers of the card are told apart.
  *
  * Choices are offered with the labels the server gives their options.
  */
@@ -52,6 +55,8 @@ import { BANNER_STEP } from '../step-ids.ts';
 import { LayoutPicture, LookPicture } from './banner-pictures.tsx';
 import {
     BANNER_ACCENT,
+    BANNER_BACKGROUND,
+    BANNER_BUTTON_TEXT,
     BANNER_BUTTONS,
     BANNER_CORNER,
     BANNER_CORNERS,
@@ -59,6 +64,7 @@ import {
     BANNER_LOOK,
     BANNER_POSITION,
     BANNER_SCHEME,
+    BANNER_TEXT,
     BANNER_TRIGGER,
 } from './banner-settings.ts';
 import { PictureRadios } from './PictureRadios.tsx';
@@ -116,10 +122,11 @@ function Segments({ setting, label, help }: {
     );
 }
 
-function AccentInput({ setting, id, label, disabled, describedBy }: {
+function AccentInput({ setting, id, label, fieldName, disabled, describedBy }: {
     readonly setting: SettingBinding;
     readonly id: string;
     readonly label?: string | undefined;
+    readonly fieldName: string;
     readonly disabled: boolean;
     readonly describedBy: string | undefined;
 }): JSX.Element {
@@ -132,7 +139,41 @@ function AccentInput({ setting, id, label, disabled, describedBy }: {
             disabled={disabled}
             describedBy={describedBy}
             label={label}
+            fieldName={fieldName}
         />
+    );
+}
+
+/** The label and help of each of the banner's own colours. */
+const OWN_COLOUR_PHRASES = {
+    background: { label: 'cookie_consent.banner.background.label', help: 'cookie_consent.banner.background.help' },
+    text: { label: 'cookie_consent.banner.text.label', help: 'cookie_consent.banner.text.help' },
+    buttonText: { label: 'cookie_consent.banner.button_text.label', help: 'cookie_consent.banner.button_text.help' },
+} as const;
+
+/** One of the banner's own colours: empty takes the look's colour, which the input says while it is empty. */
+function OwnColourField({ setting, label, help, emptyLabel }: {
+    readonly setting: SettingBinding;
+    readonly label: string;
+    readonly help: string;
+    readonly emptyLabel: string;
+}): JSX.Element {
+    return (
+        <CardField setting={setting} label={label} help={help}>
+            {(control) => (
+                <ColourInput
+                    id={control.id}
+                    value={textOf(setting.value)}
+                    onInput={(next) => setting.set(next)}
+                    onBlur={setting.touch}
+                    disabled={control.disabled}
+                    describedBy={control.describedBy}
+                    optional
+                    emptyLabel={emptyLabel}
+                    fieldName={label}
+                />
+            )}
+        </CardField>
     );
 }
 
@@ -149,6 +190,11 @@ export function BannerCard({ plugin }: { readonly plugin: ConsentPlugin }): JSX.
     const buttons = useSetting(BANNER_BUTTONS);
     const accent = useSetting(BANNER_ACCENT);
     const trigger = useSetting(BANNER_TRIGGER);
+    const ownColours = [
+        { setting: useSetting(BANNER_BACKGROUND), ...OWN_COLOUR_PHRASES.background },
+        { setting: useSetting(BANNER_TEXT), ...OWN_COLOUR_PHRASES.text },
+        { setting: useSetting(BANNER_BUTTON_TEXT), ...OWN_COLOUR_PHRASES.buttonText },
+    ] as const;
     const choice = bannerChoiceOf(textOf(look.value), textOf(layout.value), textOf(buttons.value));
     const form = bannerForm(choice);
 
@@ -288,6 +334,7 @@ export function BannerCard({ plugin }: { readonly plugin: ConsentPlugin }): JSX.
                                                 setting={accent}
                                                 id={`${control.id}-colour`}
                                                 label={t('cookie_consent.banner.buttons.colour')}
+                                                fieldName={t('cookie_consent.banner.buttons.colour')}
                                                 disabled={control.disabled || !accent.editable}
                                                 describedBy={undefined}
                                             />
@@ -321,12 +368,22 @@ export function BannerCard({ plugin }: { readonly plugin: ConsentPlugin }): JSX.
                                 <AccentInput
                                     setting={accent}
                                     id={control.id}
+                                    fieldName={t('cookie_consent.banner.accent.label')}
                                     disabled={control.disabled}
                                     describedBy={control.describedBy}
                                 />
                             )}
                         </CardField>
                     ) : null}
+                    {ownColours.map(({ setting, label, help }) => (
+                        <OwnColourField
+                            key={setting.definition.key}
+                            setting={setting}
+                            label={t(label)}
+                            help={t(help)}
+                            emptyLabel={t('cookie_consent.banner.colour.empty')}
+                        />
+                    ))}
                 </div>
             </div>
         </Card>

@@ -14,11 +14,15 @@
  * component went is destroyed at once. A preview that cannot be opened at all is reported to the page's fault log,
  * and the component is told so it can say the preview could not be drawn; the host itself says so for a failure
  * inside its frame.
+ *
+ * The own colours that gave way are read from the preview once it is open, after each update and once each change of
+ * the scene is drawn, and handed to the component; none while the preview is not open. A reading answered by a
+ * preview that has since been destroyed is ignored.
  */
 import type { RefObject } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useFaultLog } from '@hryvinskyi/admin-setup-wizard';
-import type { OpenPreview, PreviewHandle, PreviewScene } from '../../adapters/preview-host.ts';
+import type { OpenPreview, PaletteIssue, PreviewHandle, PreviewScene } from '../../adapters/preview-host.ts';
 import type { PreviewOptions } from '../../domain/preview-options.ts';
 
 export interface PreviewRequest {
@@ -34,7 +38,11 @@ export interface PreviewBinding {
     readonly container: RefObject<HTMLDivElement>;
     /** Whether the preview could not be opened, or there is nothing to open it with. */
     readonly failed: boolean;
+    /** The own colours that gave way in what the preview last drew. */
+    readonly issues: readonly PaletteIssue[];
 }
+
+const NO_ISSUES: readonly PaletteIssue[] = Object.freeze([]);
 
 const sameScene = (a: PreviewScene, b: PreviewScene): boolean =>
     a.view === b.view && a.device === b.device && a.shop === b.shop && a.backdrop === b.backdrop;
@@ -46,10 +54,24 @@ export function useBannerPreview(request: PreviewRequest): PreviewBinding {
     const latest = useRef(request);
     latest.current = request;
     const [failed, setFailed] = useState(false);
+    const [issues, setIssues] = useState(NO_ISSUES);
     const { open, templates, options, scene } = request;
+
+    /** Reads the issues of the preview, unless it is no longer the one drawn. */
+    const readIssues = (preview: PreviewHandle): void => {
+        if (handle.current === preview) {
+            setIssues(preview.issues());
+        }
+    };
+
+    /** Shows the scene, then reads the issues of what was drawn. */
+    const showScene = (preview: PreviewHandle, next: PreviewScene): void => {
+        void preview.show(next).then(() => readIssues(preview));
+    };
 
     useEffect(() => {
         const element = container.current;
+        setIssues(NO_ISSUES);
         if (open === null || templates === null || element === null) {
             setFailed(true);
             return undefined;
@@ -68,8 +90,9 @@ export function useBannerPreview(request: PreviewRequest): PreviewBinding {
                 if (now.options !== first.options) {
                     preview.update(now.options);
                 }
+                readIssues(preview);
                 if (!sameScene(now.scene, first.scene)) {
-                    void preview.show(now.scene);
+                    showScene(preview, now.scene);
                 }
             })
             .catch((cause: unknown) => {
@@ -86,12 +109,19 @@ export function useBannerPreview(request: PreviewRequest): PreviewBinding {
     }, [open, templates, log]);
 
     useEffect(() => {
-        handle.current?.update(options);
+        const preview = handle.current;
+        if (preview !== null) {
+            preview.update(options);
+            readIssues(preview);
+        }
     }, [options]);
 
     useEffect(() => {
-        void handle.current?.show(scene);
+        const preview = handle.current;
+        if (preview !== null) {
+            showScene(preview, scene);
+        }
     }, [scene.view, scene.device, scene.shop, scene.backdrop]);
 
-    return { container, failed };
+    return { container, failed, issues };
 }

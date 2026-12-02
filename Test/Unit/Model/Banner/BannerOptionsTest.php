@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Banner;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
 use Hryvinskyi\CookieConsent\Model\Banner\BannerOptions;
+use Hryvinskyi\CookieConsent\Model\Config\BannerColours;
 use Hryvinskyi\CookieConsent\Model\Config\BannerSettings;
 use Hryvinskyi\CookieConsent\Model\Data\BannerTexts;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\BannerTextsFake;
@@ -18,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The options are exactly the fixed keys, in their order, each with the type the storefront reads, for the store
- * asked about
+ * asked about; each own colour of the banner sits under its own key, empty when the store view sets none
  */
 class BannerOptionsTest extends TestCase
 {
@@ -37,20 +39,26 @@ class BannerOptionsTest extends TestCase
             'Signal',
             'Saved'
         ));
+        $config = new ScopeConfigFake([
+            BannerSettings::XML_PATH_LOOK => 'paper',
+            BannerSettings::XML_PATH_LAYOUT => 'bar',
+            BannerSettings::XML_PATH_BAR_POSITION => 'top',
+            BannerSettings::XML_PATH_CORNER => 'start',
+            BannerSettings::XML_PATH_SCHEME => 'dark',
+            BannerSettings::XML_PATH_CORNERS => 'round',
+            BannerSettings::XML_PATH_BUTTONS => 'own',
+            BannerSettings::XML_PATH_ACCENT => '#ABCDEF',
+            BannerSettings::XML_PATH_TRIGGER => 'footer',
+            BannerSettings::XML_PATH_STACKING_LEVEL => '1200',
+            BannerColours::XML_PATH_BACKGROUND => '#231a2c',
+            BannerColours::XML_PATH_TEXT => '#fafafa',
+            BannerColours::XML_PATH_BUTTON_TEXT => '#151515',
+        ]);
+        $format = new HexColourFormat();
         $options = new BannerOptions(
-            new BannerSettings(new ScopeConfigFake([
-                BannerSettings::XML_PATH_LOOK => 'paper',
-                BannerSettings::XML_PATH_LAYOUT => 'bar',
-                BannerSettings::XML_PATH_BAR_POSITION => 'top',
-                BannerSettings::XML_PATH_CORNER => 'start',
-                BannerSettings::XML_PATH_SCHEME => 'dark',
-                BannerSettings::XML_PATH_CORNERS => 'round',
-                BannerSettings::XML_PATH_BUTTONS => 'own',
-                BannerSettings::XML_PATH_ACCENT => '#ABCDEF',
-                BannerSettings::XML_PATH_TRIGGER => 'footer',
-                BannerSettings::XML_PATH_STACKING_LEVEL => '1200',
-            ])),
-            $texts
+            new BannerSettings($config, $format),
+            $texts,
+            new BannerColours($config, $format)
         );
 
         self::assertSame(
@@ -63,6 +71,9 @@ class BannerOptionsTest extends TestCase
                 'corners' => 'round',
                 'buttons' => 'own',
                 'accent' => '#abcdef',
+                'backgroundColour' => '#231a2c',
+                'textColour' => '#fafafa',
+                'buttonTextColour' => '#151515',
                 'trigger' => 'footer',
                 'zIndex' => 1200,
                 'privacyUrl' => 'https://shop.example/privacy',
@@ -84,9 +95,11 @@ class BannerOptionsTest extends TestCase
 
     public function testWithNothingStoredTheLookIsTheShippedDefault(): void
     {
+        $format = new HexColourFormat();
         $options = (new BannerOptions(
-            new BannerSettings(new ScopeConfigFake()),
-            new BannerTextsFake(new BannerTexts('T', 'M', 'A', 'R', 'C', 'L', '', 'RT', 'RM', 'S', 'D'))
+            new BannerSettings(new ScopeConfigFake(), $format),
+            new BannerTextsFake(new BannerTexts('T', 'M', 'A', 'R', 'C', 'L', '', 'RT', 'RM', 'S', 'D')),
+            new BannerColours(new ScopeConfigFake(), $format)
         ))->forStore(1);
 
         self::assertSame(
@@ -99,20 +112,25 @@ class BannerOptionsTest extends TestCase
                 'corners' => 'soft',
                 'buttons' => 'ink',
                 'accent' => '#8c4a2b',
+                'backgroundColour' => '',
+                'textColour' => '',
+                'buttonTextColour' => '',
                 'trigger' => 'float',
                 'zIndex' => 900,
                 'privacyUrl' => '',
             ],
-            array_slice($options, 0, 11)
+            array_slice($options, 0, 14)
         );
     }
 
     public function testWordingThatCannotBeBuiltFailsTheOptions(): void
     {
         $failure = new \RuntimeException('The store cannot be entered.');
+        $format = new HexColourFormat();
         $options = new BannerOptions(
-            new BannerSettings(new ScopeConfigFake()),
-            new BannerTextsFake(new BannerTexts('T', 'M', 'A', 'R', 'C', 'L', '', 'RT', 'RM', 'S', 'D'), $failure)
+            new BannerSettings(new ScopeConfigFake(), $format),
+            new BannerTextsFake(new BannerTexts('T', 'M', 'A', 'R', 'C', 'L', '', 'RT', 'RM', 'S', 'D'), $failure),
+            new BannerColours(new ScopeConfigFake(), $format)
         );
 
         $this->expectExceptionObject($failure);

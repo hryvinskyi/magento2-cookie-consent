@@ -9,7 +9,9 @@
  * the draft reads it, what holds the step back, and its summary line ("Ink, bar").
  *
  * The accent colour is checked through the look rules: only while its field shows, and with the store's own format
- * as the server describes it. A hidden accent never holds the step back; the step does not send it.
+ * as the server describes it. A hidden accent never holds the step back; the step does not send it. The banner's own
+ * background, text and button text colours show with every look, so they are checked like any other setting of the
+ * step: empty passes (the look's colour), anything else must be a six-digit hex colour.
  */
 import {
     requireSettingKey,
@@ -33,6 +35,9 @@ export const BANNER_CORNERS = requireSettingKey('banner_corners');
 export const BANNER_BUTTONS = requireSettingKey('banner_buttons');
 export const BANNER_ACCENT = requireSettingKey('banner_accent');
 export const BANNER_TRIGGER = requireSettingKey('banner_trigger');
+export const BANNER_BACKGROUND = requireSettingKey('banner_background');
+export const BANNER_TEXT = requireSettingKey('banner_text');
+export const BANNER_BUTTON_TEXT = requireSettingKey('banner_button_text');
 
 /** The look, layout and buttons the view's values make. */
 export const choiceIn = (view: SettingsView): BannerChoice => bannerChoiceOf(

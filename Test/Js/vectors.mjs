@@ -228,6 +228,27 @@ export function plain(value) {
     return copy;
 }
 
+/**
+ * The rows of the own-palette vector: a name, the options a store prints, and what every module that paints the
+ * palette answers for them (`palette` null or a light and a dark variant, and the issues)
+ *
+ * @returns {readonly {name: string, options: Readonly<Record<string, unknown>>, answer: Readonly<Record<string, unknown>>}[]}
+ */
+export function paletteRows() {
+    return records(load('banner-palette'), 'rows').map(function (row) {
+        const palette = present(row, 'palette');
+
+        return Object.freeze({
+            name: string(row, 'name'),
+            options: Object.freeze(map(row['options'], 'options')),
+            answer: Object.freeze({
+                palette: palette === null ? null : map(palette, 'palette'),
+                issues: records(row, 'issues')
+            })
+        });
+    });
+}
+
 /** @type {readonly BrowserKind[]} */
 const BROWSER_KINDS = ['cookie', 'local_storage', 'session_storage'];
 

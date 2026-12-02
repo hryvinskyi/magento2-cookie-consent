@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Unit\Model\Config\Backend;
 
+use Hryvinskyi\ConfigurationFields\Model\Colour\HexColourFormat;
+use Hryvinskyi\ConfigurationFields\Model\Field\SavedFieldName;
 use Hryvinskyi\CookieConsent\Model\Config\Backend\HexColour;
 use Hryvinskyi\CookieConsent\Test\Unit\Fake\ScopeConfigFake;
 use Magento\Framework\Exception\ValidatorException;
@@ -16,7 +18,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The accent colour is `#` and six hexadecimal digits, stored in lower case, and nothing else
+ * The accent colour is `#` and six hexadecimal digits, stored in lower case, and nothing else; a refusal names the
+ * field and the value
  */
 class HexColourTest extends TestCase
 {
@@ -70,15 +73,26 @@ class HexColourTest extends TestCase
     public function testAnythingElseIsRefused(mixed $value): void
     {
         $this->expectException(ValidatorException::class);
-        $this->expectExceptionMessage('Use a six-digit colour such as #8c4a2b.');
+        $this->expectExceptionMessage(sprintf(
+            'The field "Accent Colour" cannot be saved: "%s" is not a six-digit colour such as #1a2b3c.',
+            is_string($value) ? $value : ''
+        ));
 
         $this->model($value)->beforeSave();
     }
 
     private function model(mixed $value): HexColour
     {
-        $model = new HexColour($this->context(), $this->registry(), new ScopeConfigFake(), $this->cacheTypes());
+        $model = new HexColour(
+            $this->context(),
+            $this->registry(),
+            new ScopeConfigFake(),
+            $this->cacheTypes(),
+            new HexColourFormat(),
+            fieldName: new SavedFieldName()
+        );
         $model->setData('value', $value);
+        $model->setData('field_config', ['label' => 'Accent Colour']);
 
         return $model;
     }
