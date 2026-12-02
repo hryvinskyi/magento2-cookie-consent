@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-02
+
+### Fixed
+- A browser that blocks cookie notices by address, such as one using the AdGuard cookie list (`/cookie-consent.`), no longer drops the banner's stylesheet and leaves the banner unstyled. The stylesheet is `Hryvinskyi_CookieConsent::css/hcc.css` (`css/hcc.min.css` when the store minifies CSS), named without those words, for the storefront and for the admin's banner preview.
+
+### Changed
+- A theme that overrides `Hryvinskyi_CookieConsent/web/css/cookie-consent.css` renames its copy to `hcc.css`: the old name is no longer loaded. After the upgrade run `setup:static-content:deploy`, then clean the cache, the page cache included, as a cached page still names the old file.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

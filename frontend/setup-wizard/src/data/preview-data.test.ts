@@ -20,7 +20,7 @@ describe('the preview section of the consent wizard\'s data', () => {
         assert.equal(preview.host, '@hryvinskyi/cookie-consent-banner-preview');
         assert.match(preview.banner, /\/js\/ui\/banner\.js$/);
         assert.match(preview.trigger, /\/js\/ui\/trigger\.js$/);
-        assert.match(preview.styles, /\/css\/cookie-consent\.css$/);
+        assert.match(preview.styles, /\/css\/hcc\.css$/);
         assert.deepEqual([...preview.languages.keys()], ['en_GB', 'de_DE']);
         assert.equal(wordingFor(preview, 'de_DE').texts.get('textTitle'), 'Wir verwenden Cookies');
         assert.match(wordingFor(preview, 'de_DE').templates, /Cookie-Einstellungen/);

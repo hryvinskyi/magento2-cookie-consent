@@ -37,7 +37,7 @@ class RuntimeAddressesFake implements RuntimeAddressesInterface
                 'embed' => 'https://shop.example/static/embed.js',
                 'trigger' => 'https://shop.example/static/trigger.js',
             ],
-            'styles' => 'https://shop.example/static/cookie-consent.css',
+            'styles' => 'https://shop.example/static/hcc.css',
         ]
     ) {
     }

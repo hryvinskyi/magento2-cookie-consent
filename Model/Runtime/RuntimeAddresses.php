@@ -46,8 +46,11 @@ class RuntimeAddresses implements RuntimeAddressesInterface
         'check' => 'Hryvinskyi_CookieConsent::js/ui/check.js',
     ];
 
-    /** The stylesheet the runtime links on demand */
-    public const STYLES = 'Hryvinskyi_CookieConsent::css/cookie-consent.css';
+    /**
+     * The stylesheet the runtime links on demand. Its name carries none of the words content blockers look for in
+     * an address ("cookie-consent." is one), so a browser that blocks cookie notices still styles the banner.
+     */
+    public const STYLES = 'Hryvinskyi_CookieConsent::css/hcc.css';
 
     /** The query parameter of the runtime file's address that carries the static content version */
     private const VERSION_PARAM = 'v';

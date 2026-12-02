@@ -199,7 +199,7 @@ function configPage(host, banner) {
         host: host,
         banner: banner === undefined ? 'https://admin.example/static/banner.js' : banner.banner,
         trigger: 'https://admin.example/static/trigger.js',
-        styles: 'https://admin.example/static/cookie-consent.css',
+        styles: 'https://admin.example/static/hcc.css',
         templates: banner === undefined
             ? '<template id="hryvinskyi-cookie-consent-banner"></template>'
             : banner.templates,
@@ -359,7 +359,7 @@ describe('the preview on the configuration page', function () {
             banner: 'https://admin.example/static/banner.js',
             trigger: 'https://admin.example/static/trigger.js'
         });
-        assert.equal(params['styles'], 'https://admin.example/static/cookie-consent.css');
+        assert.equal(params['styles'], 'https://admin.example/static/hcc.css');
         assert.equal(params['templates'], '<template id="hryvinskyi-cookie-consent-banner"></template>');
         assert.equal(params['failureText'], 'The preview could not be drawn.');
         assert.deepEqual([params['view'], params['device'], params['shop']], ['banner', 'desktop', 'light']);

@@ -11,7 +11,7 @@
  * The banner preview host, `view/adminhtml/web/js/preview/banner-preview.js`, as an admin screen builds against it:
  * an ES module with one export. The admin serves it as `Hryvinskyi_CookieConsent::js/preview/banner-preview.js`;
  * the storefront's banner module, trigger module and stylesheet it is handed are the module's `js/ui/banner.js`,
- * `js/ui/trigger.js` and `css/cookie-consent.css` from its shared view files, and the templates are the markup the
+ * `js/ui/trigger.js` and `css/hcc.css` from its shared view files, and the templates are the markup the
  * module's banner templates renderer prints for a store view. `PaletteIssue` is the UI modules' published type of
  * an own colour that gave way, as `published.d.ts` declares it.
  */

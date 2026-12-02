@@ -50,7 +50,7 @@
         "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
         "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
       },
-      "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+      "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
       "trigger": "float",
       "options": {
         "look": "ink",
@@ -165,7 +165,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -255,7 +255,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -345,7 +345,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -435,7 +435,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -525,7 +525,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -615,7 +615,7 @@
             "embed": "https://static.cdn.example/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://static.cdn.example/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://static.cdn.example/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -705,7 +705,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "sample_text": "text",
@@ -787,7 +787,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -869,7 +869,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -959,7 +959,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1049,7 +1049,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1120,7 +1120,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1210,7 +1210,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "footer",
           "options": {
             "look": "ink",
@@ -1325,7 +1325,7 @@
               "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
               "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js"
             },
-            "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+            "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
             "options": {}
           },
           "active": [
@@ -1421,7 +1421,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1512,7 +1512,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1603,7 +1603,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1694,7 +1694,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1785,7 +1785,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1876,7 +1876,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -1967,7 +1967,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -2058,7 +2058,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -2149,7 +2149,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -2240,7 +2240,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -2331,7 +2331,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -2421,7 +2421,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -2511,7 +2511,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -2627,7 +2627,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -2742,7 +2742,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -2858,7 +2858,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -2957,7 +2957,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3048,7 +3048,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3139,7 +3139,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3230,7 +3230,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3321,7 +3321,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3412,7 +3412,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3619,7 +3619,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3711,7 +3711,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3802,7 +3802,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3893,7 +3893,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -3984,7 +3984,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4075,7 +4075,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4166,7 +4166,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4257,7 +4257,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4348,7 +4348,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4440,7 +4440,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4531,7 +4531,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4622,7 +4622,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4713,7 +4713,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4804,7 +4804,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4895,7 +4895,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -4986,7 +4986,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -5077,7 +5077,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -5168,7 +5168,7 @@
             "embed": "javascript:alert(1)",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -5258,7 +5258,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -5348,7 +5348,7 @@
             "declaration": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/declaration.js",
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -5464,7 +5464,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "http://cdn.example/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -5580,7 +5580,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "//static.cdn.example/css/cookie-consent.css",
+          "styles": "//static.cdn.example/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -5671,7 +5671,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "options": {
             "look": "ink",
             "layout": "box",
@@ -5786,7 +5786,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "side",
           "options": {
             "look": "ink",
@@ -5902,7 +5902,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "sample_nested": {
@@ -5997,7 +5997,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "sample_empty": null
@@ -6090,7 +6090,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": []
         },
@@ -6182,7 +6182,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -6284,7 +6284,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -6400,7 +6400,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -6516,7 +6516,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -6631,7 +6631,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -6703,7 +6703,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -6777,7 +6777,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {}
         },
@@ -6870,7 +6870,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -6962,7 +6962,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -7084,7 +7084,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -7201,7 +7201,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",
@@ -7317,7 +7317,7 @@
             "embed": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/embed.js",
             "trigger": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/js/ui/trigger.js"
           },
-          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/cookie-consent.css",
+          "styles": "https://shop.example/static/version1794528000/frontend/Magento/luma/en_US/Hryvinskyi_CookieConsent/css/hcc.css",
           "trigger": "float",
           "options": {
             "look": "ink",

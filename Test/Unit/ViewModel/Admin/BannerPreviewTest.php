@@ -55,7 +55,7 @@ class BannerPreviewTest extends TestCase
             $config['trigger']
         );
         self::assertSame(
-            'https://admin.example/static/Hryvinskyi_CookieConsent/css/cookie-consent.css?a=1&b=<2>',
+            'https://admin.example/static/Hryvinskyi_CookieConsent/css/hcc.css?a=1&b=<2>',
             $config['styles']
         );
         self::assertSame('The preview could not be drawn. The settings below work as usual.', $config['failureText']);

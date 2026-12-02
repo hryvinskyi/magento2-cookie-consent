@@ -40,7 +40,7 @@ class PreviewSectionTest extends TestCase
         self::assertSame(PreviewAddressesFake::BASE . 'Hryvinskyi_CookieConsent/js/ui/banner.js', $data['banner']);
         self::assertSame(PreviewAddressesFake::BASE . 'Hryvinskyi_CookieConsent/js/ui/trigger.js', $data['trigger']);
         self::assertSame(
-            PreviewAddressesFake::BASE . 'Hryvinskyi_CookieConsent/css/cookie-consent.css',
+            PreviewAddressesFake::BASE . 'Hryvinskyi_CookieConsent/css/hcc.css',
             $data['styles']
         );
     }

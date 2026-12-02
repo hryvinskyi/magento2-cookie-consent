@@ -25,7 +25,7 @@ const THROWING = new URL('./fakes/preview-throwing-module.mjs', import.meta.url)
 const MISSING = new URL('./fakes/no-such-module.mjs', import.meta.url).href;
 const BANNER = new URL('../../view/base/web/js/ui/banner.js', import.meta.url).href;
 const TRIGGER = new URL('../../view/base/web/js/ui/trigger.js', import.meta.url).href;
-const STYLES = 'https://admin.example/static/Hryvinskyi_CookieConsent/css/cookie-consent.css';
+const STYLES = 'https://admin.example/static/Hryvinskyi_CookieConsent/css/hcc.css';
 const FAILURE = 'The preview could not be drawn.';
 
 /**

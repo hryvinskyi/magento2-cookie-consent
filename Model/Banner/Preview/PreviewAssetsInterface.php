@@ -18,7 +18,7 @@ interface PreviewAssetsInterface
     public const HOST = 'Hryvinskyi_CookieConsent::js/preview/banner-preview.js';
     public const BANNER = 'Hryvinskyi_CookieConsent::js/ui/banner.js';
     public const TRIGGER = 'Hryvinskyi_CookieConsent::js/ui/trigger.js';
-    public const STYLES = 'Hryvinskyi_CookieConsent::css/cookie-consent.css';
+    public const STYLES = 'Hryvinskyi_CookieConsent::css/hcc.css';
 
     /**
      * The addresses of the four files, for the area, theme and locale of the request

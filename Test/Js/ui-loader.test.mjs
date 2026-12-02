@@ -29,7 +29,7 @@ const UI = Object.freeze({
         embed: BASE + 'js/ui/embed.js',
         trigger: BASE + 'js/ui/trigger.js'
     }),
-    styles: BASE + 'css/cookie-consent.css',
+    styles: BASE + 'css/hcc.css',
     trigger: 'float',
     options: Object.freeze({ position: 'bottom', reloads: true })
 });

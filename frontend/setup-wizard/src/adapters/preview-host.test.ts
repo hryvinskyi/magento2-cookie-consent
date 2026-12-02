@@ -12,7 +12,7 @@ const FILES: PreviewFiles = {
     host: '@hryvinskyi/cookie-consent-banner-preview',
     banner: 'https://admin.test/static/js/ui/banner.js',
     trigger: 'https://admin.test/static/js/ui/trigger.js',
-    styles: 'https://admin.test/static/css/cookie-consent.css',
+    styles: 'https://admin.test/static/css/hcc.css',
 };
 
 const setup = (): PreviewSetup => ({
