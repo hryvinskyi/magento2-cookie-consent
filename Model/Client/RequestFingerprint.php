@@ -9,17 +9,17 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Model\Client;
 
+use Hryvinskyi\ClientAddress\Api\ClientAddressInterface;
 use Hryvinskyi\ClientAddress\Api\IpAnonymiserInterface;
 use Hryvinskyi\CookieConsent\Model\Config\RecordSettingsInterface;
 use Hryvinskyi\CookieConsent\Model\Request\CurrentStoreInterface;
 use Hryvinskyi\RateLimit\Api\ClientAddressKeyInterface;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Encryption\EncryptorInterface;
-use Magento\Framework\HTTP\PhpEnvironment\RemoteAddress;
 use Magento\Framework\HTTP\PhpEnvironment\Request as HttpRequest;
 
 /**
- * The fingerprint of the current request's caller, read from the platform's address reader and the request
+ * The fingerprint of the current request's caller, read from the store's client-address reader and the request
  *
  * This is the only class that reads the caller's address and user agent. The full address goes no further than
  * this method: what leaves is the anonymised address (or nothing, as the store's setting says) and a keyed hash of
@@ -28,9 +28,10 @@ use Magento\Framework\HTTP\PhpEnvironment\Request as HttpRequest;
  * the installation's key, so a list of every IPv4 address hashed the same way cannot be built outside the
  * installation to reverse it.
  *
- * The platform's address reader trusts a forwarding header by default and takes the first address in it, so
- * wherever no proxy overwrites that header the caller chooses the address this class sees. That is why the
- * address is only ever a throttle subject and an anonymised note, never an identity.
+ * The address is the value of the one header the store names as set by its proxy, while that holds exactly one
+ * address, else the address the platform resolves. The platform trusts a forwarding header by default and takes the
+ * first address in it, so a store that names no header lets the caller choose the address this class sees. That is
+ * why the address is only ever a throttle subject and an anonymised note, never an identity.
  *
  * A request that is not an HTTP request (the command line) has no user agent; one without an address has none.
  */
@@ -43,7 +44,7 @@ class RequestFingerprint implements ClientFingerprintInterface
 
     /**
      * @param RequestInterface $request
-     * @param RemoteAddress $remoteAddress
+     * @param ClientAddressInterface $clientAddress
      * @param CurrentStoreInterface $currentStore
      * @param RecordSettingsInterface $settings
      * @param IpAnonymiserInterface $anonymiser
@@ -54,7 +55,7 @@ class RequestFingerprint implements ClientFingerprintInterface
      */
     public function __construct(
         private readonly RequestInterface $request,
-        private readonly RemoteAddress $remoteAddress,
+        private readonly ClientAddressInterface $clientAddress,
         private readonly CurrentStoreInterface $currentStore,
         private readonly RecordSettingsInterface $settings,
         private readonly IpAnonymiserInterface $anonymiser,
@@ -70,8 +71,7 @@ class RequestFingerprint implements ClientFingerprintInterface
      */
     public function current(): ClientFingerprint
     {
-        // The reader answers false, not a string, when the request carries no usable address
-        $address = (string) $this->remoteAddress->getRemoteAddress();
+        $address = $this->clientAddress->current();
         $data = [
             'userAgent' => $this->userAgentText->clean($this->userAgent()),
             'throttleSubject' => $this->throttleSubject($address),

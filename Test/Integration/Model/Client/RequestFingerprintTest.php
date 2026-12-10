@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CookieConsent\Test\Integration\Model\Client;
 
+use Hryvinskyi\ClientAddress\Api\ClientAddressInterface;
+use Hryvinskyi\ClientAddress\Model\ClientAddress;
 use Hryvinskyi\CookieConsent\Model\Client\ClientFingerprint;
 use Hryvinskyi\CookieConsent\Model\Client\ClientFingerprintInterface;
 use Hryvinskyi\CookieConsent\Model\Config\RecordSettings;
@@ -24,11 +26,12 @@ use Magento\TestFramework\Request;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The client fingerprint through the real container and the platform's address reader, for a request that carries
- * an address and a user agent
+ * The client fingerprint through the real container, the store's client-address reader and the platform's address
+ * reader, for a request that carries an address and a user agent
  *
- * Each test gives the shared request a server array of its own and a fresh address reader (the reader remembers
- * the first address it read); both are put back afterwards.
+ * Each test gives the shared request a server array of its own and fresh address readers (the platform's reader
+ * remembers the first address it read, and the store's client-address reader holds the platform's); both are put back
+ * afterwards.
  */
 class RequestFingerprintTest extends TestCase
 {
@@ -43,7 +46,7 @@ class RequestFingerprintTest extends TestCase
         self::assertInstanceOf(ParametersInterface::class, $server);
         /** @var ParametersInterface<string, mixed> $server */
         $this->server = $server;
-        $this->objectManager()->removeSharedInstance(RemoteAddress::class);
+        $this->forgetAddressReaders();
     }
 
     protected function tearDown(): void
@@ -51,7 +54,7 @@ class RequestFingerprintTest extends TestCase
         if ($this->server !== null) {
             $this->request()->setServer($this->server);
         }
-        $this->objectManager()->removeSharedInstance(RemoteAddress::class);
+        $this->forgetAddressReaders();
     }
 
     public function testTheAddressComesBackAnonymisedAndTheUserAgentCut(): void
@@ -100,14 +103,18 @@ class RequestFingerprintTest extends TestCase
         self::assertNotSame('', $first->getThrottleSubject());
     }
 
-    public function testTheFirstForwardedAddressIsTheOneSeen(): void
+    #[Config(ClientAddress::XML_PATH_TRUSTED_HEADER, 'X-Real-IP')]
+    public function testTheAddressInTheHeaderTheStoreTrustsIsSeenAndAForgedForwardedAddressIsNot(): void
     {
         $fingerprint = $this->fingerprintOf([
             'REMOTE_ADDR' => '10.0.0.1',
             'HTTP_X_FORWARDED_FOR' => '198.51.100.7, 10.0.0.1',
+            'HTTP_X_REAL_IP' => '203.0.113.77',
         ]);
+        $trusted = $this->fingerprintOf(['REMOTE_ADDR' => '10.0.0.1', 'HTTP_X_REAL_IP' => '203.0.113.77']);
 
-        self::assertSame('198.51.100.0', $fingerprint->getIp());
+        self::assertSame('203.0.113.0', $fingerprint->getIp());
+        self::assertSame($trusted->getThrottleSubject(), $fingerprint->getThrottleSubject());
     }
 
     #[Config(RecordSettings::XML_PATH_ADDRESS_MODE, 'nothing', ScopeInterface::SCOPE_STORE, 'default')]
@@ -129,7 +136,7 @@ class RequestFingerprintTest extends TestCase
     }
 
     /**
-     * The fingerprint of the shared request with this server array, read by a fresh fingerprint and address reader
+     * The fingerprint of the shared request with this server array, read by a fresh fingerprint and address readers
      *
      * @param array<string, string> $server
      * @return ClientFingerprint
@@ -137,11 +144,22 @@ class RequestFingerprintTest extends TestCase
     private function fingerprintOf(array $server): ClientFingerprint
     {
         $this->request()->setServer(new Parameters($server));
-        $this->objectManager()->removeSharedInstance(RemoteAddress::class);
+        $this->forgetAddressReaders();
         $fingerprints = $this->objectManager()->create(ClientFingerprintInterface::class);
         self::assertInstanceOf(ClientFingerprintInterface::class, $fingerprints);
 
         return $fingerprints->current();
+    }
+
+    /**
+     * Drop the shared address readers, so the next fingerprint reads the request it is given
+     *
+     * @return void
+     */
+    private function forgetAddressReaders(): void
+    {
+        $this->objectManager()->removeSharedInstance(RemoteAddress::class);
+        $this->objectManager()->removeSharedInstance(ClientAddressInterface::class, true);
     }
 
     private function request(): Request
