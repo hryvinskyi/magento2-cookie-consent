@@ -138,6 +138,9 @@ parts['api'] = function (deps) {
         categories: function () {
             return deps.policy.categories;
         },
+        grantedBeforeDecision: function () {
+            return deps.policy.grantedBeforeDecision;
+        },
         onChange: function (/** @type {unknown} */ listener) {
             if (typeof listener !== 'function') {
                 return function () {};

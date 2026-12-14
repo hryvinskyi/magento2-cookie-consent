@@ -6,17 +6,23 @@
 
 /**
  * The consent model as three radio cards — "Ask first", "Allow until refused", "Notice only" — each with its line,
- * and under them the sentence that says what happens under the chosen model at this scope.
+ * and under them the sentence that says what happens under the chosen model at this scope, naming the categories
+ * that run before a choice when the model's meaning says so.
  */
 import type { JSX } from 'preact';
 import { RadioCards, textOf, useT, type SettingBinding } from '@hryvinskyi/admin-setup-wizard';
-import { CONSENT_MODELS, isConsentModel, meaningOf } from '../../domain/consent-model.ts';
+import { CONSENT_MODELS, meaningOf, type ModelMeaning } from '../../domain/consent-model.ts';
 import { CardField } from '../shared/CardField.tsx';
 
-export function ConsentModelField({ setting }: { readonly setting: SettingBinding }): JSX.Element {
+export function ConsentModelField({ setting, chosen, granted }: {
+    readonly setting: SettingBinding;
+    /** What the chosen model means at this scope; null when the stored value is not a model. */
+    readonly chosen: ModelMeaning | null;
+    /** The names of the categories run before a choice, for `%1` of the status. */
+    readonly granted: string;
+}): JSX.Element {
     const { t } = useT();
     const value = textOf(setting.value);
-    const chosen = isConsentModel(value) ? meaningOf(value) : null;
     return (
         <CardField setting={setting} label={t('cookie_consent.rules.model.label')} labelFor={false}>
             {(control) => (
@@ -36,7 +42,7 @@ export function ConsentModelField({ setting }: { readonly setting: SettingBindin
                     />
                     {chosen === null ? null : (
                         <p class="cookie-consent-rules__status" data-role="model-status" role="status">
-                            {t(chosen.status)}
+                            {t(chosen.status, granted)}
                         </p>
                     )}
                 </div>

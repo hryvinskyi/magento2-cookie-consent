@@ -31,6 +31,26 @@ describe('the Rules step', () => {
         assert.deepEqual(builtIn('false'), ['Optional trackers run before a choice.']);
     });
 
+    it('under "Ask first" switches on the categories run before a choice, and says what that gives up', async () => {
+        render(<StepPage runtime={createRuntime()} step={RULES_STEP} />);
+        const marketing = screen.getByRole<HTMLButtonElement>('switch', { name: 'Advertising' });
+        assert.equal(marketing.getAttribute('aria-checked'), 'false');
+        assert.equal(screen.queryByRole('switch', { name: /Loyalty/ }), null, 'A switched-off category is not offered.');
+
+        fireEvent.click(marketing);
+        await waitFor(() => assert.equal(
+            status(),
+            'Visitors are asked before anything optional runs, except Advertising, which runs until they refuse it.',
+        ));
+        assert.equal(screen.getByRole('switch', { name: 'Advertising' }).getAttribute('aria-checked'), 'true');
+        assert.deepEqual(builtIn('true'), ['“Accept all” and “Reject all” look the same.', 'A visitor can refuse at any time.']);
+        assert.deepEqual(builtIn('false'), ['Advertising runs before a choice.']);
+
+        fireEvent.click(screen.getByRole('radio', { name: /Allow until refused/ }));
+        await waitFor(() => assert.equal(screen.queryByRole('switch', { name: 'Advertising' }), null));
+        assert.deepEqual(builtIn('false'), ['Optional trackers run before a choice.']);
+    });
+
     it('sums the step up as the privacy signal and how long a choice lasts, once it is done', async () => {
         render(<StepPage runtime={createRuntime()} step={RULES_STEP} />);
         fireEvent.click(screen.getByTestId('continue'));

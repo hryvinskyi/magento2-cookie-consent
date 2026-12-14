@@ -121,14 +121,15 @@ function handFetch(win, listens) {
  * module mounted on them
  *
  * @param {ConsentView} consent
- * @param {{cause?: UiCause, end?: string, deaf?: boolean, options?: Readonly<Record<string, unknown>>}} [given]
+ * @param {{cause?: UiCause, end?: string, deaf?: boolean, options?: Readonly<Record<string, unknown>>,
+ *     granted?: readonly string[]}} [given]
  */
 function mounted(consent, given) {
     const win = page(given?.end ?? PREFERENCES_TEMPLATE);
     windows.push(win);
     const timers = handTimers(win);
     const network = handFetch(win, given?.deaf !== true);
-    const fake = fakeApi(consent);
+    const fake = fakeApi(consent, given?.granted ?? []);
     /** @type {{codes: readonly string[], context: unknown}[]} */
     const chosen = [];
     /** @type {ConsentActionResult} */
@@ -396,6 +397,19 @@ describe('the preferences module', function () {
         assert.equal(page.doc.activeElement, reject, 'Focus inside the dialog stays there.');
         page.one('[data-cc-close]').click();
         assert.equal(page.doc.activeElement, choose);
+    });
+
+    it('starts on, before a decision, the switch of a category the store grants before a choice', function () {
+        const page = mounted(Object.freeze({ ...undecided(), allowed: Object.freeze(['necessary', 'statistics']) }), {
+            granted: ['statistics']
+        });
+
+        assert.deepEqual(page.switches(), {
+            necessary: null,
+            preferences: 'false',
+            statistics: 'true',
+            marketing: 'false'
+        });
     });
 
     it('starts every switch off before a decision, whatever the model grants an undecided visitor', function () {
@@ -703,16 +717,26 @@ describe('what the dialog decides before drawing', function () {
     it('switches on what a decided consent allows, in the given order, and nothing before a decision', function () {
         const optional = ['preferences', 'statistics', 'marketing'];
 
-        assert.deepEqual(switchedOn(undecided(), optional), []);
+        assert.deepEqual(switchedOn(undecided(), optional, []), []);
         assert.deepEqual(
-            switchedOn(Object.freeze({ ...undecided(), allowed: ['necessary', ...optional] }), optional),
+            switchedOn(Object.freeze({ ...undecided(), allowed: ['necessary', ...optional] }), optional, []),
             []
         );
-        assert.deepEqual(switchedOn(decidedWith({ allowed: ['marketing', 'necessary', 'preferences'] }), optional), [
+        assert.deepEqual(
+            switchedOn(Object.freeze({ ...undecided(), allowed: ['necessary', ...optional] }), optional, ['statistics']),
+            ['statistics'],
+            'Before a decision only a granted category that runs is on.'
+        );
+        assert.deepEqual(
+            switchedOn(Object.freeze({ ...undecided(), allowed: ['necessary'] }), optional, ['statistics']),
+            [],
+            'A granted category a privacy signal refused is off.'
+        );
+        assert.deepEqual(switchedOn(decidedWith({ allowed: ['marketing', 'necessary', 'preferences'] }), optional, []), [
             'preferences',
             'marketing'
         ]);
-        assert.deepEqual(switchedOn(decided('a', 'reject_all'), optional), []);
+        assert.deepEqual(switchedOn(decided('a', 'reject_all'), optional, ['statistics']), []);
     });
 
     it('words the chosen-on line in the language given, and has none before a decision or after a withdrawal', function () {

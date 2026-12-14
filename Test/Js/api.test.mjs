@@ -40,7 +40,7 @@ const POLICY = Object.freeze({
 /**
  * The API part over a fake kernel, a recording UI loader and a page with events
  *
- * @param {{view?: ConsentView, refuse?: DecisionRefusal, taken?: unknown}} [options]
+ * @param {{view?: ConsentView, refuse?: DecisionRefusal, taken?: unknown, policy?: Policy}} [options]
  */
 function apiOver(options = {}) {
     const dom = new EventDom();
@@ -60,7 +60,7 @@ function apiOver(options = {}) {
         doc: dom,
         logger: logger,
         kernel: kernel,
-        policy: POLICY,
+        policy: options.policy ?? POLICY,
         sources: loadPart('consent')(),
         ui: {
             preferences: function (cause) {
@@ -120,8 +120,8 @@ describe('api part: the global', function () {
             return before.indexOf(key) === -1;
         }), [NAME]);
         assert.deepEqual(Object.keys(api).sort(), [
-            'acceptAll', 'allow', 'allows', 'categories', 'choose', 'get', 'onChange', 'openPreferences',
-            'rejectAll', 'version', 'withdraw'
+            'acceptAll', 'allow', 'allows', 'categories', 'choose', 'get', 'grantedBeforeDecision', 'onChange',
+            'openPreferences', 'rejectAll', 'version', 'withdraw'
         ]);
         assert.equal(api.version, '1');
         Object.keys(api).filter(function (key) {
@@ -198,6 +198,14 @@ describe('api part: the global', function () {
         ]);
         assert.equal(Object.isFrozen(categories), true);
         assert.equal(categories.every(Object.isFrozen), true);
+    });
+
+    it('answers the categories the store grants before a choice', function () {
+        const api = globalOf(apiOver({
+            policy: Object.freeze({ ...POLICY, grantedBeforeDecision: Object.freeze(['statistics']) })
+        }).win);
+
+        assert.deepEqual(plain(api.grantedBeforeDecision()), ['statistics']);
     });
 
     it('asks the UI loader for the preferences', function () {

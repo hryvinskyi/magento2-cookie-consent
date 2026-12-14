@@ -267,6 +267,16 @@ function settings(options: PageOptions): readonly Record<string, unknown>[] {
             values: values('model', { default: 'opt_in' }),
         }),
         setting({
+            key: 'granted_before_decision',
+            path: 'hryvinskyi_cookie_consent/consent/granted_before_decision',
+            kind: 'text',
+            step: 'rules',
+            label: 'On Before a Choice',
+            reach: 'store',
+            builtIn: '',
+            values: values('granted_before_decision'),
+        }),
+        setting({
             key: 'privacy_signal',
             path: 'hryvinskyi_cookie_consent/consent/privacy_signal',
             kind: 'flag',

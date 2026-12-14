@@ -234,6 +234,9 @@ export function previewApi(consent) {
         categories: function () {
             return Object.freeze([]);
         },
+        grantedBeforeDecision: function () {
+            return Object.freeze([]);
+        },
         onChange: function () {
             return unsubscribe;
         },

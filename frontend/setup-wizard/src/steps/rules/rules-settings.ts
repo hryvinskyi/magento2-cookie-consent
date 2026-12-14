@@ -13,6 +13,7 @@ import { LIFETIME, lifetimeLabel } from '../shared/lifetime.ts';
 
 export { LIFETIME };
 export const MODEL = requireSettingKey('model');
+export const GRANTED_BEFORE_DECISION = requireSettingKey('granted_before_decision');
 export const PRIVACY_SIGNAL = requireSettingKey('privacy_signal');
 export const RELOAD_ON_WITHDRAW = requireSettingKey('reload_on_withdraw');
 export const RETENTION = requireSettingKey('retention');

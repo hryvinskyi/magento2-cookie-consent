@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   document printed before the field existed, such as a page still in the full-page cache, reads as granting nothing.
   Consent Mode and the other signals follow the consent in force, so a category granted before a choice is reported
   as granted until the visitor refuses it.
+- The setup wizard's Rules step offers the same setting under "Ask first": one switch for each active category that
+  is not essential. While any is on, the step's status and its *Built in* panel name those categories as running
+  before a choice.
+- `window.hryvinskyiCookieConsent.grantedBeforeDecision()` answers the codes the store grants before a choice.
 
 ### Changed
 - A policy that grants a category before a decision writes `granted_before_decision` into its snapshot, so the
@@ -27,6 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   none writes the same snapshot as before.
 - The storefront check's *Before a choice* passes with names of the categories granted before a decision, and its
   *After "Reject all"* still fails while any of them stays set.
+- The cookie settings dialog opened before a choice shows the switch of a category granted before a decision on
+  while the consent allows it, since it already runs; every other switch starts off as before. "Save my choice"
+  without changes keeps such a category on.
 
 ## [1.4.0] - 2026-12-10
 

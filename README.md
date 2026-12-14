@@ -117,7 +117,7 @@ Upgrading from 1.0 renames the trackers and catalogue suggestions the built-in c
 
 **Buttons in content.** `data-consent-action` on any element: `accept-all`, `reject-all`, `withdraw`, `preferences`, or `allow` with `data-consent-category="<code>"`. The *Cookie Settings Link* widget prints such a link (with an address for visitors without JavaScript), the *Cookie Declaration* widget the declaration.
 
-**Browser API.** `window.hryvinskyiCookieConsent` (frozen, version `1`): `get()`, `allows(code)`, `categories()`, `onChange(listener)`, `acceptAll()`, `rejectAll()`, `withdraw()`, `choose(codes)`, `allow(code)`, `openPreferences()`. The document events `hryvinskyi-cookie-consent:ready` (once) and `hryvinskyi-cookie-consent:changed` (after every change) carry the consent as a frozen object. The types are in `Test/Js/types/published.d.ts`.
+**Browser API.** `window.hryvinskyiCookieConsent` (frozen, version `1`): `get()`, `allows(code)`, `categories()`, `grantedBeforeDecision()`, `onChange(listener)`, `acceptAll()`, `rejectAll()`, `withdraw()`, `choose(codes)`, `allow(code)`, `openPreferences()`. The document events `hryvinskyi-cookie-consent:ready` (once) and `hryvinskyi-cookie-consent:changed` (after every change) carry the consent as a frozen object. The types are in `Test/Js/types/published.d.ts`.
 
 **Every decision and every page load** remove the cookies and storage keys that the trackers of the refused categories declare (first-party, best effort): what a page wrote before the visitor's first choice, or while the cookie guard was off, goes too. It also tells every signal, and reloads the page when a withdrawn category already ran and *When Consent Is Withdrawn* says so.
 

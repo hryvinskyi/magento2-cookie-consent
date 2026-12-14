@@ -1805,6 +1805,11 @@
                     <item name="kind" xsi:type="string">choice</item>
                     <item name="step" xsi:type="string">rules</item>
                 </item>
+                <item name="granted_before_decision" xsi:type="array">
+                    <item name="path" xsi:type="string">hryvinskyi_cookie_consent/consent/granted_before_decision</item>
+                    <item name="kind" xsi:type="string">text</item>
+                    <item name="step" xsi:type="string">rules</item>
+                </item>
                 <item name="privacy_signal" xsi:type="array">
                     <item name="path" xsi:type="string">hryvinskyi_cookie_consent/consent/privacy_signal</item>
                     <item name="kind" xsi:type="string">flag</item>
@@ -1970,6 +1975,11 @@
                 <item name="cookie_consent.rules.model.opt_in.label" xsi:type="string" translate="true">Ask first</item>
                 <item name="cookie_consent.rules.model.opt_in.description" xsi:type="string" translate="true">Nothing optional runs until the visitor allows it.</item>
                 <item name="cookie_consent.rules.model.opt_in.status" xsi:type="string" translate="true">Visitors are asked before anything optional runs.</item>
+                <item name="cookie_consent.rules.model.opt_in.status_granting" xsi:type="string" translate="true">Visitors are asked before anything optional runs, except %1, which runs until they refuse it.</item>
+                <item name="cookie_consent.rules.built_in.granted_before_choice" xsi:type="string" translate="true">%1 runs before a choice.</item>
+                <item name="cookie_consent.rules.granted.label" xsi:type="string" translate="true">On before a choice</item>
+                <item name="cookie_consent.rules.granted.help" xsi:type="string" translate="true">These categories run for a visitor who has not chosen yet. “Reject all” and the privacy signal turn them off. Switch one on only where the law allows it without consent.</item>
+                <item name="cookie_consent.rules.granted.none" xsi:type="string" translate="true">No optional category is active.</item>
                 <item name="cookie_consent.rules.model.opt_out.label" xsi:type="string" translate="true">Allow until refused</item>
                 <item name="cookie_consent.rules.model.opt_out.description" xsi:type="string" translate="true">Optional trackers run until the visitor refuses them.</item>
                 <item name="cookie_consent.rules.model.opt_out.status" xsi:type="string" translate="true">Optional trackers run before a choice, and stop once the visitor refuses them.</item>

@@ -9,7 +9,8 @@
  * sentence that states what happens under it, the guarantees that still hold, and the one guarantee it gives up.
  *
  * The set of models is closed (the store accepts exactly these three values), so the meanings are one map typed over
- * the union: a model without a meaning does not compile. Everything here is a phrase key; the step words it.
+ * the union: a model without a meaning does not compile. Categories run before a choice change only what "Ask first"
+ * means; the other models already run them. Everything here is a phrase key; the step words it.
  */
 
 export type ConsentModel = 'opt_in' | 'opt_out' | 'notice';
@@ -59,4 +60,18 @@ const MEANINGS = Object.freeze({
     },
 } satisfies Record<ConsentModel, ModelMeaning>);
 
-export const meaningOf = (model: ConsentModel): ModelMeaning => MEANINGS[model];
+/**
+ * "Ask first" while some categories run before a choice: they are on before the visitor decides, so the guarantees
+ * that nothing optional runs and nothing is switched on in advance no longer hold for them. The status and the
+ * guarantee given up name those categories as `%1`.
+ */
+const OPT_IN_GRANTING: ModelMeaning = Object.freeze({
+    ...MEANINGS.opt_in,
+    status: `${MODEL}opt_in.status_granting`,
+    holds: [`${BUILT_IN}same_look`, `${BUILT_IN}refuse_anytime`],
+    breaks: `${BUILT_IN}granted_before_choice`,
+});
+
+/** What the model means; `granting` says whether the store runs some categories before a choice. */
+export const meaningOf = (model: ConsentModel, granting = false): ModelMeaning =>
+    model === 'opt_in' && granting ? OPT_IN_GRANTING : MEANINGS[model];

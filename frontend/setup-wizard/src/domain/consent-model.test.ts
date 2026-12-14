@@ -42,4 +42,17 @@ describe('the consent model\'s meaning', () => {
         assert.deepEqual(meaning.holds, [`${BUILT_IN}same_look`]);
         assert.equal(meaning.breaks, `${BUILT_IN}cannot_refuse`);
     });
+
+    it('under "Ask first" with categories run before a choice, nothing-before and nothing-preset give way', () => {
+        const meaning = meaningOf('opt_in', true);
+        assert.equal(meaning.label, 'cookie_consent.rules.model.opt_in.label');
+        assert.equal(meaning.status, 'cookie_consent.rules.model.opt_in.status_granting');
+        assert.deepEqual(meaning.holds, [`${BUILT_IN}same_look`, `${BUILT_IN}refuse_anytime`]);
+        assert.equal(meaning.breaks, `${BUILT_IN}granted_before_choice`);
+    });
+
+    it('categories run before a choice change nothing under the models that already run them', () => {
+        assert.deepEqual(meaningOf('opt_out', true), meaningOf('opt_out'));
+        assert.deepEqual(meaningOf('notice', true), meaningOf('notice'));
+    });
 });

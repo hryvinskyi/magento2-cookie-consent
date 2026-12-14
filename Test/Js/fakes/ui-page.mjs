@@ -370,9 +370,10 @@ export function decided(id, method) {
  * A public API holding the consent a test sets; deciding through it is not what these tests look at
  *
  * @param {ConsentView} initial
+ * @param {readonly string[]} [granted] the codes the store grants before a choice
  * @returns {FakeApi}
  */
-export function fakeApi(initial) {
+export function fakeApi(initial, granted = []) {
     let current = initial;
     /** @type {Set<(consent: ConsentView) => void>} */
     const listening = new Set();
@@ -389,6 +390,9 @@ export function fakeApi(initial) {
         },
         categories: function () {
             return [];
+        },
+        grantedBeforeDecision: function () {
+            return granted;
         },
         onChange: function (/** @type {(consent: ConsentView) => void} */ listener) {
             listening.add(listener);

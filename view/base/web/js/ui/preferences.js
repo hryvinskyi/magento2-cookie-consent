@@ -16,8 +16,9 @@
  *
  * Mounting prepares; every request to open draws the dialog from the template, modal: focus moves to its title and
  * stays inside, and Escape and Close leave without saving and give focus back to the element that opened it. The
- * switches start as the consent in force allows once the visitor has decided, and all off before that, whatever the
- * store's model grants an undecided visitor: nothing is preselected. Save my choice decides exactly the switched-on
+ * switches start as the consent in force allows once the visitor has decided; before that only the categories the
+ * store grants before a choice and the consent allows are on, whatever else the store's model grants an undecided
+ * visitor: no category that needs consent is preselected. Save my choice decides exactly the switched-on
  * categories with the dialog as the source; a refusal keeps the dialog open and says so. Accept all and Reject all
  * are the page's delegated actions. Any change of the consent closes the dialog without touching focus, which the
  * trigger module then places.
@@ -637,19 +638,17 @@ export function layerProperties(options) {
 
 /**
  * The optional categories whose switches are on when the dialog opens: those the consent allows once the visitor
- * has decided, and none before, so that nothing is preselected whatever an undecided visitor is granted
+ * has decided; before that, only those the store grants before a choice and the consent allows now, so that no
+ * category that needs consent is preselected and none that already runs is shown off
  *
  * @param {ConsentView} consent
  * @param {readonly string[]} optional the codes of the categories that have a switch, in their order
+ * @param {readonly string[]} granted the codes of the categories the store grants before a choice
  * @returns {string[]}
  */
-export function switchedOn(consent, optional) {
-    if (!consent.decided) {
-        return [];
-    }
-
+export function switchedOn(consent, optional, granted) {
     return optional.filter(function (code) {
-        return consent.allowed.includes(code);
+        return consent.allowed.includes(code) && (consent.decided || granted.includes(code));
     });
 }
 
@@ -1244,7 +1243,7 @@ function mountIn(context, doc, win) {
                 switches.set(code, button);
             }
         });
-        const on = switchedOn(consent, Array.from(switches.keys()));
+        const on = switchedOn(consent, Array.from(switches.keys()), context.api.grantedBeforeDecision());
         switches.forEach(function (button, code) {
             button.setAttribute('aria-checked', on.includes(code) ? 'true' : 'false');
         });

@@ -14,7 +14,11 @@ import type { ModelMeaning } from '../../domain/consent-model.ts';
 
 const LINE = { display: 'flex', gap: '10px', alignItems: 'flex-start', margin: 0 };
 
-export function BuiltInPanel({ meaning }: { readonly meaning: ModelMeaning | null }): JSX.Element {
+export function BuiltInPanel({ meaning, granted }: {
+    readonly meaning: ModelMeaning | null;
+    /** The names of the categories run before a choice, for `%1` of the guarantee given up. */
+    readonly granted: string;
+}): JSX.Element {
     const { t } = useT();
     return (
         <Panel title={t('cookie_consent.rules.built_in.title')} icon="lock" live>
@@ -28,7 +32,7 @@ export function BuiltInPanel({ meaning }: { readonly meaning: ModelMeaning | nul
                 {meaning?.breaks == null ? null : (
                     <li data-holds="false" style={LINE}>
                         <Icon name="warning" size={18} filled />
-                        <span>{t(meaning.breaks)}</span>
+                        <span>{t(meaning.breaks, granted)}</span>
                     </li>
                 )}
             </ul>

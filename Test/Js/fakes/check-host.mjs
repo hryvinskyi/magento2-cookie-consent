@@ -321,6 +321,9 @@ export function consentApi(local, options = {}) {
         categories: function () {
             return [];
         },
+        grantedBeforeDecision: function () {
+            return [];
+        },
         onChange: function () {
             return function () {};
         },

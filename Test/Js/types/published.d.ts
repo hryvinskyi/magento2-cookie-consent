@@ -105,6 +105,8 @@ interface CookieConsentApi {
     allows(code: string): boolean;
     /** The store's categories, in its order */
     categories(): readonly PolicyCategory[];
+    /** The codes of the categories the store allows before a choice under opt-in, in its order */
+    grantedBeforeDecision(): readonly string[];
     /**
      * Calls the listener at once with the consent in force, then after every change and before the change event is
      * dispatched; a listener that throws is logged and the others are still called. Answers the unsubscribe.

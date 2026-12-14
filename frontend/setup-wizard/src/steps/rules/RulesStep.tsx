@@ -5,9 +5,10 @@
  */
 
 /**
- * The Rules step: the Rules card — how visitors are asked, the privacy signal, how long a choice lasts, what
- * withdrawing consent does, how long records are kept — with its origin and the actions that override or inherit
- * the whole card; the consent revision under it; and the "Built in" panel beside it, which follows the chosen model.
+ * The Rules step: the Rules card — how visitors are asked, which categories run before a choice under "Ask first",
+ * the privacy signal, how long a choice lasts, what withdrawing consent does, how long records are kept — with its
+ * origin and the actions that override or inherit the whole card; the consent revision under it; and the "Built in"
+ * panel beside it, which follows the chosen model and the categories it runs before a choice.
  *
  * Records are kept alike for every website, so away from the default scope that field shows its value and where it
  * is set, and cannot be changed.
@@ -27,9 +28,11 @@ import {
     useWizard,
     type SelectOption,
     type SettingBinding,
+    useDraftItem,
 } from '@hryvinskyi/admin-setup-wizard';
 import { cardOf, cardSpecOf } from '../../domain/card-ownership.ts';
 import { isConsentModel, meaningOf } from '../../domain/consent-model.ts';
+import { grantableCategories, grantedOf } from '../../domain/granted-before-decision.ts';
 import { CardField } from '../shared/CardField.tsx';
 import type { ConsentPlugin } from '../shared/plugin.ts';
 import { useCard } from '../shared/use-card.ts';
@@ -37,7 +40,15 @@ import { useDataFaults } from '../shared/use-data-faults.ts';
 import { RULES_STEP } from '../step-ids.ts';
 import { BuiltInPanel } from './BuiltInPanel.tsx';
 import { ConsentModelField } from './ConsentModelField.tsx';
-import { LIFETIME, MODEL, PRIVACY_SIGNAL, RELOAD_ON_WITHDRAW, RETENTION } from './rules-settings.ts';
+import { GrantedBeforeChoiceField } from './GrantedBeforeChoiceField.tsx';
+import {
+    GRANTED_BEFORE_DECISION,
+    LIFETIME,
+    MODEL,
+    PRIVACY_SIGNAL,
+    RELOAD_ON_WITHDRAW,
+    RETENTION,
+} from './rules-settings.ts';
 import { RevisionNotice } from './RevisionNotice.tsx';
 
 const RULES_CARD = cardSpecOf(RULES_STEP);
@@ -84,9 +95,14 @@ export function createRulesStep(plugin: ConsentPlugin): ComponentType {
         const lifetime = useSetting(LIFETIME);
         const reload = useSetting(RELOAD_ON_WITHDRAW);
         const retention = useSetting(RETENTION);
+        const grantedSetting = useSetting(GRANTED_BEFORE_DECISION);
+        const offered = grantableCategories(useDraftItem(plugin.categories).state);
+        const granted = grantedOf(textOf(grantedSetting.value), offered);
+        const names = granted.map((category) => (category.name === '' ? category.code : category.name)).join(', ');
         const chosen = textOf(model.value);
+        const meaning = isConsentModel(chosen) ? meaningOf(chosen, granted.length > 0) : null;
         return (
-            <Columns aside={<BuiltInPanel meaning={isConsentModel(chosen) ? meaningOf(chosen) : null} />}>
+            <Columns aside={<BuiltInPanel meaning={meaning} granted={names} />}>
                 <Card
                     icon="checklist"
                     title={t('cookie_consent.rules.card.title')}
@@ -95,7 +111,8 @@ export function createRulesStep(plugin: ConsentPlugin): ComponentType {
                     ) : undefined}
                 >
                     <p class="hui-muted">{t('cookie_consent.rules.card.subtitle')}</p>
-                    <ConsentModelField setting={model} />
+                    <ConsentModelField setting={model} chosen={meaning} granted={names} />
+                    {chosen === 'opt_in' ? <GrantedBeforeChoiceField setting={grantedSetting} offered={offered} /> : null}
                     <CardField
                         setting={signal}
                         label={t('cookie_consent.rules.signal.label')}
