@@ -167,7 +167,8 @@ export const STORAGE_KINDS = ['cookie', 'local_storage', 'session_storage', 'ind
 export const RULE_TARGETS = ['script_src', 'script_inline', 'embed_src'];
 
 /**
- * A policy from the vectors' policy shape: model, revision, lifetime, categories of code and essential flag
+ * A policy from the vectors' policy shape: model, revision, lifetime, categories of code and essential flag, and
+ * the codes granted before a decision when the policy names any
  *
  * @param {Record<string, unknown>} data
  * @returns {Policy}
@@ -179,7 +180,8 @@ export function policy(data) {
         lifetime: int(data, 'lifetime'),
         categories: records(data, 'categories').map(function (category) {
             return { code: string(category, 'code'), essential: bool(category, 'essential') };
-        })
+        }),
+        grantedBeforeDecision: 'grantedBeforeDecision' in data ? strings(data, 'grantedBeforeDecision') : []
     };
 }
 

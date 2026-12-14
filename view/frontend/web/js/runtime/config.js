@@ -399,6 +399,37 @@ parts['config'] = function (deps) {
     }
 
     /**
+     * The categories granted before a decision: distinct codes of the document's non-essential categories, in their
+     * display order; a document without the key grants none, as one printed before the key existed does
+     *
+     * @param {readonly PolicyCategory[]} policyCategories
+     * @returns {FieldReader<readonly string[]>}
+     */
+    function grantedCodes(policyCategories) {
+        return function (value, path) {
+            if (value === undefined) {
+                return freeze([]);
+            }
+            const optional = policyCategories.filter(function (category) {
+                return !category.essential;
+            }).map(function (category) {
+                return category.code;
+            });
+            let last = -1;
+
+            return freeze(list(value, path).map(function (code, index) {
+                const position = typeof code === 'string' ? optional.indexOf(code) : -1;
+                if (position <= last) {
+                    refuse(path + '[' + index + ']');
+                }
+                last = position;
+
+                return /** @type {string} */ (code);
+            }));
+        };
+    }
+
+    /**
      * The document's fields in the order they are checked; the addresses are judged against the origins once the
      * cookie is read
      *
@@ -408,6 +439,9 @@ parts['config'] = function (deps) {
      */
     function documentOf(raw, origins) {
         return record(function (at) {
+            /** @type {readonly PolicyCategory[]} the categories read first, which the granted codes are judged against */
+            let policyCategories = [];
+
             return {
                 v: at('v', oneOf(/** @type {const} */ ([2]))),
                 model: at('model', oneOf(MODELS)),
@@ -418,7 +452,8 @@ parts['config'] = function (deps) {
                 reloadOnWithdraw: at('reloadOnWithdraw', flag),
                 log: at('log', flag),
                 test: at('test', flag),
-                categories: at('categories', categories),
+                categories: policyCategories = at('categories', categories),
+                grantedBeforeDecision: at('grantedBeforeDecision', grantedCodes(policyCategories)),
                 cookie: at('cookie', cookie),
                 endpoints: at('endpoints', endpoints(address(origins, false))),
                 ui: at('ui', ui(address(origins, true))),

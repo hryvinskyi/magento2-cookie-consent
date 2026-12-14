@@ -25,7 +25,8 @@ export const POLICY = Object.freeze({
         Object.freeze({ code: 'preferences', essential: false }),
         Object.freeze({ code: 'statistics', essential: false }),
         Object.freeze({ code: 'marketing', essential: false })
-    ])
+    ]),
+    grantedBeforeDecision: Object.freeze([])
 });
 
 /**

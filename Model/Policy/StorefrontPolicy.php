@@ -115,7 +115,8 @@ class StorefrontPolicy implements
                 $content->getRevision(),
                 $content->getLifetime(),
                 $content->getCategories(),
-                $this->snapshots->withPolicy($storeId, $content)->getHash()
+                $this->snapshots->withPolicy($storeId, $content)->getHash(),
+                $content->getGrantedBeforeDecision()
             );
         } catch (SnapshotUnavailableException $e) {
             throw new PolicyUnavailableException(PolicyUnavailableReason::Snapshot, $storeId, $e);

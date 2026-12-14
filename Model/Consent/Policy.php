@@ -22,6 +22,9 @@ use Hryvinskyi\CookieConsent\Api\Exception\InvalidPolicyReason;
  *
  * Refused, in this order: a revision outside 1 to 999 999 999, a lifetime of zero or less, more than 32
  * categories, a code outside the grammar, a repeated code, no essential category, more than one.
+ *
+ * The categories granted before a decision keep only the active, non-essential codes the policy holds, in display
+ * order: a setting that names a category since deactivated or made essential grants nothing more.
  */
 class Policy implements PolicyInterface
 {
@@ -42,12 +45,18 @@ class Policy implements PolicyInterface
     private readonly string $essentialCode;
 
     /**
+     * @var list<string>
+     */
+    private readonly array $grantedBeforeDecision;
+
+    /**
      * @param CategoryCodeGrammarInterface $grammar
      * @param ConsentModel $model
      * @param int $revision
      * @param int $lifetime
      * @param list<PolicyCategoryInterface> $categories
      * @param string $hash
+     * @param list<string> $grantedBeforeDecision codes of categories allowed before a choice under opt-in
      * @throws InvalidPolicyException
      */
     public function __construct(
@@ -56,7 +65,8 @@ class Policy implements PolicyInterface
         private readonly int $revision,
         private readonly int $lifetime,
         private readonly array $categories,
-        private readonly string $hash = ''
+        private readonly string $hash = '',
+        array $grantedBeforeDecision = []
     ) {
         if ($revision < 1 || $revision > self::MAX_REVISION) {
             throw new InvalidPolicyException(InvalidPolicyReason::InvalidRevision);
@@ -93,6 +103,11 @@ class Policy implements PolicyInterface
 
         $this->codes = $codes;
         $this->essentialCode = $essential[0];
+        $this->grantedBeforeDecision = array_values(array_filter(
+            $codes,
+            static fn (string $code): bool => $code !== $essential[0]
+                && in_array($code, $grantedBeforeDecision, true)
+        ));
     }
 
     /**
@@ -141,6 +156,33 @@ class Policy implements PolicyInterface
     public function getEssentialCode(): string
     {
         return $this->essentialCode;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getGrantedBeforeDecision(): array
+    {
+        return $this->grantedBeforeDecision;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function allowedBeforeDecision(bool $privacySignal): array
+    {
+        if ($privacySignal) {
+            return [$this->essentialCode];
+        }
+        if ($this->model->grantsBeforeDecision()) {
+            return $this->codes;
+        }
+
+        return array_values(array_filter(
+            $this->codes,
+            fn (string $code): bool => $code === $this->essentialCode
+                || in_array($code, $this->grantedBeforeDecision, true)
+        ));
     }
 
     /**

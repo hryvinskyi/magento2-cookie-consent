@@ -46,6 +46,15 @@ expect it.
                     <comment>Opt-in is what EU and UK law expects. Under the other two, optional categories are on until a visitor refuses them.</comment>
                     <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\ConsentModels</source_model>
                 </field>
+                <field id="granted_before_decision" translate="label comment" type="multiselect" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>On Before a Choice</label>
+                    <comment>Under opt-in, these categories run for a visitor who has not chosen yet. “Reject all”, a choice without them or a respected privacy signal turns them off. Select a category only where the law allows it without consent. The essential category is always on.</comment>
+                    <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\Categories</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="model">opt_in</field>
+                    </depends>
+                </field>
                 <field id="lifetime_days" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>A Choice Lasts</label>
                     <source_model>Hryvinskyi\CookieConsent\Model\Config\Source\LifetimeChoices</source_model>

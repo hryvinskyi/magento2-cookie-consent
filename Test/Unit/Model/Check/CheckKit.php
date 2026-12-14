@@ -97,7 +97,11 @@ class CheckKit
     /** @var ReportReader */
     public ReportReader $reader;
 
-    public function __construct(bool $rulesUnreadable = false)
+    /**
+     * @param bool $rulesUnreadable
+     * @param list<string> $grantedBeforeDecision the categories the store's policy grants before a decision
+     */
+    public function __construct(bool $rulesUnreadable = false, array $grantedBeforeDecision = [])
     {
         $this->runs = new CheckRunStoreFake();
         $this->clock = new ClockFake();
@@ -114,7 +118,9 @@ class CheckKit
                 $categories->create('necessary', true, 'Necessary', ''),
                 $categories->create('statistics', false, 'Statistics', ''),
                 $categories->create('marketing', false, 'Marketing', ''),
-            ]
+            ],
+            '',
+            $grantedBeforeDecision
         ));
         $this->classifier = new CheckClassifier(
             new DeclaredMatcherFake([

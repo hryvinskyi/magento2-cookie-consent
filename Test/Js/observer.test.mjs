@@ -764,7 +764,8 @@ describe('observer part, when the names were set', function () {
             Object.freeze({ code: 'necessary', essential: true }),
             Object.freeze({ code: 'statistics', essential: false }),
             Object.freeze({ code: 'marketing', essential: false })
-        ])
+        ]),
+        grantedBeforeDecision: Object.freeze([])
     });
 
     /**

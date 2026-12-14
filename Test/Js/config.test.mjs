@@ -53,6 +53,16 @@ describe('config part: the runtime config document', function () {
         });
     });
 
+    it('reads a document printed before the granted key existed as granting nothing', function () {
+        const printedBefore = Object.fromEntries(Object.entries(canonical).filter(function ([key]) {
+            return key !== 'grantedBeforeDecision';
+        }));
+        const result = config.parse(printedBefore, options);
+
+        assert.equal(result.ok, true);
+        assert.deepEqual(result.ok ? [...result.config.grantedBeforeDecision] : null, []);
+    });
+
     it('returns a config frozen all the way down, the part slices included', function () {
         const result = config.parse(canonical, options);
 

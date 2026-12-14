@@ -20,14 +20,17 @@ use Hryvinskyi\CookieConsent\Api\PolicyFactoryInterface;
  * A policy's content as plain data, and the policy that plain data holds
  *
  * The shape: `{"model":"opt_in","revision":7,"lifetime":31536000,"categories":[{"code":"necessary",
- * "essential":true,"name":"…","description":"…"}]}`, the categories in display order. It is the policy's section
- * of a snapshot and the body of the cached policy. Data read back is parsed, never cast: anything that is not
- * exactly that shape — a key missing or added, a value of another type — or that does not make a valid policy
- * reads as nothing.
+ * "essential":true,"name":"…","description":"…"}]}`, the categories in display order, and
+ * `"granted_before_decision":["statistics"]` only when the policy grants a category before a decision, so a policy
+ * without one keeps the content, and the hash, it had before the key existed. It is the policy's section of a
+ * snapshot and the body of the cached policy. Data read back is parsed, never cast: anything that is not exactly that
+ * shape — a key missing or added, a value of another type, an empty or repeated list of codes — or that does not make
+ * a valid policy reads as nothing.
  */
 class PolicyFields
 {
     private const KEYS = ['categories', 'lifetime', 'model', 'revision'];
+    private const GRANTED_KEY = 'granted_before_decision';
     private const CATEGORY_KEYS = ['code', 'description', 'essential', 'name'];
 
     /**
@@ -45,7 +48,8 @@ class PolicyFields
      *
      * @param PolicyInterface $policy
      * @return array{model: string, revision: int, lifetime: int,
-     *     categories: list<array{code: string, essential: bool, name: string, description: string}>}
+     *     categories: list<array{code: string, essential: bool, name: string, description: string}>,
+     *     granted_before_decision?: non-empty-list<string>}
      */
     public function write(PolicyInterface $policy): array
     {
@@ -59,12 +63,18 @@ class PolicyFields
             ];
         }
 
-        return [
+        $fields = [
             'model' => $policy->getModel()->value,
             'revision' => $policy->getRevision(),
             'lifetime' => $policy->getLifetime(),
             'categories' => $categories,
         ];
+        $granted = $policy->getGrantedBeforeDecision();
+        if ($granted !== []) {
+            $fields[self::GRANTED_KEY] = $granted;
+        }
+
+        return $fields;
     }
 
     /**
@@ -76,7 +86,15 @@ class PolicyFields
      */
     public function read(mixed $data, string $hash): ?PolicyInterface
     {
-        if (!is_array($data) || !$this->hasExactly($data, self::KEYS)) {
+        if (!is_array($data)) {
+            return null;
+        }
+        $granted = [];
+        if (array_key_exists(self::GRANTED_KEY, $data)) {
+            $granted = $this->codes($data[self::GRANTED_KEY]);
+            unset($data[self::GRANTED_KEY]);
+        }
+        if ($granted === null || !$this->hasExactly($data, self::KEYS)) {
             return null;
         }
 
@@ -100,10 +118,34 @@ class PolicyFields
                 $categories[] = $read;
             }
 
-            return $this->policies->create($model, $revision, $lifetime, $categories, $hash);
+            $policy = $this->policies->create($model, $revision, $lifetime, $categories, $hash, $granted);
         } catch (InvalidPolicyException) {
             return null;
         }
+
+        return $policy->getGrantedBeforeDecision() === $granted ? $policy : null;
+    }
+
+    /**
+     * The codes a stored list holds; null for anything but a non-empty list of distinct strings
+     *
+     * @param mixed $data
+     * @return list<string>|null
+     */
+    private function codes(mixed $data): ?array
+    {
+        if (!is_array($data) || $data === [] || !array_is_list($data)) {
+            return null;
+        }
+        $codes = [];
+        foreach ($data as $code) {
+            if (!is_string($code) || in_array($code, $codes, true)) {
+                return null;
+            }
+            $codes[] = $code;
+        }
+
+        return $codes;
     }
 
     /**

@@ -53,7 +53,7 @@ parts['consent'] = function () {
         'banner', 'preferences', 'declaration', 'embed', 'signal', 'api'
     ]));
 
-    /** Whether an undecided visitor without a privacy signal is granted every category */
+    /** Whether an undecided visitor without a privacy signal is granted every category, not only those granted before a decision */
     const GRANTS_BEFORE_DECISION = Object.freeze({ opt_in: false, opt_out: true, notice: true });
 
     /**
@@ -285,6 +285,25 @@ parts['consent'] = function () {
     }
 
     /**
+     * What an undecided visitor is allowed: the essential code only under a privacy signal; every code under a
+     * model that grants before a decision; under opt-in, the essential code and the categories granted before a
+     * decision
+     *
+     * @param {Policy} policy
+     * @param {boolean} privacySignal
+     * @returns {readonly string[]}
+     */
+    function beforeDecision(policy, privacySignal) {
+        if (privacySignal) {
+            return withEssential(policy, []);
+        }
+
+        return GRANTS_BEFORE_DECISION[policy.model]
+            ? policyCodes(policy, everyCategory)
+            : withEssential(policy, policy.grantedBeforeDecision);
+    }
+
+    /**
      * Whether the policy accepts the state now: decided under its revision, not too far ahead of the clock and
      * younger than its lifetime
      *
@@ -302,8 +321,8 @@ parts['consent'] = function () {
 
     /**
      * The state as it applies now: a state the policy accepts allows its granted codes the policy still holds
-     * and the essential one; otherwise the visitor is undecided, allowed the essential code only under a privacy
-     * signal or an opt-in model and every code otherwise, with no id, method or time whatever the cookie said
+     * and the essential one; otherwise the visitor is undecided, allowed what the policy allows before a decision,
+     * with no id, method or time whatever the cookie said
      *
      * @param {Policy} policy
      * @param {ConsentState} state
@@ -313,11 +332,9 @@ parts['consent'] = function () {
      */
     function judge(policy, state, now, privacySignal) {
         if (!state.decided || !validates(policy, state, now)) {
-            const everything = !privacySignal && GRANTS_BEFORE_DECISION[policy.model];
-
             return Object.freeze({
                 decided: /** @type {const} */ (false),
-                allowed: everything ? policyCodes(policy, everyCategory) : withEssential(policy, []),
+                allowed: beforeDecision(policy, privacySignal),
                 id: null,
                 method: null,
                 decidedAt: null

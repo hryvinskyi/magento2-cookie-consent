@@ -19,8 +19,9 @@ use Hryvinskyi\CookieConsent\Model\Check\OptionalNames;
 use Hryvinskyi\CookieConsent\Model\Check\UncoveredHosts;
 
 /**
- * Before a choice, only necessary names are set: on no page the agent visited before a choice, and in no cookie the
- * server's fresh-visitor fetch was sent, is there a name that needs consent
+ * Before a choice, only necessary names and names of the categories the store grants before a decision are set: on
+ * no page the agent visited before a choice, and in no cookie the server's fresh-visitor fetch was sent, is there
+ * another name that needs consent
  *
  * The server's fetch is how an `HttpOnly` cookie, which the agent cannot read, is seen at all. When it fails it
  * names the names (`names`, with `undeclared` and `http_only` among them), the pages they were on, and the
@@ -62,7 +63,7 @@ class BeforeVerdict implements CheckVerdictInterface
         if ($reports === [] && $served === []) {
             return $this->results->notRun();
         }
-        $seen = $this->optionalNames->across($run->getStoreId(), $reports);
+        $seen = $this->optionalNames->heldBackAcross($run->getStoreId(), $reports);
         $names = array_flip($seen['names']);
         $undeclared = array_flip($seen['undeclared']);
         $pages = array_flip($seen['pages']);
@@ -72,7 +73,7 @@ class BeforeVerdict implements CheckVerdictInterface
             $checked[$page['page']] = true;
             foreach ($page['cookies'] as $cookie) {
                 $class = $this->classifier->classify($run->getStoreId(), $cookie['name'], StorageKind::Cookie);
-                if (!$class->needsConsent()) {
+                if (!$class->heldBackBeforeDecision()) {
                     continue;
                 }
                 $names[$cookie['name']] = true;

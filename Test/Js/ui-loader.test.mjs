@@ -92,7 +92,7 @@ function loaderOver(answer) {
         logger: logger,
         kernel: fakeKernel(),
         ui: loader,
-        policy: { model: 'opt_in', revision: 7, lifetime: 31536000, categories: [] },
+        policy: { model: 'opt_in', revision: 7, lifetime: 31536000, categories: [], grantedBeforeDecision: [] },
         sources: loadPart('consent')()
     });
 

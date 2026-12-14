@@ -294,7 +294,9 @@ class Vectors
             ConsentModel::from(self::string($policy, 'model')),
             self::int($policy, 'revision'),
             self::int($policy, 'lifetime'),
-            $built
+            $built,
+            '',
+            array_key_exists('grantedBeforeDecision', $policy) ? self::strings($policy, 'grantedBeforeDecision') : []
         );
     }
 

@@ -25,8 +25,9 @@ class PolicyFactoryFake implements PolicyFactoryInterface
         int $revision,
         int $lifetime,
         array $categories,
-        string $hash = ''
+        string $hash = '',
+        array $grantedBeforeDecision = []
     ): PolicyInterface {
-        return new Policy(new CategoryCodeGrammar(), $model, $revision, $lifetime, $categories, $hash);
+        return new Policy(new CategoryCodeGrammar(), $model, $revision, $lifetime, $categories, $hash, $grantedBeforeDecision);
     }
 }

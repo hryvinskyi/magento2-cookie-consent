@@ -34,7 +34,8 @@ class PolicyFactoryAdapter implements PolicyFactoryInterface
         int $revision,
         int $lifetime,
         array $categories,
-        string $hash = ''
+        string $hash = '',
+        array $grantedBeforeDecision = []
     ): PolicyInterface {
         return $this->generated->create([
             'model' => $model,
@@ -42,6 +43,7 @@ class PolicyFactoryAdapter implements PolicyFactoryInterface
             'lifetime' => $lifetime,
             'categories' => $categories,
             'hash' => $hash,
+            'grantedBeforeDecision' => $grantedBeforeDecision,
         ]);
     }
 }

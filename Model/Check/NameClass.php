@@ -22,6 +22,9 @@ enum NameClass: string
     /** A declared tracker of the essential category, or one of the module's consent cookies */
     case Necessary = 'necessary';
 
+    /** A declared tracker of a category the store allows before a choice */
+    case GrantedBeforeDecision = 'granted_before_decision';
+
     /** A declared tracker of any other category */
     case Optional = 'optional';
 
@@ -29,11 +32,21 @@ enum NameClass: string
     case Undeclared = 'undeclared';
 
     /**
-     * Whether a name of this class must not be set without consent
+     * Whether a name of this class must not be set once the visitor refuses its category
      *
      * @return bool
      */
     public function needsConsent(): bool
+    {
+        return $this === self::GrantedBeforeDecision || $this === self::Optional || $this === self::Undeclared;
+    }
+
+    /**
+     * Whether a name of this class must not be set before the visitor chooses
+     *
+     * @return bool
+     */
+    public function heldBackBeforeDecision(): bool
     {
         return $this === self::Optional || $this === self::Undeclared;
     }

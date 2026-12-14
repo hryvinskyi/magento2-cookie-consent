@@ -103,6 +103,20 @@ class StorefrontPolicyTest extends TestCase
         self::assertStringContainsString('"name":"Name of statistics"', $snapshot->getDocument());
     }
 
+    public function testTheCategoriesTheSettingGrantsBeforeADecisionReachThePolicyAndItsHashAndSurviveTheCache(): void
+    {
+        $without = $this->reader()->forStore(self::STORE)->getHash();
+        $this->settings->grantedBeforeDecision = ['statistics'];
+        $this->cache->entries = [];
+
+        $built = $this->reader()->forStore(self::STORE);
+        $cached = $this->reader()->forStore(self::STORE);
+
+        self::assertSame(['statistics'], $built->getGrantedBeforeDecision());
+        self::assertSame(['statistics'], $cached->getGrantedBeforeDecision());
+        self::assertNotSame($without, $built->getHash());
+    }
+
     public function testAnotherWordingHasAnotherHash(): void
     {
         $before = $this->reader()->forStore(self::STORE)->getHash();
@@ -378,7 +392,8 @@ class StorefrontPolicyTest extends TestCase
             $this->settings,
             $this->revision,
             $this->categories,
-            new PolicyFactoryFake()
+            new PolicyFactoryFake(),
+            $this->settings
         );
     }
 

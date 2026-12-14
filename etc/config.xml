@@ -16,6 +16,7 @@
             </general>
             <consent>
                 <model>opt_in</model>
+                <granted_before_decision></granted_before_decision>
                 <lifetime_days>365</lifetime_days>
                 <privacy_signal>1</privacy_signal>
                 <reload_on_withdraw>1</reload_on_withdraw>

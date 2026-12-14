@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Config;
 
 use Hryvinskyi\CookieConsent\Api\ConsentSettingsInterface;
+use Hryvinskyi\CookieConsent\Api\GrantedBeforeDecisionSettingsInterface;
 use Hryvinskyi\CookieConsent\Api\Data\ConsentModel;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
@@ -17,10 +18,11 @@ use Magento\Store\Model\ScopeInterface;
 /**
  * Reads the consent settings of a store view from the configuration, defending against values no form checked
  */
-class ConsentSettings implements ConsentSettingsInterface
+class ConsentSettings implements ConsentSettingsInterface, GrantedBeforeDecisionSettingsInterface
 {
     public const XML_PATH_ENABLED = 'hryvinskyi_cookie_consent/general/enabled';
     public const XML_PATH_MODEL = 'hryvinskyi_cookie_consent/consent/model';
+    public const XML_PATH_GRANTED_BEFORE_DECISION = 'hryvinskyi_cookie_consent/consent/granted_before_decision';
     public const XML_PATH_LIFETIME_DAYS = 'hryvinskyi_cookie_consent/consent/lifetime_days';
     public const XML_PATH_PRIVACY_SIGNAL = 'hryvinskyi_cookie_consent/consent/privacy_signal';
     public const XML_PATH_RELOAD_ON_WITHDRAW = 'hryvinskyi_cookie_consent/consent/reload_on_withdraw';
@@ -53,6 +55,22 @@ class ConsentSettings implements ConsentSettingsInterface
         $value = $this->value(self::XML_PATH_MODEL, $storeId);
 
         return (is_string($value) ? ConsentModel::tryFrom(trim($value)) : null) ?? ConsentModel::OptIn;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getGrantedBeforeDecision(int $storeId): array
+    {
+        $value = $this->value(self::XML_PATH_GRANTED_BEFORE_DECISION, $storeId);
+        if (!is_string($value)) {
+            return [];
+        }
+
+        return array_values(array_unique(array_filter(
+            array_map('trim', explode(',', $value)),
+            static fn (string $code): bool => $code !== ''
+        )));
     }
 
     /**

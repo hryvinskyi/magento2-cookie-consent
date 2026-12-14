@@ -49,6 +49,21 @@ class PolicyTest extends TestCase
         self::assertFalse($policy->hasCode('advertising'));
     }
 
+    public function testItGrantsBeforeADecisionOnlyItsOwnOptionalCategoriesInDisplayOrder(): void
+    {
+        $policy = new Policy(
+            new CategoryCodeGrammar(),
+            ConsentModel::OptIn,
+            7,
+            self::LIFETIME,
+            $this->categories([['necessary', true], ['statistics', false], ['marketing', false]]),
+            '',
+            ['marketing', 'necessary', 'advertising', 'statistics']
+        );
+
+        self::assertSame(['statistics', 'marketing'], $policy->getGrantedBeforeDecision());
+    }
+
     public function testItsHashIsEmptyUntilGiven(): void
     {
         self::assertSame('', $this->policy([['necessary', true]])->getHash());

@@ -39,6 +39,7 @@ use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimeAddressesFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Model\Runtime\Fake\RuntimePartFake;
 use Hryvinskyi\CookieConsent\Test\Unit\Vector\Vectors;
 use Magento\Framework\Serialize\Serializer\JsonHexTag;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -61,9 +62,12 @@ class SettingsDocumentTest extends TestCase
         'config', 'consent', 'logger', 'clock', 'id', 'cookie-jar', 'page', 'signals', 'pending-receipts', 'kernel',
     ];
 
-    public function testTheDocumentBuiltFromTheVectorsValuesIsTheVectorsDocument(): void
+    /**
+     * @param array<array-key, mixed> $expected
+     */
+    #[DataProvider('vectorDocuments')]
+    public function testTheDocumentBuiltFromTheVectorsValuesIsTheVectorsDocument(array $expected): void
     {
-        $expected = Vectors::map(Vectors::load('config')['document'] ?? null, 'document');
         $parts = Vectors::map($expected['parts'] ?? null, 'document.parts');
         $items = [];
         $order = 1;
@@ -243,6 +247,27 @@ class SettingsDocumentTest extends TestCase
     }
 
     /**
+     * The vectors' canonical document, and the accepted one that grants a category before a decision
+     *
+     * @return array<string, array{0: array<array-key, mixed>}>
+     */
+    public static function vectorDocuments(): array
+    {
+        $vectors = Vectors::load('config');
+        $granting = [];
+        foreach (Vectors::records($vectors, 'accepted') as $vector) {
+            if (Vectors::string($vector, 'change') === 'statistics granted before a decision') {
+                $granting = Vectors::map($vector['document'] ?? null, 'document');
+            }
+        }
+
+        return [
+            'the canonical document' => [Vectors::map($vectors['document'] ?? null, 'document')],
+            'a document granting statistics before a decision' => [$granting],
+        ];
+    }
+
+    /**
      * A document built from the values of an expected document and the given pool items
      *
      * @param array<array-key, mixed> $expected
@@ -266,7 +291,8 @@ class SettingsDocumentTest extends TestCase
             $policy->getRevision(),
             $policy->getLifetime(),
             $policy->getCategories(),
-            Vectors::string($expected, 'policyHash')
+            Vectors::string($expected, 'policyHash'),
+            $policy->getGrantedBeforeDecision()
         );
         $cookie = Vectors::map($expected['cookie'] ?? null, 'cookie');
         $endpoints = Vectors::map($expected['endpoints'] ?? null, 'endpoints');

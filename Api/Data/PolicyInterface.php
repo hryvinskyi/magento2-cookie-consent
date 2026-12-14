@@ -62,6 +62,27 @@ interface PolicyInterface
     public function getEssentialCode(): string;
 
     /**
+     * The codes of the categories the store allows a visitor who has not chosen yet, besides the essential one
+     *
+     * Active, non-essential codes only, in display order. They apply under the opt-in model; the other models allow
+     * every category before a choice anyway. "Reject all" and a privacy signal the store respects refuse them.
+     *
+     * @return list<string>
+     */
+    public function getGrantedBeforeDecision(): array;
+
+    /**
+     * The codes a visitor who has not chosen yet is allowed, in display order, the essential one always among them
+     *
+     * Under a privacy signal the store respects, the essential code only. Otherwise every code under a model that
+     * grants before a decision, and the essential code with the categories granted before a decision under opt-in.
+     *
+     * @param bool $privacySignal whether the visitor sends a privacy signal the store respects
+     * @return list<string>
+     */
+    public function allowedBeforeDecision(bool $privacySignal): array;
+
+    /**
      * The fingerprint of the policy content; empty until a snapshot gives it one
      *
      * @return string

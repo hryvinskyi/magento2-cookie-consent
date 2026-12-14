@@ -63,6 +63,36 @@ class OptionalNames
      */
     public function across(int $storeId, array $reports): array
     {
+        return $this->collect($storeId, $reports, static fn (NameClass $class): bool => $class->needsConsent());
+    }
+
+    /**
+     * Every name across reports that must not be set before a choice, which of them no tracker declares, and the
+     * pages they were on; a name of a category the store grants before a decision is not among them
+     *
+     * @param int $storeId
+     * @param list<CheckObservation> $reports
+     * @return OptionalSighting
+     */
+    public function heldBackAcross(int $storeId, array $reports): array
+    {
+        return $this->collect(
+            $storeId,
+            $reports,
+            static fn (NameClass $class): bool => $class->heldBackBeforeDecision()
+        );
+    }
+
+    /**
+     * The names across reports whose class the predicate keeps, which of them no tracker declares, and their pages
+     *
+     * @param int $storeId
+     * @param list<CheckObservation> $reports
+     * @param callable(NameClass): bool $keeps
+     * @return OptionalSighting
+     */
+    private function collect(int $storeId, array $reports, callable $keeps): array
+    {
         $names = [];
         $undeclared = [];
         $pages = [];
@@ -70,7 +100,7 @@ class OptionalNames
             foreach (self::KINDS as $list => $kind) {
                 foreach ($report[$list] as $name) {
                     $class = $this->classifier->classify($storeId, $name, $kind);
-                    if (!$class->needsConsent()) {
+                    if (!$keeps($class)) {
                         continue;
                     }
                     $names[$name] = $name;

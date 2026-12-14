@@ -96,6 +96,7 @@ class SettingsDocument implements SettingsDocumentInterface
             'log' => $this->developerSettings->logsToConsole(),
             'test' => $test,
             'categories' => $categories,
+            'grantedBeforeDecision' => $policy->getGrantedBeforeDecision(),
             'cookie' => [
                 'name' => $cookie->getName(),
                 'path' => $cookie->getPath(),

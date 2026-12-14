@@ -10,12 +10,13 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Test\Unit\Fake;
 
 use Hryvinskyi\CookieConsent\Api\ConsentSettingsInterface;
+use Hryvinskyi\CookieConsent\Api\GrantedBeforeDecisionSettingsInterface;
 use Hryvinskyi\CookieConsent\Api\Data\ConsentModel;
 
 /**
  * Settings that are the same for every store, and the number of times each was read
  */
-class ConsentSettingsFake implements ConsentSettingsInterface
+class ConsentSettingsFake implements ConsentSettingsInterface, GrantedBeforeDecisionSettingsInterface
 {
     /**
      * @var int
@@ -34,7 +35,9 @@ class ConsentSettingsFake implements ConsentSettingsInterface
         public ConsentModel $model = ConsentModel::OptIn,
         public int $lifetime = 31536000,
         public bool $privacySignal = true,
-        public bool $reloadOnWithdraw = true
+        public bool $reloadOnWithdraw = true,
+        /** @var list<string> */
+        public array $grantedBeforeDecision = []
     ) {
     }
 
@@ -50,6 +53,13 @@ class ConsentSettingsFake implements ConsentSettingsInterface
         ++$this->reads;
 
         return $this->model;
+    }
+
+    public function getGrantedBeforeDecision(int $storeId): array
+    {
+        ++$this->reads;
+
+        return $this->grantedBeforeDecision;
     }
 
     public function getLifetime(int $storeId): int

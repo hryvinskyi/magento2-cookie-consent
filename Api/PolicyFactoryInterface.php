@@ -29,6 +29,7 @@ interface PolicyFactoryInterface
      * @param int $lifetime seconds, above zero
      * @param list<PolicyCategoryInterface> $categories the active categories in display order
      * @param string $hash
+     * @param list<string> $grantedBeforeDecision codes of categories allowed before a choice under opt-in
      * @return PolicyInterface
      * @throws InvalidPolicyException
      */
@@ -37,6 +38,7 @@ interface PolicyFactoryInterface
         int $revision,
         int $lifetime,
         array $categories,
-        string $hash = ''
+        string $hash = '',
+        array $grantedBeforeDecision = []
     ): PolicyInterface;
 }

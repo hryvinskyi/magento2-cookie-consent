@@ -41,6 +41,20 @@ class PolicyDocumentTest extends TestCase
         self::assertSame(self::HASH, $read->getHash());
     }
 
+    public function testAPolicyGrantingACategoryBeforeADecisionReadsBackGrantingIt(): void
+    {
+        $categories = new PolicyCategoryFactoryFake();
+        $policy = (new PolicyFactoryFake())->create(ConsentModel::OptIn, 7, 86400, [
+            $categories->create('necessary', true, 'Necessary', ''),
+            $categories->create('statistics', false, 'Statistics', ''),
+        ], self::HASH, ['statistics']);
+
+        $document = $this->document()->write($policy);
+        self::assertIsString($document);
+
+        self::assertSame(['statistics'], $this->document()->read($document)?->getGrantedBeforeDecision());
+    }
+
     public function testAPolicyWithoutAHashIsNotWritten(): void
     {
         self::assertNull($this->document()->write($this->policy(ConsentModel::OptIn, 1, 60, '')));
@@ -94,6 +108,10 @@ class PolicyDocumentTest extends TestCase
     {
         $valid = self::valid();
         $category = ['code' => 'necessary', 'essential' => true, 'name' => 'Necessary', 'description' => ''];
+        $granting = ['categories' => [
+            $category,
+            ['code' => 'statistics', 'essential' => false, 'name' => 'Statistics', 'description' => ''],
+        ]] + $valid;
 
         return [
             'not JSON' => ['{"v":1,'],
@@ -134,6 +152,16 @@ class PolicyDocumentTest extends TestCase
                 self::json(['categories' => [['essential' => false] + $category]] + $valid),
             ],
             'a revision of zero' => [self::json(['revision' => 0] + $valid)],
+            'a granted list that is not a list' => [self::json(['granted_before_decision' => 'statistics'] + $granting)],
+            'an empty granted list' => [self::json(['granted_before_decision' => []] + $granting)],
+            'a granted code repeated' => [
+                self::json(['granted_before_decision' => ['statistics', 'statistics']] + $granting),
+            ],
+            'a granted code that is not text' => [self::json(['granted_before_decision' => [5]] + $granting)],
+            'a granted code the policy does not hold' => [
+                self::json(['granted_before_decision' => ['marketing']] + $granting),
+            ],
+            'the essential category granted' => [self::json(['granted_before_decision' => ['necessary']] + $granting)],
             'nested too deep' => [self::json(['categories' => [['name' => ['deep' => ['x']]] + $category]] + $valid)],
         ];
     }
@@ -141,6 +169,13 @@ class PolicyDocumentTest extends TestCase
     public function testTheValidFixtureOfTheMalformedCasesReads(): void
     {
         self::assertNotNull($this->document()->read(self::json(self::valid())));
+        self::assertNotNull($this->document()->read(self::json([
+            'categories' => [
+                ['code' => 'necessary', 'essential' => true, 'name' => 'Necessary', 'description' => ''],
+                ['code' => 'statistics', 'essential' => false, 'name' => 'Statistics', 'description' => ''],
+            ],
+            'granted_before_decision' => ['statistics'],
+        ] + self::valid())));
     }
 
     /**

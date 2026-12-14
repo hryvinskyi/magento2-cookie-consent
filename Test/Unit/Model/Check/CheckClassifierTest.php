@@ -45,6 +45,20 @@ class CheckClassifierTest extends TestCase
         self::assertTrue(NameClass::Optional->needsConsent());
     }
 
+    public function testANameOfACategoryGrantedBeforeADecisionMayBeSetBeforeAChoiceButNotAfterARefusal(): void
+    {
+        $class = (new CheckKit(false, ['statistics']))->classifier->classify(
+            CheckKit::STORE_ID,
+            '_stat_id',
+            StorageKind::Cookie
+        );
+
+        self::assertSame(NameClass::GrantedBeforeDecision, $class);
+        self::assertFalse($class->heldBackBeforeDecision());
+        self::assertTrue($class->needsConsent());
+        self::assertTrue(NameClass::Optional->heldBackBeforeDecision());
+    }
+
     public function testAnUndeclaredNameIsOptionalAndMarkedAsNotDeclared(): void
     {
         self::assertSame(NameClass::Undeclared, $this->classify('_track_id', StorageKind::Cookie));

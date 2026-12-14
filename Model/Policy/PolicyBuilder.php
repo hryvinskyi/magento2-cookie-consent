@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\CookieConsent\Model\Policy;
 
 use Hryvinskyi\CookieConsent\Api\ConsentSettingsInterface;
+use Hryvinskyi\CookieConsent\Api\GrantedBeforeDecisionSettingsInterface;
 use Hryvinskyi\CookieConsent\Api\Data\PolicyInterface;
 use Hryvinskyi\CookieConsent\Api\Exception\InvalidPolicyException;
 use Hryvinskyi\CookieConsent\Api\Exception\PolicyUnavailableException;
@@ -35,13 +36,15 @@ class PolicyBuilder implements PolicyBuilderInterface
      * @param PolicyRevisionInterface $revision
      * @param StoreCategoriesInterface $categories
      * @param PolicyFactoryInterface $policies
+     * @param GrantedBeforeDecisionSettingsInterface $grantedBeforeDecision
      */
     public function __construct(
         private readonly StorefrontStoresInterface $stores,
         private readonly ConsentSettingsInterface $settings,
         private readonly PolicyRevisionInterface $revision,
         private readonly StoreCategoriesInterface $categories,
-        private readonly PolicyFactoryInterface $policies
+        private readonly PolicyFactoryInterface $policies,
+        private readonly GrantedBeforeDecisionSettingsInterface $grantedBeforeDecision
     ) {
     }
 
@@ -59,7 +62,9 @@ class PolicyBuilder implements PolicyBuilderInterface
                 $this->settings->getModel($storeId),
                 $this->revision->current(),
                 $this->settings->getLifetime($storeId),
-                $this->categories->forStore($storeId)
+                $this->categories->forStore($storeId),
+                '',
+                $this->grantedBeforeDecision->getGrantedBeforeDecision($storeId)
             );
         } catch (StoreEnvironmentException $e) {
             throw new PolicyUnavailableException(PolicyUnavailableReason::StoreEnvironment, $storeId, $e);

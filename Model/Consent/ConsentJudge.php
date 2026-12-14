@@ -40,7 +40,7 @@ class ConsentJudge implements ConsentJudgeInterface
         $method = $state->getMethod();
         $decidedAt = $state->getDecidedAt();
         if ($id === null || $method === null || $decidedAt === null || !$policy->validates($state, $now)) {
-            return $this->consents->undecided($this->beforeDecision($policy, $privacySignal));
+            return $this->consents->undecided($policy->allowedBeforeDecision($privacySignal));
         }
 
         $granted = [...$state->getGrantedCodes(), $policy->getEssentialCode()];
@@ -50,21 +50,5 @@ class ConsentJudge implements ConsentJudgeInterface
         ));
 
         return $this->consents->decided($allowed, $id, $method, $decidedAt);
-    }
-
-    /**
-     * What an undecided visitor is allowed
-     *
-     * @param PolicyInterface $policy
-     * @param bool $privacySignal
-     * @return list<string>
-     */
-    private function beforeDecision(PolicyInterface $policy, bool $privacySignal): array
-    {
-        if ($privacySignal || !$policy->getModel()->grantsBeforeDecision()) {
-            return [$policy->getEssentialCode()];
-        }
-
-        return $policy->getCodes();
     }
 }

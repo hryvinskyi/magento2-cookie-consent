@@ -156,6 +156,8 @@
     </type>
     <preference for="Hryvinskyi\CookieConsent\Api\ConsentSettingsInterface"
                 type="Hryvinskyi\CookieConsent\Model\Config\ConsentSettings"/>
+    <preference for="Hryvinskyi\CookieConsent\Api\GrantedBeforeDecisionSettingsInterface"
+                type="Hryvinskyi\CookieConsent\Model\Config\ConsentSettings"/>
     <preference for="Hryvinskyi\CookieConsent\Api\StorefrontPolicyInterface"
                 type="Hryvinskyi\CookieConsent\Model\Policy\StorefrontPolicy"/>
     <preference for="Hryvinskyi\CookieConsent\Model\Policy\PolicyBuilderInterface"

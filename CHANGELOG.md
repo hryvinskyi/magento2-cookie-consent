@@ -5,6 +5,29 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-14
+
+### Added
+- **On Before a Choice** (`consent/granted_before_decision`, default, website and store view scope): under the opt-in
+  model, the categories selected there are allowed for a visitor who has not chosen yet. "Reject all", a choice that
+  leaves them out and a privacy signal the store respects refuse them as before. The essential category is always on,
+  and a selected category that is inactive or essential grants nothing more. Nothing is selected by default, so a store
+  that does not set it behaves as before.
+- `Api\Data\PolicyInterface::getGrantedBeforeDecision()` and `allowedBeforeDecision(bool $privacySignal)`, and an
+  optional `$grantedBeforeDecision` argument of `Api\PolicyFactoryInterface::create()`. The setting is read through
+  the new `Api\GrantedBeforeDecisionSettingsInterface`; `Api\ConsentSettingsInterface` is unchanged.
+- The runtime settings document carries `grantedBeforeDecision`, and `Policy` in `published.d.ts` has the field. A
+  document printed before the field existed, such as a page still in the full-page cache, reads as granting nothing.
+  Consent Mode and the other signals follow the consent in force, so a category granted before a choice is reported
+  as granted until the visitor refuses it.
+
+### Changed
+- A policy that grants a category before a decision writes `granted_before_decision` into its snapshot, so the
+  snapshot, and the policy hash every consent record names, changes when the selection changes. A policy that grants
+  none writes the same snapshot as before.
+- The storefront check's *Before a choice* passes with names of the categories granted before a decision, and its
+  *After "Reject all"* still fails while any of them stays set.
+
 ## [1.4.0] - 2026-12-10
 
 ### Changed

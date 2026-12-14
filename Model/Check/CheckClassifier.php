@@ -16,16 +16,17 @@ use Hryvinskyi\CookieConsent\Model\Cookie\ConsentCookieNamesInterface;
 use Hryvinskyi\CookieConsent\Model\Tracker\DeclaredMatcherInterface;
 
 /**
- * Classifies names with the declared-tracker matcher and the essential category of the store's policy
+ * Classifies names with the declared-tracker matcher and the essential category and the categories granted before
+ * a decision of the store's policy
  *
- * The essential category's code is read once per store and kept for the life of the object. A store whose policy
- * cannot be built has no essential category, so only the consent cookies are necessary there: a check of such a
- * store reports more names as optional rather than fewer.
+ * The policy's codes are read once per store and kept for the life of the object. A store whose policy cannot be
+ * built has no essential category and grants nothing before a decision, so only the consent cookies are necessary
+ * there: a check of such a store reports more names as optional rather than fewer.
  */
 class CheckClassifier implements CheckClassifierInterface
 {
-    /** @var array<int, string> */
-    private array $essentialCodes = [];
+    /** @var array<int, array{essential: string, granted: list<string>}> */
+    private array $policyCodes = [];
 
     /**
      * @param DeclaredMatcherInterface $declared
@@ -55,9 +56,13 @@ class CheckClassifier implements CheckClassifierInterface
             return NameClass::Undeclared;
         }
 
-        return $tracker->getCategoryCode() === $this->essentialCode($storeId)
-            ? NameClass::Necessary
-            : NameClass::Optional;
+        $codes = $this->policyCodes($storeId);
+        $category = $tracker->getCategoryCode();
+        if ($category === $codes['essential']) {
+            return NameClass::Necessary;
+        }
+
+        return in_array($category, $codes['granted'], true) ? NameClass::GrantedBeforeDecision : NameClass::Optional;
     }
 
     /**
@@ -71,21 +76,26 @@ class CheckClassifier implements CheckClassifierInterface
     }
 
     /**
-     * The code of the store's essential category; empty when the store's policy cannot be built
+     * The code of the store's essential category and the codes it grants before a decision; empty when the store's
+     * policy cannot be built
      *
      * @param int $storeId
-     * @return string
+     * @return array{essential: string, granted: list<string>}
      */
-    private function essentialCode(int $storeId): string
+    private function policyCodes(int $storeId): array
     {
-        if (!isset($this->essentialCodes[$storeId])) {
+        if (!isset($this->policyCodes[$storeId])) {
             try {
-                $this->essentialCodes[$storeId] = $this->policies->forStore($storeId)->getEssentialCode();
+                $policy = $this->policies->forStore($storeId);
+                $this->policyCodes[$storeId] = [
+                    'essential' => $policy->getEssentialCode(),
+                    'granted' => $policy->getGrantedBeforeDecision(),
+                ];
             } catch (PolicyUnavailableException) {
-                $this->essentialCodes[$storeId] = '';
+                $this->policyCodes[$storeId] = ['essential' => '', 'granted' => []];
             }
         }
 
-        return $this->essentialCodes[$storeId];
+        return $this->policyCodes[$storeId];
     }
 }

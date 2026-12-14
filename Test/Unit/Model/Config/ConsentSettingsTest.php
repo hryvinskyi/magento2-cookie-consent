@@ -92,6 +92,34 @@ class ConsentSettingsTest extends TestCase
         ];
     }
 
+    /**
+     * @param mixed $stored
+     * @param list<string> $expected
+     */
+    #[DataProvider('grantedLists')]
+    public function testTheCategoriesGrantedBeforeADecisionAreReadAsConfigured(mixed $stored, array $expected): void
+    {
+        self::assertSame(
+            $expected,
+            $this->settings([ConsentSettings::XML_PATH_GRANTED_BEFORE_DECISION => $stored])->getGrantedBeforeDecision(1)
+        );
+    }
+
+    /**
+     * @return array<string, array{0: mixed, 1: list<string>}>
+     */
+    public static function grantedLists(): array
+    {
+        return [
+            'nothing configured' => [null, []],
+            'empty' => ['', []],
+            'two codes, in the order configured' => ['marketing,statistics', ['marketing', 'statistics']],
+            'spaces and empty entries' => [' statistics ,, marketing', ['statistics', 'marketing']],
+            'a code repeated' => ['statistics,statistics', ['statistics']],
+            'not text' => [['statistics'], []],
+        ];
+    }
+
     #[DataProvider('lifetimes')]
     public function testALifetimeIsDaysInSecondsAndOneOutOfRangeReadsAs365Days(mixed $stored, int $days): void
     {

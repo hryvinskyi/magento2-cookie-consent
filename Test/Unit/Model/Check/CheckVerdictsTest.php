@@ -113,6 +113,30 @@ class CheckVerdictsTest extends TestCase
         self::assertSame(['status' => 'passed', 'reason' => '', 'facts' => ['pages' => ['/']], 'fix' => ''], $result);
     }
 
+    public function testNamesOfACategoryGrantedBeforeADecisionPassBeforeAChoiceAndFailAfterRejectAll(): void
+    {
+        $this->kit = new CheckKit(false, ['statistics']);
+
+        $results = $this->judge($this->runWith([
+            $this->report('before', '/', ['cookies' => ['_stat_id', 'form_key'], 'banner' => true]),
+            $this->report('after_reject', '/', ['cookies' => ['_stat_id']]),
+        ]));
+
+        self::assertSame('passed', $results['before']['status']);
+        self::assertSame(['failed', ['_stat_id']], [$results['reject']['status'], $results['reject']['facts']['names']]);
+    }
+
+    public function testANameOfAnotherCategoryStillFailsBeforeAChoiceWhenOneCategoryIsGranted(): void
+    {
+        $this->kit = new CheckKit(false, ['statistics']);
+
+        $result = $this->judge($this->runWith([
+            $this->report('before', '/', ['cookies' => ['_stat_id'], 'local' => ['tags_seen'], 'banner' => true]),
+        ]))['before'];
+
+        self::assertSame(['failed', ['tags_seen']], [$result['status'], $result['facts']['names']]);
+    }
+
     public function testBeforeIsSkippedWhereTheModelGrantsBeforeADecision(): void
     {
         $results = $this->judge($this->runWith([

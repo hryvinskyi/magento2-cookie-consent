@@ -53,11 +53,16 @@ interface Policy {
     /** How long a consent holds, in seconds */
     readonly lifetime: number;
     readonly categories: readonly PolicyCategory[];
+    /**
+     * Codes of the non-essential categories a visitor who has not chosen yet is allowed under opt-in, in display
+     * order; "Reject all" and a respected privacy signal refuse them
+     */
+    readonly grantedBeforeDecision: readonly string[];
 }
 
 /**
  * The consent in force: plain, frozen and serialisable. `allowed` lists the allowed category codes in the store's
- * order, the essential one always among them; before a decision it is what the store's model grants. `decidedAt`
+ * order, the essential one always among them; before a decision it is what the store's policy allows before one. `decidedAt`
  * is in Unix seconds; `revision` is the policy revision of the page; `signalApplied` says the consent was made
  * from the browser's privacy signal. `renewal` is true only while the visitor is undecided because the cookie holds a
  * choice made under an older revision of the policy, so the visitor is asked again; it is false once decided, and
